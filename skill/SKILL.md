@@ -42,12 +42,19 @@ folders and use it through `@kit` / `@pack/<topic>`.
 ## Keep the framework improving (as you work)
 - Promote anything reusable into `kit/` or `packs/<topic>/`, add it to `docs/CATALOG.md` (and the kit sheet).
 - Keep every reusable asset in `assets/<type>/`, logged in `assets/SOURCES.md` (source, licence, credit).
-- Record lessons in `docs/LESSONS.md`, a dated line in `docs/CHANGELOG.md`, decisions in the project's `STATUS.md`.
+- Record lessons in `docs/LESSONS.md`, each change as a fragment (`node tools/changes.mjs add "Title" "what and why"`;
+  never edit `VERSION` or the top of `CHANGELOG.md` by hand), decisions in the project's `STATUS.md`.
 - After changing framework code: `node tools/check.mjs --project <studio>` and `node tools/smoke.mjs --project <studio>`.
 - This skill's source is `skill/SKILL.md` in the framework; `node tools/setup.mjs --skill` installs it.
 - **End of an improvement round** (`docs/MAINTAINING.md`): run check + smoke on the framework and every registered
-  project, bump `VERSION` (patch = fix, minor = new feature, major = breaking), add the CHANGELOG lines, then propose
-  ONE commit. The user commits and pushes when they say so. Personal taste goes in `local/RULES.md`, never the repo.
+  project, then propose ONE commit; a release is `tools/changes.mjs release patch|minor|major` (maintainer). The user commits and pushes when they say so. Personal taste goes in `local/RULES.md`, never the repo.
+
+## When git reports conflicts
+Run `node tools/resolve.mjs` (or `node tools/update.mjs --rebase` when the user asks to bring their copy up to date):
+it regenerates generated files, takes the higher `VERSION` and keeps both sides of the changelog. For each remaining
+real conflict, read both sides and keep what each change meant; **if they disagree about how something should look
+or work, show the user both and ask**. Never force-push, never `--abort` or discard work without the user's OK.
+Details: `docs/MAINTAINING.md`.
 
 ## Be efficient
 Fresh session per big task; grep, don't read whole docs; contact sheets at `--width 960`; tools do mechanical work

@@ -1,6 +1,9 @@
 # Changelog
 
-The framework improves as it's used. Every session that changes it adds a dated line here (newest first).
+The framework improves as it's used. Each change is recorded as a fragment in `docs/changes/` (`tools/changes.mjs add`) and folded in here at each release (`tools/changes.mjs release`), newest first.
+
+## v1.3.0 · 2026-11-28
+- **Conflict handling for shared work**: Changelog fragments (tools/changes.mjs add / release), git union merge for the changelog, tools/resolve.mjs (regenerates generated files, takes the higher VERSION, keeps both changelog sides, shows real conflicts with both sides), tools/update.mjs --rebase, the conflict protocol in the skill (ask the user when two changes disagree), and GitHub protect-main steps in docs/MAINTAINING.md. Tested on throwaway repos: mechanical conflicts resolve with no questions; a real code conflict stops, shows both sides and continues cleanly after the fix.
 
 ## 2026-11-28
 - **v1.2.0 · user-chosen locations + second release audit**: nothing assumes where things live. `tools/config.mjs` records the user's projects folder (inside the framework as git-ignored `projects/`, or any folder outside), `new-project "<Name>"` uses it and stops to ask when unset; onboarding step 0 asks where to install the framework (short path, not cloud-synced) and step 4 asks inside vs outside with the trade-offs; README "let Claude install it". Audit: no personal info or secrets in the 192 shareable text files, 0 vulnerabilities (incl. dev deps), smoke 29/29 (faster with bundle reuse: 117 s → 70 s, 96 s → 50 s), no leaked browsers, update refusals tested (dirty tree, diverged history). Fixed: `config.mjs` main-module check failed for folders with spaces (URL encoding). Session-start doctor output 1,786 → 323 bytes (`--json` compact, `--full` for everything).

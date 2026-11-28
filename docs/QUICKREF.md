@@ -31,7 +31,9 @@ captions, chapters, upload kit. Everything renders locally.
 | step | command |
 |---|---|
 | health / install | `node tools/doctor.mjs [--json] [--install]` (also: version, updates waiting) |
-| update the framework | `node tools/update.mjs [--check] [--projects]` (only when the user asks) |
+| update the framework | `node tools/update.mjs [--check] [--projects] [--rebase]` (only when the user asks) |
+| git conflicts | `node tools/resolve.mjs` (mechanical ones settled; real ones shown both sides: ask the user when they disagree) |
+| record a change | `node tools/changes.mjs add "Title" "what and why"` (never edit VERSION / CHANGELOG top) |
 | new project | `node tools/new-project.mjs "<Name>" --packs <topics>` (into the projects folder; `tools/config.mjs` sets it, ask the user first) |
 | scene stubs from a script | `node tools/scene-stubs.mjs …` |
 | voice | `audio/tts.py <script.md> --out audio/<id> --profile voice.json`, then `audio/words.py audio/<id>` |

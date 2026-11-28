@@ -5,9 +5,12 @@
 //   node tools/update.mjs --check        how many updates are waiting (fetch only; doctor uses this)
 //   node tools/update.mjs                pull (fast-forward only) → targeted setup → checks → what's new
 //   node tools/update.mjs --projects     also typecheck + smoke-test every registered project afterwards
+//   node tools/update.mjs --rebase       when your local commits and the remote diverged: replay yours on top of the
+//                                        new ones; tools/resolve.mjs handles generated files, VERSION, changelog; it
+//                                        stops on a real conflict and tells you how to continue or undo
 //
-// Safety: refuses when the framework has uncommitted changes (commit or stash first, nothing is overwritten) or when
-// the history diverged (no merges or rebases are done for you). Every step it runs is printed.
+// Safety: refuses when the framework has uncommitted changes (commit or stash first, nothing is overwritten); never
+// merges or rebases unless you pass --rebase. Every step it runs is printed.
 import fs from "node:fs";
 import path from "node:path";
 import { die, parseArgs, projectRegistry, run } from "./lib.mjs";
@@ -41,11 +44,28 @@ if (behind === 0) {
   process.exit(0);
 }
 if (out(git("status", "--porcelain"))) die("the framework has uncommitted changes: commit them (or git stash) first, then update");
-if (ahead > 0) die(`your branch and ${upstream} have diverged (${ahead} local, ${behind} new): merge or rebase by hand, then re-run`);
+if (ahead > 0 && !a.rebase)
+  die(
+    `your branch and ${upstream} have diverged (${ahead} local, ${behind} new). To put your local commits on top of the new ones: node tools/update.mjs --rebase`,
+  );
 
 const before = out(git("rev-parse", "HEAD"));
-console.log(`▶ pulling ${behind} update(s) from ${upstream}`);
-run("git", ["pull", "--ff-only", "--quiet"], { cwd: ROOT });
+if (ahead > 0) {
+  // only when asked: replay the local commits on top of the remote's, resolving what's mechanical at each stop
+  console.log(`▶ rebasing ${ahead} local commit(s) onto ${behind} new one(s) from ${upstream} (undo any time: git rebase --abort)`);
+  let r = git("rebase", "@{u}");
+  while (r.status !== 0) {
+    const res = run("node", [path.join(ROOT, "tools", "resolve.mjs"), "--no-check"], { allowFail: true, cwd: ROOT });
+    if (res.status !== 0)
+      die(
+        "the rebase stopped on a real conflict (shown above). Resolve it, `git add` the file, run node tools/resolve.mjs, then git rebase --continue. Or undo everything: git rebase --abort",
+      );
+    r = run("git", ["-c", "core.editor=true", "rebase", "--continue"], { capture: true, allowFail: true, cwd: ROOT });
+  }
+} else {
+  console.log(`▶ pulling ${behind} update(s) from ${upstream}`);
+  run("git", ["pull", "--ff-only", "--quiet"], { cwd: ROOT });
+}
 const after = out(git("rev-parse", "HEAD"));
 const changed = out(git("diff", "--name-only", before, after))
   .split(/\r?\n/)
@@ -77,8 +97,8 @@ if (a.projects)
     run("node", [path.join(ROOT, "tools", "smoke.mjs"), "--project", p], { allowFail: true });
   }
 
-// what's new: the changelog lines this update added
-const log = out(git("diff", "--unified=0", before, after, "--", "docs/CHANGELOG.md"))
+// what's new: the changelog lines and change fragments this update added
+const log = out(git("diff", "--unified=0", before, after, "--", "docs/CHANGELOG.md", "docs/changes"))
   .split(/\r?\n/)
   .filter((l) => l.startsWith("+") && !l.startsWith("+++"))
   .map((l) => l.slice(1))

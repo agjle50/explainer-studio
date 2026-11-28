@@ -86,3 +86,14 @@ export const projectRegistry = {
     fs.writeFileSync(this.file(), JSON.stringify([...all], null, 2));
   },
 };
+
+/**
+ * Generated files and the command that rebuilds each (relative to the framework root). tools/resolve.mjs regenerates
+ * these after a merge or rebase instead of merging them by hand. Keep in sync with .gitattributes.
+ */
+export const GENERATED = [
+  { files: ["docs/API.md"], cmd: ["node", ["tools/catalog-gen.mjs"]] },
+  { files: ["docs/EFFECTS-CATALOG.md"], cmd: ["node", ["tools/fx-catalog.mjs"]] },
+  { files: ["kit/src/sfxLibrary.ts", "docs/SFX-CATALOG.md", "assets/sfx/lib/index.json"], cmd: ["python", ["audio/sfx_library.py", "--index"]] },
+  { files: ["docs/styles/flat-kit-sheet.png", "docs/styles/flat-light-sheet.png"], cmd: ["node", ["tools/kit-sheet.mjs"]] },
+];
