@@ -2,6 +2,9 @@
 
 The framework improves as it's used. Each change is recorded as a fragment in `docs/changes/` (`tools/changes.mjs add`) and folded in here at each release (`tools/changes.mjs release`), newest first.
 
+## v1.3.1 · 2026-11-28
+- **Clean installs on npm 10 and 11**: The showcase lock file was missing two optional WebAssembly helper entries (@emnapi/core, @emnapi/runtime) that npm 10 requires, so npm ci failed in CI (Node 22) and would have failed for new users on npm 10. Regenerated with npm 10; npm ci now passes on both.
+
 ## v1.3.0 · 2026-11-28
 - **Conflict handling for shared work**: Changelog fragments (tools/changes.mjs add / release), git union merge for the changelog, tools/resolve.mjs (regenerates generated files, takes the higher VERSION, keeps both changelog sides, shows real conflicts with both sides), tools/update.mjs --rebase, the conflict protocol in the skill (ask the user when two changes disagree), and GitHub protect-main steps in docs/MAINTAINING.md. Tested on throwaway repos: mechanical conflicts resolve with no questions; a real code conflict stops, shows both sides and continues cleanly after the fix.
 
