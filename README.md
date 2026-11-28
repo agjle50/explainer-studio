@@ -15,7 +15,7 @@ nothing is figured out twice, and the framework gets better every time it's used
 
 ## Quick start
 
-**Easiest: let Claude do it.** In Claude Code, say *"Install Explainer Studio from <this repo's URL>"*. Claude asks
+**Easiest: let Claude do it.** In Claude Code, say *"Install Explainer Studio from https://github.com/agjle50/explainer-studio"*. Claude asks
 where you want it, clones it there, checks your machine, offers to install anything missing, and walks you through
 the rest (including where your video projects should live: inside the framework folder or somewhere else).
 
@@ -24,7 +24,7 @@ what's missing and `--install` installs it). Tested on Windows 10 with integrate
 macOS and Linux paths are supported by the tools. Pick a short folder that isn't cloud-synced:
 
 ```powershell
-git clone <this repo> <your folder>
+git clone https://github.com/agjle50/explainer-studio.git <your folder>
 cd <your folder>
 node tools/setup.mjs --no-vendor      # audio env (locked), voice models (sha256-checked), ambience beds, the Claude skill
 npm ci --prefix showcase/studio       # the showcase studio (every style as a demo)
