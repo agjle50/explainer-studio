@@ -15,14 +15,20 @@ nothing is figured out twice, and the framework gets better every time it's used
 
 ## Quick start
 
-Requirements: **Node 20+**, **git**, **ffmpeg** and **Python** on PATH (the doctor installs what's missing). Tested on
-Windows 10 with integrated graphics (Ryzen 5 3500U, 8 GB); macOS and Linux paths are supported by the tools.
+**Easiest: let Claude do it.** In Claude Code, say *"Install Explainer Studio from <this repo's URL>"*. Claude asks
+where you want it, clones it there, checks your machine, offers to install anything missing, and walks you through
+the rest (including where your video projects should live: inside the framework folder or somewhere else).
+
+**By hand.** Requirements: **Node 20+**, **git**, **ffmpeg** and **Python** on PATH (`node tools/doctor.mjs` lists
+what's missing and `--install` installs it). Tested on Windows 10 with integrated graphics (Ryzen 5 3500U, 8 GB);
+macOS and Linux paths are supported by the tools. Pick a short folder that isn't cloud-synced:
 
 ```powershell
-git clone <this repo> explainer-studio
-cd explainer-studio
+git clone <this repo> <your folder>
+cd <your folder>
 node tools/setup.mjs --no-vendor      # audio env (locked), voice models (sha256-checked), ambience beds, the Claude skill
 npm ci --prefix showcase/studio       # the showcase studio (every style as a demo)
+node tools/config.mjs --projects inside   # or: --projects "<a folder of your choice>" (where video projects go)
 ```
 
 Then open Claude Code anywhere and ask for a video ("make me an explainer about how Wi-Fi works"). The first time,

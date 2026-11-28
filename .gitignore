@@ -40,3 +40,6 @@ assets/sfx/ambience/*.wav
 
 # Personal layer: your own rules and preferences, read by the skill, never pushed (template: local.example/)
 local/
+
+# Projects kept inside the framework (tools/config.mjs --projects inside): each user's own, never pushed
+/projects/

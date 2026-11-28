@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Scaffold a new explainer video project wired to the kit (+ optional topic packs).
 //
-//   node new-project.mjs "../My Topic" [--packs networking,cpu] [--title "My Topic"] [--format youtube|reel] [--bare]
+//   node new-project.mjs "My Topic"  (into the projects folder from tools/config.mjs) | node new-project.mjs "../My Topic" [--packs networking,cpu] [--title "My Topic"] [--format youtube|reel] [--bare]
 //   --format reel  = 1080x1920 @ 30 fps (Instagram/TikTok/Shorts); youtube (default) = 1920x1080 @ 24 fps
 //   --bare         = only the studio/ project: no plan/scripts/output/STATUS, no git init (e.g. the framework showcase)
 //
@@ -10,11 +10,18 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readConfig } from "./config.mjs";
 import { die, ensureDir, parseArgs, projectRegistry, run } from "./lib.mjs";
 
 const a = parseArgs();
-const dir = a._[0] && path.resolve(a._[0]);
-if (!dir) die('usage: new-project.mjs <projectDir> [--packs networking] [--title "Title"]');
+// a bare name ("Wi-Fi Explained") goes into the user's projects folder (tools/config.mjs); a path is used as given
+const arg = a._[0];
+if (!arg) die('usage: new-project.mjs <name | path> [--packs networking] [--title "Title"]');
+const bare = !/[\\/]/.test(arg) && !path.isAbsolute(arg);
+const projectsDir = readConfig().projectsDir;
+if (bare && !projectsDir)
+  die("no projects folder chosen yet: ask the user where projects should live, then node tools/config.mjs --projects inside | <folder>");
+const dir = bare ? path.join(projectsDir, arg) : path.resolve(arg);
 const packs = a.packs
   ? String(a.packs)
       .split(",")

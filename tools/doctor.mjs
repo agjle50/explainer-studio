@@ -3,7 +3,7 @@
 // Checks every prerequisite, says what's missing and the exact command that installs it. Read-only by default.
 //
 //   node tools/doctor.mjs                 human-readable report
-//   node tools/doctor.mjs --json          machine-readable (Claude reads this: one small object, cheap)
+//   node tools/doctor.mjs --json          compact machine-readable summary (read at session start); --full for every check
 //   node tools/doctor.mjs --install       run the install commands for what's missing (Claude asks the user first)
 //   node tools/doctor.mjs --onboarded     mark onboarding done (~/.explainer-studio/onboarded.json)
 //   node tools/doctor.mjs --offline       skip the update check (no network)
@@ -11,6 +11,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { parseArgs, run } from "./lib.mjs";
+import { readConfig } from "./config.mjs";
 import { ROOT } from "./remotion.mjs";
 
 const a = parseArgs();
@@ -98,6 +99,14 @@ add(
   "node tools/benchmark.mjs --project showcase/studio --comp Hello --frames 0-47",
   "recommended",
 );
+const projectsDir = readConfig().projectsDir;
+add(
+  "projects folder chosen",
+  projectsDir && fs.existsSync(projectsDir),
+  projectsDir ?? "not chosen",
+  "ask the user (inside the framework or a folder outside it), then node tools/config.mjs --projects inside | <folder>",
+  "recommended",
+);
 
 // framework version + updates waiting on the remote (one quick fetch; silent when offline or there's no remote)
 const fwVersion = fs.existsSync(path.join(ROOT, "VERSION")) ? fs.readFileSync(path.join(ROOT, "VERSION"), "utf8").trim() : "?";
@@ -114,6 +123,7 @@ const onboarded = fs.existsSync(ONBOARD);
 const missing = checks.filter((c) => !c.ok);
 const report = {
   studio: ROOT,
+  projectsDir: projectsDir ?? null,
   version: fwVersion,
   updates,
   platform: `${process.platform} ${os.release()}`,
@@ -123,7 +133,9 @@ const report = {
 };
 
 if (a.json) {
-  console.log(JSON.stringify(report));
+  // compact by default (read at every session start): only what Claude acts on; --full adds every check
+  const { checks: all, ...head } = report;
+  console.log(JSON.stringify(a.full ? report : { ...head, missing: all.filter((c) => !c.ok).map(({ name, fix, need }) => ({ name, fix, need })) }));
 } else {
   console.log(`Explainer Studio doctor · ${report.platform}\n`);
   for (const c of checks) console.log(`  ${c.ok ? "✓" : c.need === "required" ? "✖" : "·"} ${c.name}: ${c.detail}${c.fix ? `\n      fix: ${c.fix}` : ""}`);

@@ -1,8 +1,16 @@
 # First-run onboarding (Claude runs this the first time someone uses the skill)
 
-Trigger: `node tools/doctor.mjs --json` says `"onboarded": false`, or the user asks "what can you do?". Keep it
-friendly and short: one message per step, plain words, no jargon the user didn't use. Don't start a video until
-step 4 is done.
+Trigger: `node tools/doctor.mjs --json` says `"onboarded": false`, or the user asks "what can you do?", or the user
+asks Claude to install the framework (step 0). Keep it friendly and short: one message per step, plain words, no
+jargon the user didn't use. Don't start a video until step 4 is done. Never pick a folder for the user: ask.
+
+## 0. Installing it for the user (they gave the repo URL or asked to install)
+Ask where the framework should live before downloading anything: "Where should I put Explainer Studio? It's about
+80 MB, plus ~2 GB of voice models and packages after setup." Suggest one place and say why, e.g. a short path like
+`C:\explainer-studio` or `~/explainer-studio`. Warn against: cloud-synced folders (OneDrive, iCloud, Dropbox: they
+fight with the thousands of package files and lock renders), very long paths on Windows (the 260-character limit
+breaks headless Chrome), and folder names with `%`, `!` or quotes. Then, with their OK:
+`git clone <url> "<folder>"` → `cd` there → step 1 (the doctor installs the rest and the skill).
 
 ## 1. Check the machine (while you talk)
 Run `node tools/doctor.mjs --json` (small output). If anything **required** is missing, tell the user what and why
@@ -21,8 +29,9 @@ while it runs; report when it's done. Optional pieces (the natural Chatterbox vo
 ## 3. How we'll work together
 - "I ask before I build: you'll get options and a recommendation at each checkpoint (plan, script, style frames,
   animatic, preview, final). Nothing is final until you approve it."
-- "I can't hear, and I see still frames, not motion. You judge the voice, music, pacing and smoothness. I'll send
-  you short audio auditions and phone previews."
+- "I can't hear, and I see still frames, not motion. You judge the voice, music, pacing and smoothness. Before each
+  preview I'll ask whether you want pictures of the scenes, a video, or both; after a change, pictures of that scene,
+  a short clip of it, or the whole video again."
 - "Feedback with timestamps is perfect ('at 0:23 the fish pop in'): I'll grab exactly those frames."
 - "To keep it efficient: batch your notes into one message, and we'll start a fresh session for each big step.
   Everything carries over in the project's STATUS file."
@@ -34,9 +43,17 @@ Ask these together, with defaults so they can just say "defaults":
 3. Length: one video, or a series (we'll plan the series map first). Typical: 10–30 min each, Shorts optional.
 4. Style: flat space, detailed (default, recommended), or another from the menu (`docs/STYLES.md`).
 5. Voice: the natural voice (Chatterbox) or the fast one (Kokoro). We'll audition both.
-6. Where projects should live (default: next to the framework).
+6. **Where your projects should live** (each video series is a folder with its scripts, voice, renders):
+   - **Inside the framework** (`<framework>/projects/`): one folder for everything, simplest to find and back up.
+     Git-ignored, so it's never pushed with the framework and updates never touch it.
+   - **Outside it** (any folder you name, e.g. `~/Videos/explainers`): keeps the framework clean, each project can be
+     its own git repo, and you can move or share projects separately. Recommended if you'll version or share
+     projects.
+
+   Record the answer: `node tools/config.mjs --projects inside` or `node tools/config.mjs --projects "<folder>"`.
+   (Same rules as step 0 for the folder: short, not cloud-synced.)
 
 ## 5. Finish
-Run `node tools/doctor.mjs --onboarded` (so this doesn't repeat), then start: `tools/new-project.mjs`, the
-project's `STATUS.md`, and the WORKFLOW checkpoint 1 (plan). If the machine is slow (doctor flags RAM / cores),
-run `tools/benchmark.mjs` once so renders use the right concurrency.
+Run `node tools/doctor.mjs --onboarded` (so this doesn't repeat), then start: `tools/new-project.mjs "<Name>"` (goes
+into the projects folder), the project's `STATUS.md`, and the WORKFLOW checkpoint 1 (plan). If the machine is slow
+(doctor flags RAM / cores), run `tools/benchmark.mjs` once so renders use the right concurrency.

@@ -32,7 +32,7 @@ captions, chapters, upload kit. Everything renders locally.
 |---|---|
 | health / install | `node tools/doctor.mjs [--json] [--install]` (also: version, updates waiting) |
 | update the framework | `node tools/update.mjs [--check] [--projects]` (only when the user asks) |
-| new project | `node tools/new-project.mjs "<dir>" --packs <topics> --title "<Title>"` |
+| new project | `node tools/new-project.mjs "<Name>" --packs <topics>` (into the projects folder; `tools/config.mjs` sets it, ask the user first) |
 | scene stubs from a script | `node tools/scene-stubs.mjs …` |
 | voice | `audio/tts.py <script.md> --out audio/<id> --profile voice.json`, then `audio/words.py audio/<id>` |
 | look (cheap) | `node tools/stills.mjs --project <studio> --comp <id> --cues <manifest> --sheet s.png --width 960` |

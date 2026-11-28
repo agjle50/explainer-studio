@@ -16,7 +16,7 @@
 
 ## New project
 1. Ask what's needed (audience, scope, sources, length, **depth: maximum or focused**, **visual style**, voice, music, deliverables, deadline).
-2. `tools/new-project.mjs "<dir>" --packs …` (short path!).
+2. `tools/new-project.mjs "<Name>" --packs …`: a bare name goes into the user's projects folder (`tools/config.mjs`; never pick it for them, ask: inside the framework or a folder outside). A path also works (keep it short).
 3. **Checkpoint 1 — series plan**: chapters/videos, sources, durations, coverage. Size the source first (`tools/course-size.mjs <notes>`), then **combine topics that belong together** into videos of about 10–30 min (a guideline; longer is fine when the material needs it). Split a theme only past about 40 min, and only at a natural seam; each piece gets its own title and story, never "Part 2". Order by prerequisites. Approve.
 4. **Checkpoint 2 — look & sound**: style choice + **style brief** (`docs/templates/style-brief.md`) + style test, voice auditions (`audio/tts.py --compare` for Kokoro voices, `audio/engines/bench.py` + `compare.py` across engines) → the choice goes in the project's `voice.json`, music cues (`audio/music.py`, judged under the voice), SFX reel, `tools/benchmark.mjs` (render speed → machine.json). Approve.
 5. **Checkpoint 3 — pilot video** end to end. Lock lessons into the kit/STYLE.

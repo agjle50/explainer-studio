@@ -236,6 +236,7 @@ Bare Remotion project with every pack wired. `Styles/` folder: one demo composit
 | `tools/smoke.mjs` | renders first/middle/last frame of every composition in a studio; reports crashes and page errors; slowest comps |
 | `tools/review.mjs` | the user's timestamped notes → exact labelled frames from a rendered video (ffmpeg, no re-render) |
 | `tools/publish.mjs` | upload kit: title, description with chapters, sources and credits, pre-upload checklist |
+| `tools/config.mjs` | per-user settings in ~/.explainer-studio/config.json: the projects folder (inside the framework or outside); never assumed, asked in onboarding |
 | `tools/update.mjs` | safe framework update: refuses on local changes / diverged history, fast-forward pull, targeted setup, checks, what's new; `--check` for the doctor |
 | `local/RULES.md`, `VERSION`, project registry | personal git-ignored rules read by the skill; semantic version; `~/.explainer-studio/projects.json` (new-project registers) |
 | bundle reuse | `tools/remotion.mjs` skips re-bundling when nothing changed (fingerprint of sources + config); stills 15 s → 5 s on repeat |
