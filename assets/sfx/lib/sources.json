@@ -1,0 +1,1146 @@
+{
+ "data/high-down-01": {
+  "file": "highDown.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/high-up-01": {
+  "file": "highUp.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/low-down-01": {
+  "file": "lowDown.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/low-random-01": {
+  "file": "lowRandom.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/low-three-tone-01": {
+  "file": "lowThreeTone.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/pep-sound-01": {
+  "file": "pepSound1.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/pep-sound-02": {
+  "file": "pepSound2.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/pep-sound-03": {
+  "file": "pepSound3.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/pep-sound-04": {
+  "file": "pepSound4.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/pep-sound-05": {
+  "file": "pepSound5.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/phase-jump-01": {
+  "file": "phaseJump1.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/phase-jump-02": {
+  "file": "phaseJump2.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/phase-jump-03": {
+  "file": "phaseJump3.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/phase-jump-04": {
+  "file": "phaseJump4.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/phase-jump-05": {
+  "file": "phaseJump5.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/phaser-down-01": {
+  "file": "phaserDown1.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/phaser-down-02": {
+  "file": "phaserDown2.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/phaser-down-03": {
+  "file": "phaserDown3.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/phaser-up-01": {
+  "file": "phaserUp1.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/phaser-up-02": {
+  "file": "phaserUp2.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/phaser-up-03": {
+  "file": "phaserUp3.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/phaser-up-04": {
+  "file": "phaserUp4.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/phaser-up-05": {
+  "file": "phaserUp5.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/phaser-up-06": {
+  "file": "phaserUp6.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/phaser-up-07": {
+  "file": "phaserUp7.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/power-up-01": {
+  "file": "powerUp1.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/power-up-02": {
+  "file": "powerUp10.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/power-up-03": {
+  "file": "powerUp11.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/power-up-04": {
+  "file": "powerUp12.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/power-up-05": {
+  "file": "powerUp2.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/power-up-06": {
+  "file": "powerUp3.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/power-up-07": {
+  "file": "powerUp4.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/power-up-08": {
+  "file": "powerUp5.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/power-up-09": {
+  "file": "powerUp6.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/power-up-10": {
+  "file": "powerUp7.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/power-up-11": {
+  "file": "powerUp8.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/power-up-12": {
+  "file": "powerUp9.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/space-trash-01": {
+  "file": "spaceTrash1.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/space-trash-02": {
+  "file": "spaceTrash2.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/space-trash-03": {
+  "file": "spaceTrash3.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/space-trash-04": {
+  "file": "spaceTrash4.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/space-trash-05": {
+  "file": "spaceTrash5.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/three-tone-01": {
+  "file": "threeTone1.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/three-tone-02": {
+  "file": "threeTone2.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/tone-01": {
+  "file": "tone1.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/two-tone-01": {
+  "file": "twoTone1.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/two-tone-02": {
+  "file": "twoTone2.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/zap-01": {
+  "file": "zap1.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/zap-02": {
+  "file": "zap2.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/zap-three-tone-down-01": {
+  "file": "zapThreeToneDown.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/zap-three-tone-up-01": {
+  "file": "zapThreeToneUp.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/zap-two-tone-01": {
+  "file": "zapTwoTone.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "data/zap-two-tone-02": {
+  "file": "zapTwoTone2.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "impact/explosion-crunch-01": {
+  "file": "explosionCrunch_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "impact/explosion-crunch-02": {
+  "file": "explosionCrunch_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "impact/explosion-crunch-03": {
+  "file": "explosionCrunch_002.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "impact/explosion-crunch-04": {
+  "file": "explosionCrunch_003.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "impact/explosion-crunch-05": {
+  "file": "explosionCrunch_004.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "impact/impact-metal-01": {
+  "file": "impactMetal_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "impact/impact-metal-02": {
+  "file": "impactMetal_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "impact/impact-metal-03": {
+  "file": "impactMetal_002.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "impact/impact-metal-04": {
+  "file": "impactMetal_003.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "impact/impact-metal-05": {
+  "file": "impactMetal_004.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "impact/low-frequency-explosion-01": {
+  "file": "lowFrequency_explosion_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "impact/low-frequency-explosion-02": {
+  "file": "lowFrequency_explosion_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-01": {
+  "file": "laser1.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-02": {
+  "file": "laser2.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-03": {
+  "file": "laser3.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-04": {
+  "file": "laser4.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-05": {
+  "file": "laser5.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-06": {
+  "file": "laser6.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-07": {
+  "file": "laser7.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-08": {
+  "file": "laser8.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-09": {
+  "file": "laser9.mp3",
+  "source": "Kenney Digital SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-large-01": {
+  "file": "laserLarge_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-large-02": {
+  "file": "laserLarge_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-large-03": {
+  "file": "laserLarge_002.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-large-04": {
+  "file": "laserLarge_003.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-large-05": {
+  "file": "laserLarge_004.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-retro-01": {
+  "file": "laserRetro_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-retro-02": {
+  "file": "laserRetro_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-retro-03": {
+  "file": "laserRetro_002.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-retro-04": {
+  "file": "laserRetro_003.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-retro-05": {
+  "file": "laserRetro_004.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-small-01": {
+  "file": "laserSmall_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-small-02": {
+  "file": "laserSmall_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-small-03": {
+  "file": "laserSmall_002.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-small-04": {
+  "file": "laserSmall_003.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "laser/laser-small-05": {
+  "file": "laserSmall_004.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/computer-noise-01": {
+  "file": "computerNoise_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/computer-noise-02": {
+  "file": "computerNoise_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/computer-noise-03": {
+  "file": "computerNoise_002.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/computer-noise-04": {
+  "file": "computerNoise_003.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/door-close-01": {
+  "file": "doorClose_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/door-close-02": {
+  "file": "doorClose_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/door-close-03": {
+  "file": "doorClose_002.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/door-open-01": {
+  "file": "doorOpen_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/door-open-02": {
+  "file": "doorOpen_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/door-open-03": {
+  "file": "doorOpen_002.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/engine-circular-01": {
+  "file": "engineCircular_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/engine-circular-02": {
+  "file": "engineCircular_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/engine-circular-03": {
+  "file": "engineCircular_002.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/engine-circular-04": {
+  "file": "engineCircular_003.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/engine-circular-05": {
+  "file": "engineCircular_004.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/force-field-01": {
+  "file": "forceField_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/force-field-02": {
+  "file": "forceField_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/force-field-03": {
+  "file": "forceField_002.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/force-field-04": {
+  "file": "forceField_003.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/force-field-05": {
+  "file": "forceField_004.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/slime-01": {
+  "file": "slime_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/slime-02": {
+  "file": "slime_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-01": {
+  "file": "spaceEngine_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-02": {
+  "file": "spaceEngine_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-03": {
+  "file": "spaceEngine_002.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-04": {
+  "file": "spaceEngine_003.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-large-01": {
+  "file": "spaceEngineLarge_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-large-02": {
+  "file": "spaceEngineLarge_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-large-03": {
+  "file": "spaceEngineLarge_002.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-large-04": {
+  "file": "spaceEngineLarge_003.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-large-05": {
+  "file": "spaceEngineLarge_004.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-low-01": {
+  "file": "spaceEngineLow_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-low-02": {
+  "file": "spaceEngineLow_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-low-03": {
+  "file": "spaceEngineLow_002.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-low-04": {
+  "file": "spaceEngineLow_003.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-low-05": {
+  "file": "spaceEngineLow_004.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-small-01": {
+  "file": "spaceEngineSmall_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-small-02": {
+  "file": "spaceEngineSmall_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-small-03": {
+  "file": "spaceEngineSmall_002.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-small-04": {
+  "file": "spaceEngineSmall_003.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/space-engine-small-05": {
+  "file": "spaceEngineSmall_004.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/thruster-fire-01": {
+  "file": "thrusterFire_000.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/thruster-fire-02": {
+  "file": "thrusterFire_001.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/thruster-fire-03": {
+  "file": "thrusterFire_002.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/thruster-fire-04": {
+  "file": "thrusterFire_003.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "machine/thruster-fire-05": {
+  "file": "thrusterFire_004.ogg",
+  "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/click-01": {
+  "file": "click_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/click-02": {
+  "file": "click_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/click-03": {
+  "file": "click_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/click-04": {
+  "file": "click_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/click-05": {
+  "file": "click_005.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/click-06": {
+  "file": "click1.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/click-07": {
+  "file": "click2.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/click-08": {
+  "file": "click3.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/click-09": {
+  "file": "click4.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/click-10": {
+  "file": "click5.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/mouseclick-01": {
+  "file": "mouseclick1.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/mouserelease-01": {
+  "file": "mouserelease1.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/rollover-01": {
+  "file": "rollover1.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/rollover-02": {
+  "file": "rollover2.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/rollover-03": {
+  "file": "rollover3.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/rollover-04": {
+  "file": "rollover4.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/rollover-05": {
+  "file": "rollover5.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/rollover-06": {
+  "file": "rollover6.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/scroll-01": {
+  "file": "scroll_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/scroll-02": {
+  "file": "scroll_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/scroll-03": {
+  "file": "scroll_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/scroll-04": {
+  "file": "scroll_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/scroll-05": {
+  "file": "scroll_005.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/select-01": {
+  "file": "select_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/select-02": {
+  "file": "select_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/select-03": {
+  "file": "select_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/select-04": {
+  "file": "select_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/select-05": {
+  "file": "select_005.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/select-06": {
+  "file": "select_006.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/select-07": {
+  "file": "select_007.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/select-08": {
+  "file": "select_008.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-01": {
+  "file": "switch_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-02": {
+  "file": "switch_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-03": {
+  "file": "switch_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-04": {
+  "file": "switch_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-05": {
+  "file": "switch_005.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-06": {
+  "file": "switch_006.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-07": {
+  "file": "switch_007.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-08": {
+  "file": "switch1.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-09": {
+  "file": "switch10.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-10": {
+  "file": "switch11.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-11": {
+  "file": "switch12.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-12": {
+  "file": "switch13.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-13": {
+  "file": "switch14.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-14": {
+  "file": "switch15.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-15": {
+  "file": "switch16.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-16": {
+  "file": "switch17.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-17": {
+  "file": "switch18.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-18": {
+  "file": "switch19.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-19": {
+  "file": "switch2.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-20": {
+  "file": "switch20.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-21": {
+  "file": "switch21.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-22": {
+  "file": "switch22.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-23": {
+  "file": "switch23.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-24": {
+  "file": "switch24.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-25": {
+  "file": "switch25.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-26": {
+  "file": "switch26.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-27": {
+  "file": "switch27.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-28": {
+  "file": "switch28.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-29": {
+  "file": "switch29.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-30": {
+  "file": "switch3.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-31": {
+  "file": "switch30.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-32": {
+  "file": "switch31.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-33": {
+  "file": "switch32.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-34": {
+  "file": "switch33.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-35": {
+  "file": "switch34.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-36": {
+  "file": "switch35.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-37": {
+  "file": "switch36.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-38": {
+  "file": "switch37.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-39": {
+  "file": "switch38.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-40": {
+  "file": "switch4.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-41": {
+  "file": "switch5.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-42": {
+  "file": "switch6.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-43": {
+  "file": "switch7.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-44": {
+  "file": "switch8.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/switch-45": {
+  "file": "switch9.wav",
+  "source": "Kenney UI SFX Set (free for commercial use, credit optional, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/tick-01": {
+  "file": "tick_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/tick-02": {
+  "file": "tick_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/tick-03": {
+  "file": "tick_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/toggle-01": {
+  "file": "toggle_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/toggle-02": {
+  "file": "toggle_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/toggle-03": {
+  "file": "toggle_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-click/toggle-04": {
+  "file": "toggle_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-confirm/bong-01": {
+  "file": "bong_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-confirm/confirmation-01": {
+  "file": "confirmation_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-confirm/confirmation-02": {
+  "file": "confirmation_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-confirm/confirmation-03": {
+  "file": "confirmation_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-confirm/confirmation-04": {
+  "file": "confirmation_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-confirm/glass-01": {
+  "file": "glass_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-confirm/glass-02": {
+  "file": "glass_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-confirm/glass-03": {
+  "file": "glass_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-confirm/glass-04": {
+  "file": "glass_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-confirm/glass-05": {
+  "file": "glass_005.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-confirm/glass-06": {
+  "file": "glass_006.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-confirm/pluck-01": {
+  "file": "pluck_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-confirm/pluck-02": {
+  "file": "pluck_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/error-01": {
+  "file": "error_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/error-02": {
+  "file": "error_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/error-03": {
+  "file": "error_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/error-04": {
+  "file": "error_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/error-05": {
+  "file": "error_005.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/error-06": {
+  "file": "error_006.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/error-07": {
+  "file": "error_007.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/error-08": {
+  "file": "error_008.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/glitch-01": {
+  "file": "glitch_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/glitch-02": {
+  "file": "glitch_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/glitch-03": {
+  "file": "glitch_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/glitch-04": {
+  "file": "glitch_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/scratch-01": {
+  "file": "scratch_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/scratch-02": {
+  "file": "scratch_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/scratch-03": {
+  "file": "scratch_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/scratch-04": {
+  "file": "scratch_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-error/scratch-05": {
+  "file": "scratch_005.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-notify/question-01": {
+  "file": "question_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-notify/question-02": {
+  "file": "question_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-notify/question-03": {
+  "file": "question_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-notify/question-04": {
+  "file": "question_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/back-01": {
+  "file": "back_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/back-02": {
+  "file": "back_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/back-03": {
+  "file": "back_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/back-04": {
+  "file": "back_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/close-01": {
+  "file": "close_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/close-02": {
+  "file": "close_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/close-03": {
+  "file": "close_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/close-04": {
+  "file": "close_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/drop-01": {
+  "file": "drop_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/drop-02": {
+  "file": "drop_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/drop-03": {
+  "file": "drop_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/drop-04": {
+  "file": "drop_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/maximize-01": {
+  "file": "maximize_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/maximize-02": {
+  "file": "maximize_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/maximize-03": {
+  "file": "maximize_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/maximize-04": {
+  "file": "maximize_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/maximize-05": {
+  "file": "maximize_005.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/maximize-06": {
+  "file": "maximize_006.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/maximize-07": {
+  "file": "maximize_007.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/maximize-08": {
+  "file": "maximize_008.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/maximize-09": {
+  "file": "maximize_009.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/minimize-01": {
+  "file": "minimize_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/minimize-02": {
+  "file": "minimize_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/minimize-03": {
+  "file": "minimize_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/minimize-04": {
+  "file": "minimize_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/minimize-05": {
+  "file": "minimize_005.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/minimize-06": {
+  "file": "minimize_006.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/minimize-07": {
+  "file": "minimize_007.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/minimize-08": {
+  "file": "minimize_008.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/minimize-09": {
+  "file": "minimize_009.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/open-01": {
+  "file": "open_001.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/open-02": {
+  "file": "open_002.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/open-03": {
+  "file": "open_003.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ },
+ "ui-window/open-04": {
+  "file": "open_004.ogg",
+  "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
+ }
+}

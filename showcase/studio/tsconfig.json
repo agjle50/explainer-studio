@@ -1,0 +1,75 @@
+{
+  "compilerOptions": {
+    "target": "ES2018",
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noUnusedLocals": true,
+    "baseUrl": ".",
+    "paths": {
+      "@kit/*": [
+        "../../kit/src/*"
+      ],
+      "@kit": [
+        "../../kit/src/index.ts"
+      ],
+      "@pack/networking/*": [
+        "../../packs/networking/src/*"
+      ],
+      "@pack/networking": [
+        "../../packs/networking/src/index.ts"
+      ],
+      "@pack/common/*": [
+        "../../packs/common/src/*"
+      ],
+      "@pack/common": [
+        "../../packs/common/src/index.ts"
+      ],
+      "@pack/characters/*": [
+        "../../packs/characters/src/*"
+      ],
+      "@pack/characters": [
+        "../../packs/characters/src/index.ts"
+      ],
+      "@remotion/google-fonts/*": [
+        "./node_modules/@remotion/google-fonts/dist/cjs/*.d.ts"
+      ],
+      "@remotion/effects/*": [
+        "./node_modules/@remotion/effects/dist/*.d.ts"
+      ],
+      "shiki/core": [
+        "./node_modules/shiki/dist/core.d.mts"
+      ],
+      "shiki/engine/javascript": [
+        "./node_modules/shiki/dist/engine-javascript.d.mts"
+      ],
+      "shiki/*": [
+        "./node_modules/shiki/dist/*"
+      ],
+      "*": [
+        "./node_modules/@types/*",
+        "./node_modules/*"
+      ]
+    }
+  },
+  "exclude": [
+    "remotion.config.ts"
+  ],
+  "include": [
+    "src",
+    "../../kit/src",
+    "../../kit/tests",
+    "../../packs/networking/src",
+    "../../packs/common/src",
+    "../../packs/characters/src"
+  ]
+}

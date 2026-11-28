@@ -1,0 +1,2 @@
+# Dev tools for the audio code (installed by tools/setup.mjs; used by tools/check.mjs)
+ruff==0.9.10

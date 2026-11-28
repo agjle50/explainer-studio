@@ -1,0 +1,40 @@
+{
+  "name": "@explainer-studio/kit",
+  "private": true,
+  "description": "Explainer Studio core kit. Not installed: projects import it through the @kit alias (kit/remotion-kit.cjs). These are the versions the kit is TESTED with \u00e2\u20ac\u201d tools/new-project.mjs installs exactly these, tools/check.mjs verifies a project matches.",
+  "license": "MIT",
+  "peerDependencies": {
+    "remotion": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/three": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@remotion/media": "4.0.547",
+    "@remotion/noise": "4.0.547",
+    "@remotion/paths": "4.0.547",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/drei": "^10.7.9",
+    "postprocessing": "^6.39.6",
+    "@remotion/transitions": "4.0.547",
+    "@remotion/motion-blur": "4.0.547",
+    "@remotion/light-leaks": "4.0.547",
+    "@remotion/lottie": "4.0.547",
+    "@remotion/shapes": "4.0.547",
+    "@remotion/animation-utils": "4.0.547",
+    "@remotion/layout-utils": "4.0.547",
+    "@remotion/starburst": "4.0.547",
+    "@remotion/effects": "4.0.547",
+    "@remotion/svg-3d-engine": "4.0.547",
+    "@remotion/rounded-text-box": "4.0.547",
+    "@remotion/gif": "4.0.547",
+    "lucide-react": "1.82.0",
+    "katex": "0.19.1",
+    "shiki": "4.6.0"
+  },
+  "devPeerDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9.3"
+  }
+}

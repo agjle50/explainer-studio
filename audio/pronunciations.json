@@ -1,0 +1,162 @@
+[
+  [
+    "\\bipconfig getifaddr\\b",
+    "I P config get if adder"
+  ],
+  [
+    "\\bipconfig\\b",
+    "I P config"
+  ],
+  [
+    "\\bip addr\\b",
+    "I P adder"
+  ],
+  [
+    "\\ben0\\b",
+    "E N zero"
+  ],
+  [
+    "\\bPowerShell\\b",
+    "PowerShell"
+  ],
+  [
+    "\\bSOHO\\b",
+    "so-ho"
+  ],
+  [
+    "\\bASCII\\b",
+    "ask-ee"
+  ],
+  [
+    "\\bPAN\\b",
+    "pan"
+  ],
+  [
+    "\\bMAN\\b",
+    "man"
+  ],
+  [
+    "\\bWLAN\\b",
+    "W-lan"
+  ],
+  [
+    "\\bSAN\\b",
+    "san"
+  ],
+  [
+    "\\bIEEE\\b",
+    "I triple E"
+  ],
+  [
+    "\\b802\\.11([a-z]{1,2})\\b",
+    "eight oh two dot eleven \\1"
+  ],
+  [
+    "\\b802\\.11\\b",
+    "eight oh two dot eleven"
+  ],
+  [
+    "\\b802\\.1Q\\b",
+    "eight oh two dot one Q"
+  ],
+  [
+    "\\b802\\.1X\\b",
+    "eight oh two dot one X"
+  ],
+  [
+    "\\b802\\.3\\b",
+    "eight oh two dot three"
+  ],
+  [
+    "(?<=\\d)/(\\d{1,3})\\b",
+    " slash \\1"
+  ],
+  [
+    "\\bIPv4\\b",
+    "I P version four"
+  ],
+  [
+    "\\bIPv6\\b",
+    "I P version six"
+  ],
+  [
+    "\\bIOS\\b",
+    "I O S"
+  ],
+  [
+    "\\bGUI\\b",
+    "gooey"
+  ],
+  [
+    "\\bSQL\\b",
+    "sequel"
+  ],
+  [
+    "\\bASCII\\b",
+    "ask-ee"
+  ],
+  [
+    "\\bDHCP\\b",
+    "D H C P"
+  ],
+  [
+    "\\bDNS\\b",
+    "D N S"
+  ],
+  [
+    "\\bTCP\\b",
+    "T C P"
+  ],
+  [
+    "\\bUDP\\b",
+    "U D P"
+  ],
+  [
+    "\\bLAN\\b",
+    "lan"
+  ],
+  [
+    "\\bWAN\\b",
+    "wan"
+  ],
+  [
+    "\\bVLAN\\b",
+    "V-lan"
+  ],
+  [
+    "\\bNAT\\b",
+    "nat"
+  ],
+  [
+    "\\bTTL\\b",
+    "T T L"
+  ],
+  [
+    "\\bICMP\\b",
+    "I C M P"
+  ],
+  [
+    "\\bMAC\\b",
+    "mac"
+  ],
+  [
+    "\\bOSPF\\b",
+    "O S P F"
+  ],
+  [
+    "\\bBGP\\b",
+    "B G P"
+  ],
+  [
+    "\\bRJ45\\b",
+    "R J forty-five"
+  ],
+  [
+    "\\bSSID\\b",
+    "S S I D"
+  ],
+  [
+    "\\bCLI\\b",
+    "C L I"
+  ]
+]

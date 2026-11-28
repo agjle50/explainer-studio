@@ -1,0 +1,42 @@
+# Rebuilt by tools/setup.mjs — never commit
+audio/.venv/
+audio/models/
+blender-mcp/
+vendor/
+
+# Python / Node
+__pycache__/
+*.pyc
+node_modules/
+
+# Render scratch
+*.parts/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Showcase review stills / renders (scratch)
+showcase/output/
+
+# Machine-specific render profile (tools/benchmark.mjs)
+machine.json
+
+# TTS engine venvs, test build scratch
+audio/engines/*/.venv/
+.test-build/
+.check-still.png
+.remotion/
+
+# job queue state + logs (tools/queue.mjs)
+.queue/
+
+# Synced copies of assets inside studios (tools/sync-assets.mjs rebuilds them)
+**/public/kit/
+
+# Ambience beds are generated deterministically by audio/ambience.py (tools/setup.mjs runs it)
+assets/sfx/ambience/*.wav
+
+# Personal layer: your own rules and preferences, read by the skill, never pushed (template: local.example/)
+local/

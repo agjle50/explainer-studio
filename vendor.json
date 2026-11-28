@@ -1,0 +1,58 @@
+[
+  {
+    "name": "lemo-opuscar",
+    "repo": "https://github.com/lemomo-ai/lemo-opuscar.git",
+    "license": "code MIT, docs CC BY-NC 4.0",
+    "use": "99 film styles to port (docs/STYLES.md), music sampler, pipeline reference",
+    "commit": "8ca0dd805e214bcc1d30714cd5b9d21cc02a454b"
+  },
+  {
+    "name": "pixelfx",
+    "repo": "https://github.com/patch-gg/pixelfx.git",
+    "license": "MIT",
+    "use": "pixel-art effects / style",
+    "commit": "5294518ce7c72e48b6100a744596e0acf57f2826"
+  },
+  {
+    "name": "ClaudeAnimationBase",
+    "repo": "https://github.com/JohnHeibel/ClaudeAnimationBase.git",
+    "license": "MIT (Clawd character excluded)",
+    "use": "hand-painted cartoon style (technique only)",
+    "commit": "0ac8bf2b31942376cb6b8c4074715595d512acd2"
+  },
+  {
+    "name": "mcp-for-blender",
+    "repo": "https://github.com/ahujasid/mcp-for-blender.git",
+    "license": "MIT",
+    "use": "Blender MCP source (installed via pip into blender-mcp/.venv)",
+    "commit": "a5a8acf2c6ae44a73670e0caf34663f16456d645"
+  },
+  {
+    "name": "librosa",
+    "repo": "https://github.com/librosa/librosa.git",
+    "license": "ISC",
+    "use": "audio analysis source/docs (installed via pip into audio/.venv)",
+    "commit": "6327f7fe4c7ee0c81e887ed7f92845ddd1c86369"
+  },
+  {
+    "name": "three.js",
+    "repo": "https://github.com/mrdoob/three.js.git",
+    "license": "MIT",
+    "use": "examples/shaders/addons reference; CC0 HDRIs copied to assets/hdri",
+    "commit": "47b80abe3eab50614e2b85e4fa61ae903786638f"
+  },
+  {
+    "name": "claude-animation-skills",
+    "repo": "https://github.com/artemnovitckii/claude-animation-skills.git",
+    "license": "MIT (fonts OFL)",
+    "use": "10 reel styles (graph, minimalistic-graphics, map-route, breakdown, dan-koe, kurzgesagt, low-poly, minecraft, stick-figure, zach-d-films), Parakeet word timings, synthesised music/SFX, procedural textures, cartoon humans + IK",
+    "commit": "86f70106c9aeae1334184467da5776c533ada3bc"
+  },
+  {
+    "name": "humanizer",
+    "repo": "https://github.com/blader/humanizer.git",
+    "license": "MIT",
+    "use": "the humanizer skill (26 AI-writing patterns): narration humanizer pass, docs/NARRATION.md §3a",
+    "commit": "b48c832f0f809c1b5658edbb838c2521b72f2413"
+  }
+]

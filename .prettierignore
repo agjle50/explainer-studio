@@ -1,0 +1,9 @@
+vendor/
+node_modules/
+**/node_modules/
+kit/src/styles/stick/draw.ts
+**/*.md
+**/*.json
+showcase/output/
+audio/
+assets/
