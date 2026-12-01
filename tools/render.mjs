@@ -19,15 +19,17 @@
 //                        makeTimeline call when found there.
 //
 // 1. Renders muted video chunks of N frames into <out>.parts/ (skips chunks already rendered + valid)
-// 2. Renders the full audio track once (WAV); with loudnorm: two-pass linear normalisation, verified
-// 3. Joins chunks losslessly (concat demuxer), muxes AAC 48 kHz, tags BT.709, +faststart
-// A crash or reboot only loses the chunk in progress: re-run the same command to resume.
+// 2. Renders the audio track in chunks of the same size (skips chunks already rendered + valid) and joins them
+//    losslessly; with loudnorm: two-pass linear normalisation, verified
+// 3. Joins video chunks losslessly (concat demuxer), muxes AAC 48 kHz, tags BT.709, +faststart
+// A crash or reboot only loses the chunk in progress, video OR audio: re-run the same command to resume.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { abs, die, ensureDir, ffprobeFrames, parseArgs, run } from "./lib.mjs";
 import { ROOT, baseRenderOptions, bundleProject, loadMachine, loadRenderer, progressPrinter, withBrowser } from "./remotion.mjs";
 import { scenePlan } from "./scene-deps.mjs";
+import { startJob } from "./jobs.mjs";
 
 const a = parseArgs();
 if (!a.project || !a.comp || !a.out)
@@ -60,6 +62,9 @@ console.log(
   `▶ settings: CRF ${opt.crf}, x264 ${opt.x264}, JPEG q${opt.jpeg}, scale ${opt.scale}${opt.loudnorm != null ? `, loudnorm ${opt.loudnorm} LUFS` : ""}`,
 );
 
+// live progress for the job panel (tools/jobs.mjs); under preview/queue this joins their entry
+const job = startJob({ name: `${a.comp} render`, project: path.basename(path.resolve(project, "..")) });
+job.update({ step: "render", detail: "bundling", percent: 0 });
 const R = await loadRenderer(project);
 console.log("▶ bundling once");
 const bundle = bundleProject(project, path.join(parts, "bundle"), { reuse: !!a["keep-bundle"] });
@@ -107,6 +112,7 @@ await withBrowser(R, machine, async (browser) => {
     .filter((x) => x.endsWith(".js"))
     .sort())
     code.update(fs.readFileSync(path.join(bundle, f)));
+  const codeHash = code.digest("hex");
   const fingerprint = JSON.stringify({
     comp: a.comp,
     F0,
@@ -116,7 +122,7 @@ await withBrowser(R, machine, async (browser) => {
     x264: opt.x264,
     jpeg: opt.jpeg,
     scale: opt.scale,
-    code: code.digest("hex"),
+    code: codeHash,
   });
   // the chunk plan: fixed-size chunks + one fingerprint for everything (default), or scene-aware chunks that each
   // carry their own fingerprint (--scenes), so unchanged scenes are reused after an edit
@@ -161,14 +167,28 @@ await withBrowser(R, machine, async (browser) => {
   } else {
     const fpFile = path.join(parts, "fingerprint.json");
     if (fs.existsSync(fpFile) && fs.readFileSync(fpFile, "utf8") !== fingerprint) {
-      console.log("  ↻ code or settings changed since the last run: discarding old chunks + audio");
-      for (const f of fs.readdirSync(parts)) if (/^(chunk-\d+\.mp4|audio.*\.wav|list\.txt)$/.test(f)) fs.rmSync(path.join(parts, f), { force: true });
+      console.log("  ↻ code or settings changed since the last run: discarding old chunks");
+      for (const f of fs.readdirSync(parts)) if (/^(chunk-\d+\.mp4|list\.txt)$/.test(f)) fs.rmSync(path.join(parts, f), { force: true });
     }
     fs.writeFileSync(fpFile, fingerprint);
     plan = [];
     for (let s = F0, i = 0; s <= F1; s += opt.chunk, i++) plan.push({ s, e: Math.min(F1, s + opt.chunk - 1), name: `chunk-${String(i).padStart(4, "0")}` });
   }
   let changed = 0;
+  const totalFrames = plan.reduce((n, p) => n + p.e - p.s + 1, 0);
+  let doneFrames = 0; // all frames ready so far, cached chunks included
+  let runFrames = 0; // frames rendered in this run (the ETA's rate)
+  const tRender = Date.now();
+  const report = (i, inChunk) => {
+    const left = totalFrames - doneFrames - inChunk;
+    const rate = (runFrames + inChunk) / Math.max(1, Date.now() - tRender);
+    job.update({
+      step: "render",
+      percent: (100 * (doneFrames + inChunk)) / totalFrames,
+      detail: `chunk ${i + 1}/${plan.length}`,
+      etaSec: runFrames + inChunk > 0 ? left / rate / 1000 : null,
+    });
+  };
   for (const [i, { s, e, name, fp }] of plan.entries()) {
     const file = path.join(parts, `${name}.mp4`);
     const fpSide = path.join(parts, `${name}.fp`);
@@ -176,6 +196,8 @@ await withBrowser(R, machine, async (browser) => {
     const expected = e - s + 1;
     if (fs.existsSync(file) && ffprobeFrames(file) === expected && (!fp || (fs.existsSync(fpSide) && fs.readFileSync(fpSide, "utf8") === fp))) {
       console.log(`  ✓ ${name} (${s}-${e}) already rendered${fp ? ", unchanged" : ""}`);
+      doneFrames += expected;
+      report(i, 0);
       continue;
     }
     changed++;
@@ -194,30 +216,103 @@ await withBrowser(R, machine, async (browser) => {
       jpegQuality: opt.jpeg,
       scale: opt.scale,
       concurrency,
-      onProgress: progressPrinter(`chunk ${i}`),
+      onProgress: ((print) => (p) => {
+        print(p);
+        report(i, Math.min(expected, p.renderedFrames ?? 0));
+      })(progressPrinter(`chunk ${i}`)),
     });
     const got = ffprobeFrames(file);
     if (got !== expected) throw new Error(`chunk ${i} has ${got} frames, expected ${expected}`);
     if (fp) fs.writeFileSync(fpSide, fp);
+    doneFrames += expected;
+    runFrames += expected;
     const sec = (Date.now() - tc) / 1000;
     console.log(`    done in ${sec.toFixed(0)} s (${(sec / expected).toFixed(2)} s/frame)`);
   }
 
-  // scene mode: SFX live in scene code, so any re-rendered scene means the audio track is rendered again too
-  if (a.scenes && changed && fs.existsSync(wav))
-    for (const f of fs.readdirSync(parts)) if (/^audio.*\.wav$/.test(f)) fs.rmSync(path.join(parts, f), { force: true });
-  if (wantAudio && !fs.existsSync(wav)) {
-    console.log("▶ rendering audio track");
-    await R.renderMedia({
-      ...base,
-      composition,
-      serveUrl: bundle,
-      codec: "wav",
-      outputLocation: wav,
-      enforceAudioTrack: true,
-      concurrency,
-      frameRange: [F0, F1],
-    });
+  // Audio: chunked and resumable exactly like the video. One fingerprint (code, range, fps, chunk size) decides
+  // whether the chunks are still valid, and a chunk is renamed into place only after it rendered completely, so a
+  // crash never leaves a half-written WAV that a later run would trust.
+  if (wantAudio) {
+    const sampleRate = c.defaultSampleRate ?? 48000;
+    const audioFpFile = path.join(parts, "audio.fingerprint.json");
+    const audioFp = JSON.stringify({ comp: a.comp, F0, F1, fps: c.fps, chunk: opt.chunk, sampleRate, code: codeHash });
+    const audioWavs = () => fs.readdirSync(parts).filter((f) => /^audio.*\.wav$/.test(f));
+    // scene mode: SFX live in scene code, so any re-rendered scene means the audio is rendered again too
+    const stale = (a.scenes && changed > 0) || !fs.existsSync(audioFpFile) || fs.readFileSync(audioFpFile, "utf8") !== audioFp;
+    if (stale) {
+      if (audioWavs().length) console.log("  ↻ audio stale (code, range or scenes changed): discarding old audio chunks");
+      for (const f of audioWavs()) fs.rmSync(path.join(parts, f), { force: true });
+    }
+    fs.writeFileSync(audioFpFile, audioFp);
+
+    const audioPlan = [];
+    for (let s = F0, i = 0; s <= F1; s += opt.chunk, i++)
+      audioPlan.push({ s, e: Math.min(F1, s + opt.chunk - 1), name: `audio-chunk-${String(i).padStart(4, "0")}` });
+    const totalAudio = audioPlan.reduce((n, p) => n + p.e - p.s + 1, 0);
+    const expectedSec = (p) => (p.e - p.s + 1) / c.fps;
+    const audioFile = (p) => path.join(parts, `${p.name}.wav`);
+    const cached = (p) => fs.existsSync(audioFile(p)) && Math.abs(wavSeconds(audioFile(p)) - expectedSec(p)) <= 0.05;
+    let aDone = 0; // frames ready so far, cached chunks included
+    let aRun = 0; // frames rendered in this run (the ETA's rate)
+    const aStart = Date.now();
+    const aReport = (i, inChunk) => {
+      const left = totalAudio - aDone - inChunk;
+      const rate = (aRun + inChunk) / Math.max(1, Date.now() - aStart);
+      job.update({
+        step: "audio",
+        percent: (100 * (aDone + inChunk)) / totalAudio,
+        detail: `audio chunk ${i + 1}/${audioPlan.length}`,
+        etaSec: aRun + inChunk > 0 ? left / rate / 1000 : null,
+      });
+    };
+    for (const [i, p] of audioPlan.entries()) {
+      const expected = expectedSec(p);
+      const frames = p.e - p.s + 1;
+      if (cached(p)) {
+        aDone += frames;
+        aReport(i, 0);
+        continue;
+      }
+      console.log(`  ▶ audio chunk ${i}: frames ${p.s}-${p.e}`);
+      const tc = Date.now();
+      const tmp = path.join(parts, `${p.name}.part.wav`);
+      await R.renderMedia({
+        ...base,
+        composition,
+        serveUrl: bundle,
+        codec: "wav",
+        outputLocation: tmp,
+        enforceAudioTrack: true,
+        overwrite: true,
+        concurrency,
+        frameRange: [p.s, p.e],
+        onProgress: ((print) => (prog) => {
+          print(prog);
+          aReport(i, Math.min(frames, prog.renderedFrames ?? 0));
+        })(progressPrinter(`audio chunk ${i}`)),
+      });
+      const got = wavSeconds(tmp);
+      if (Math.abs(got - expected) > 0.05)
+        throw new Error(`audio chunk ${i} is ${Number.isFinite(got) ? `${got.toFixed(2)} s` : "unreadable"}, expected ${expected.toFixed(2)} s`);
+      fs.renameSync(tmp, audioFile(p));
+      aDone += frames;
+      aRun += frames;
+      console.log(`    done in ${((Date.now() - tc) / 1000).toFixed(0)} s`);
+    }
+
+    // Re-join when a chunk was (re)rendered or the joined WAV is missing/short (an interrupted join is not trusted);
+    // when everything is cached, audio.wav keeps its mtime so a completed loudnorm pass is not repeated.
+    const totalSec = totalAudio / c.fps;
+    if (aRun > 0 || !fs.existsSync(wav) || Math.abs(wavSeconds(wav) - totalSec) > 0.05) {
+      console.log("▶ joining audio chunks");
+      job.update({ step: "audio", percent: 100, detail: "joining audio", etaSec: null });
+      const audioList = path.join(parts, "audio-list.txt");
+      fs.writeFileSync(audioList, audioPlan.map((p) => `file '${audioFile(p).replace(/\\/g, "/").replace(/'/g, "'\\''")}'`).join("\n"));
+      const joined = path.join(parts, "audio-joined.wav");
+      run("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", audioList, "-c", "copy", joined]);
+      fs.renameSync(joined, wav);
+    }
   }
 });
 
@@ -228,15 +323,27 @@ let audioIn = wav;
 if (wantAudio && opt.loudnorm != null) audioIn = loudnormTwoPass(wav, path.join(parts, `audio-${opt.loudnorm}lufs.wav`), opt.loudnorm);
 
 console.log("▶ joining");
+job.update({ step: "render", percent: 100, detail: "joining", etaSec: null });
 const args = ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", listFile];
 if (wantAudio) args.push("-i", audioIn, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "384k", "-ar", "48000", "-shortest");
 args.push("-c:v", "copy", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-movflags", "+faststart", out);
 run("ffmpeg", args);
 console.log(`✔ ${out}  (${((Date.now() - t0) / 60000).toFixed(1)} min this run). Delete ${path.basename(parts)} when happy.`);
+job.update({ detail: null });
 if (a.final || a.qa) {
   console.log("▶ QA (tools/qa.mjs)");
+  job.update({ step: "QA", percent: null, detail: null });
   const qa = run("node", [path.join(ROOT, "tools", "qa.mjs"), out, ...(opt.loudnorm != null ? ["--lufs", String(opt.loudnorm)] : [])], { allowFail: true });
   if (qa.status !== 0) console.log("✖ QA found hard-rule failures — see the .qa.md next to the video");
+}
+
+/** Duration of the first audio stream in a WAV (NaN if unreadable or truncated). */
+function wavSeconds(file) {
+  const r = run("ffprobe", ["-v", "error", "-select_streams", "a:0", "-show_entries", "stream=duration", "-of", "default=nw=1:nk=1", file], {
+    capture: true,
+    allowFail: true,
+  });
+  return r.status === 0 ? Number(String(r.stdout ?? "").trim()) : NaN;
 }
 
 /**

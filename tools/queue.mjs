@@ -14,6 +14,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { startJob } from "./jobs.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const Q = path.join(ROOT, ".queue");
@@ -102,12 +103,24 @@ if (cmd === "add") {
     save(jobs);
     console.log(`▶ #${j.id} ${j.name} (attempt ${j.attempts})`);
     const log = fs.openSync(path.join(LOGS, `${j.id}.log`), "a");
+    // one panel entry per queued job; the tool it runs (preview, render, tts) joins it through EXPLAINER_JOB
+    delete process.env.EXPLAINER_JOB;
+    const live = startJob({ name: j.name, id: `queue-${j.id}-${j.attempts}`, project: path.basename(j.cwd) });
+    live.update({ step: "queued job", detail: `attempt ${j.attempts}/3` });
     const code = await new Promise((res) => {
-      const p = spawn(j.argv[0], j.argv.slice(1), { cwd: j.cwd, stdio: ["ignore", log, log], shell: false, windowsHide: true });
+      const p = spawn(j.argv[0], j.argv.slice(1), {
+        cwd: j.cwd,
+        stdio: ["ignore", log, log],
+        shell: false,
+        windowsHide: true,
+        env: { ...process.env, EXPLAINER_JOB: live.id },
+      });
       p.on("exit", (c) => res(c ?? 1));
       p.on("error", () => res(1));
     });
     fs.closeSync(log);
+    if (code === 0) live.done();
+    else live.fail(`exit ${code}, log .queue/logs/${j.id}.log`);
     jobs = load();
     const k = jobs.find((x) => x.id === j.id);
     if (!k) continue;

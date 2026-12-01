@@ -45,6 +45,7 @@ captions, chapters, upload kit. Everything renders locally.
 | final + QA | `node tools/render.mjs --project <studio> --comp <id> --out <file> --final --scenes` |
 | upload kit | `node tools/publish.mjs --project <dir> --id V01 --script <md> --manifest <json>` |
 | long jobs overnight | `node tools/queue.mjs add --name … -- <program> <args>` |
+| watch a long job | `node tools/jobs.mjs [list [--json] \| clear]` (render, preview and queue write it; for the job panel) |
 
 ## Hard rules (details in WORKFLOW.md and the style docs)
 - Ask before building: list unknowns first, offer options with a recommendation, get approval before anything is final.
@@ -65,5 +66,5 @@ captions, chapters, upload kit. Everything renders locally.
 - Look at contact sheets (`--sheet`, `--width 960`) instead of many full-size stills; `review.mjs` for the user's
   timestamps instead of re-rendering.
 - Let tools do the mechanical work (they cost no tokens): scene stubs, lint, fact ledger, visual QA, smoke, publish.
-- Run long renders and voicing in the background or the queue; never poll them.
+- Run long renders and voicing in the background or the queue. If the client has a job panel (`~/.explainer-studio/jobs/`, `tools/jobs.mjs`), use it; if not, send a short progress line at step changes and every few minutes — never busy-poll.
 - Ask the user to batch feedback into one message per round.

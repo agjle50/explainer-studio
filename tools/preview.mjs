@@ -22,6 +22,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { startJob } from "./jobs.mjs";
 import { abs, die, ensureDir, parseArgs, run } from "./lib.mjs";
 
 const a = parseArgs();
@@ -38,7 +39,17 @@ const out = path.join(project, "..", "output", "preview");
 ensureDir(out);
 const node = (tool, args) => run("node", [path.join(tools, tool), ...args]);
 const t0 = Date.now();
-const step = (n, what) => console.log(`\n▶ ${n}/6 ${what}`);
+// live progress for the job panel (tools/jobs.mjs): render.mjs joins this entry and fills in chunks + ETA
+const STEP_NAMES = { 1: "sync narration", 2: "sync assets", 3: "sheet", 4: "render", 5: "visual QA", 6: "phone copy" };
+const job = startJob({
+  name: `${comp}${a.scene ? ` ${a.scene}` : a.at ? " clip" : ""} preview`,
+  project: path.basename(path.resolve(project, "..")),
+  steps: 6,
+});
+const step = (n, what) => {
+  console.log(`\n▶ ${n}/6 ${what}`);
+  job.update({ step: STEP_NAMES[n], stepIndex: n, percent: null, detail: null, etaSec: null });
+};
 
 if (a.id && a.from) {
   step(1, "sync narration");
