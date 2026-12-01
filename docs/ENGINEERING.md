@@ -37,7 +37,8 @@ Remotion renders frames in any order, in several browser tabs, in separate chunk
 ## 6. Rendering tools
 - **Bundle once, open the browser once.** Use `@remotion/renderer` (`bundle` → `selectComposition` → `renderMedia({ frameRange })` / `renderStill`) with one `openBrowser()` instance passed as `puppeteerInstance` to every call [5]. The CLI per chunk / per still starts a new process + Chrome each time.
 - Measure concurrency per machine with `npx remotion benchmark --concurrencies 1,2,3,4` [1]; too high is as bad as too low. Store the winner in a machine profile, not in code.
-- Validate every chunk (frame count), keep renders resumable.
+- Validate every chunk (frame count), keep renders resumable. Audio resumes the same way: render WAV chunks with `frameRange`, check the duration, rename each into place only when complete, and join with `ffmpeg -c copy` (sample-identical, no re-encode).
+- **Long tools publish progress** with `startJob` from `tools/jobs.mjs`: one entry per job in `~/.explainer-studio/jobs/`, joined through `EXPLAINER_JOB` when a tool runs another (render under preview/queue); Python uses `audio/jobs.py`. Best effort — a progress write never fails the job. The reader may be a client job panel or the agent (`list --json`, with a display-ready `line`), so keep entries self-describing.
 - After a render, verify: colour tags, loudness/true peak, black frames, frozen frames, silence, flashes (CRAFT §9).
 
 ## 7. Audio pipeline

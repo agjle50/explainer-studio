@@ -56,6 +56,18 @@ real conflict, read both sides and keep what each change meant; **if they disagr
 or work, show the user both and ask**. Never force-push, never `--abort` or discard work without the user's OK.
 Details: `docs/MAINTAINING.md`.
 
+## Long jobs and progress
+Every long job (render, preview, voicing, queue) writes one entry to `~/.explainer-studio/jobs/` with step, percent,
+detail and ETA; read it with `node tools/jobs.mjs list` (`--json` gives a display-ready `line`). How to report it
+depends on the client:
+- **Client with a job panel** (the Claude app reads those files): start the job in the background and let the panel
+  show the bar. Do not repeat it in chat unless a step changes, it stalls or it fails.
+- **Client without one**: start the job in the background and send the user a short progress line in the chat at
+  natural checkpoints — each new step (audio, joining, QA), a chunk milestone, and the end. About one update every few
+  minutes, never more than one a minute. Polling `jobs.mjs` is free; interrupting the user is the cost.
+- Never go silent for a long job and never call a render done without its result file. Ask once, at the start, which
+  kind of client it is if you cannot tell.
+
 ## Be efficient
 Fresh session per big task; grep, don't read whole docs; contact sheets at `--width 960`; tools do mechanical work
 (lint, ledger, visual QA, smoke, publish) for free; long renders and voicing in the background or `tools/queue.mjs`;
