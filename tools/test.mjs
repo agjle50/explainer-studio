@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Run the framework's unit tests.
 //   TypeScript (kit/tests/*.test.ts): bundled with the project's esbuild (resolving react/remotion/three from
-//   that project), then run with node:test.  Python (audio/tests/test_*.py): unittest in the audio venv.
+//   that project), then run with node:test. Node tools (tools/tests/*.test.mjs): node:test directly.
+//   Python (audio/tests/test_*.py): unittest in the audio venv.
 //
 //   node tools/test.mjs [--project <studio>]   (default: showcase/studio)
 import fs from "node:fs";
@@ -40,6 +41,18 @@ let failed = false;
 const ts = run("node", ["--test", "--test-reporter=spec", ...fs.readdirSync(out).map((f) => path.join(out, f))], { allowFail: true });
 failed ||= ts.status !== 0;
 fs.rmSync(out, { recursive: true, force: true });
+
+const nodeDir = path.join(ROOT, "tools", "tests");
+const nodeTests = fs.existsSync(nodeDir)
+  ? fs
+      .readdirSync(nodeDir)
+      .filter((f) => f.endsWith(".test.mjs"))
+      .map((f) => path.join(nodeDir, f))
+  : [];
+if (nodeTests.length) {
+  const nt = run("node", ["--test", "--test-reporter=spec", ...nodeTests], { allowFail: true });
+  failed ||= nt.status !== 0;
+}
 
 const py = path.join(ROOT, "audio", ".venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
 const pyPath = fs.existsSync(py) ? py : (process.env.PYTHON ?? "python");

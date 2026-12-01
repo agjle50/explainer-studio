@@ -29,6 +29,7 @@ import path from "node:path";
 import { abs, die, ensureDir, ffprobeFrames, parseArgs, run } from "./lib.mjs";
 import { ROOT, baseRenderOptions, bundleProject, loadMachine, loadRenderer, progressPrinter, withBrowser } from "./remotion.mjs";
 import { scenePlan } from "./scene-deps.mjs";
+import { audioChunkPlan, audioChunkSeconds, audioDurationMatches, audioFingerprint } from "./audio-chunks.mjs";
 import { startJob } from "./jobs.mjs";
 
 const a = parseArgs();
@@ -236,7 +237,7 @@ await withBrowser(R, machine, async (browser) => {
   if (wantAudio) {
     const sampleRate = c.defaultSampleRate ?? 48000;
     const audioFpFile = path.join(parts, "audio.fingerprint.json");
-    const audioFp = JSON.stringify({ comp: a.comp, F0, F1, fps: c.fps, chunk: opt.chunk, sampleRate, code: codeHash });
+    const audioFp = audioFingerprint({ comp: a.comp, F0, F1, fps: c.fps, chunk: opt.chunk, sampleRate, code: codeHash });
     const audioWavs = () => fs.readdirSync(parts).filter((f) => /^audio.*\.wav$/.test(f));
     // scene mode: SFX live in scene code, so any re-rendered scene means the audio is rendered again too
     const stale = (a.scenes && changed > 0) || !fs.existsSync(audioFpFile) || fs.readFileSync(audioFpFile, "utf8") !== audioFp;
@@ -246,13 +247,11 @@ await withBrowser(R, machine, async (browser) => {
     }
     fs.writeFileSync(audioFpFile, audioFp);
 
-    const audioPlan = [];
-    for (let s = F0, i = 0; s <= F1; s += opt.chunk, i++)
-      audioPlan.push({ s, e: Math.min(F1, s + opt.chunk - 1), name: `audio-chunk-${String(i).padStart(4, "0")}` });
+    const audioPlan = audioChunkPlan(F0, F1, opt.chunk);
     const totalAudio = audioPlan.reduce((n, p) => n + p.e - p.s + 1, 0);
-    const expectedSec = (p) => (p.e - p.s + 1) / c.fps;
+    const expectedSec = (p) => audioChunkSeconds(p, c.fps);
     const audioFile = (p) => path.join(parts, `${p.name}.wav`);
-    const cached = (p) => fs.existsSync(audioFile(p)) && Math.abs(wavSeconds(audioFile(p)) - expectedSec(p)) <= 0.05;
+    const cached = (p) => fs.existsSync(audioFile(p)) && audioDurationMatches(wavSeconds(audioFile(p)), expectedSec(p));
     let aDone = 0; // frames ready so far, cached chunks included
     let aRun = 0; // frames rendered in this run (the ETA's rate)
     const aStart = Date.now();
@@ -293,7 +292,7 @@ await withBrowser(R, machine, async (browser) => {
         })(progressPrinter(`audio chunk ${i}`)),
       });
       const got = wavSeconds(tmp);
-      if (Math.abs(got - expected) > 0.05)
+      if (!audioDurationMatches(got, expected))
         throw new Error(`audio chunk ${i} is ${Number.isFinite(got) ? `${got.toFixed(2)} s` : "unreadable"}, expected ${expected.toFixed(2)} s`);
       fs.renameSync(tmp, audioFile(p));
       aDone += frames;
@@ -304,7 +303,7 @@ await withBrowser(R, machine, async (browser) => {
     // Re-join when a chunk was (re)rendered or the joined WAV is missing/short (an interrupted join is not trusted);
     // when everything is cached, audio.wav keeps its mtime so a completed loudnorm pass is not repeated.
     const totalSec = totalAudio / c.fps;
-    if (aRun > 0 || !fs.existsSync(wav) || Math.abs(wavSeconds(wav) - totalSec) > 0.05) {
+    if (aRun > 0 || !fs.existsSync(wav) || !audioDurationMatches(wavSeconds(wav), totalSec)) {
       console.log("▶ joining audio chunks");
       job.update({ step: "audio", percent: 100, detail: "joining audio", etaSec: null });
       const audioList = path.join(parts, "audio-list.txt");
