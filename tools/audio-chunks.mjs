@@ -24,3 +24,14 @@ export const audioDurationMatches = (got, expected, tolerance = 0.05) => Number.
 export function audioFingerprint({ comp, F0, F1, fps, chunk, sampleRate, code }) {
   return JSON.stringify({ comp, F0, F1, fps, chunk, sampleRate, code });
 }
+
+/**
+ * Whether the cached audio chunks must be discarded. Two independent reasons: a missing or different fingerprint, or
+ * a --scenes run that re-rendered at least one scene. Sound effects live in scene code, and a scene can re-render for
+ * reasons the whole-bundle hash does not show (a cue moved, a re-render forced by the scene cache), so a changed
+ * scene alone is enough. Without --scenes the changed-scene count is meaningless and must never invalidate anything.
+ */
+export function audioIsStale({ sceneMode = false, changedScenes = 0, cachedFingerprint = null, fingerprint } = {}) {
+  if (sceneMode && changedScenes > 0) return true;
+  return cachedFingerprint == null || cachedFingerprint !== fingerprint;
+}

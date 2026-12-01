@@ -3,7 +3,7 @@
 // silently or, worse, reuse a stale or half-written chunk.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { audioChunkPlan, audioChunkSeconds, audioDurationMatches, audioFingerprint } from "../audio-chunks.mjs";
+import { audioChunkPlan, audioChunkSeconds, audioDurationMatches, audioFingerprint, audioIsStale } from "../audio-chunks.mjs";
 
 const ranges = (plan) => plan.map((p) => [p.s, p.e]);
 
@@ -95,5 +95,35 @@ describe("audioFingerprint", () => {
 
   it("ignores video-only settings, so a preview→final switch keeps the audio", () => {
     assert.equal(audioFingerprint({ ...base, crf: 16, x264: "slow", scale: 1 }), audioFingerprint({ ...base, crf: 23, x264: "veryfast", scale: 0.5 }));
+  });
+});
+
+describe("audioIsStale (--scenes invalidation)", () => {
+  const fp = audioFingerprint({ comp: "V01", F0: 0, F1: 1439, fps: 24, chunk: 1440, sampleRate: 48000, code: "abc123" });
+
+  it("keeps the audio when the fingerprint matches and no scene re-rendered", () => {
+    assert.equal(audioIsStale({ sceneMode: true, changedScenes: 0, cachedFingerprint: fp, fingerprint: fp }), false);
+  });
+
+  it("discards the audio when --scenes re-rendered a scene, even with a matching fingerprint", () => {
+    assert.equal(audioIsStale({ sceneMode: true, changedScenes: 1, cachedFingerprint: fp, fingerprint: fp }), true);
+    assert.equal(audioIsStale({ sceneMode: true, changedScenes: 7, cachedFingerprint: fp, fingerprint: fp }), true);
+  });
+
+  it("leaks no changed scenes into a normal render (the count is only read in --scenes mode)", () => {
+    assert.equal(audioIsStale({ sceneMode: false, changedScenes: 3, cachedFingerprint: fp, fingerprint: fp }), false);
+    assert.equal(audioIsStale({ changedScenes: 3, cachedFingerprint: fp, fingerprint: fp }), false);
+  });
+
+  it("discards the audio on the first run and whenever the fingerprint changes", () => {
+    assert.equal(audioIsStale({ cachedFingerprint: null, fingerprint: fp }), true);
+    assert.equal(audioIsStale({ cachedFingerprint: undefined, fingerprint: fp }), true);
+    assert.equal(audioIsStale({ cachedFingerprint: fp, fingerprint: fp.replace("abc123", "def456") }), true);
+    assert.equal(audioIsStale({ cachedFingerprint: fp.replace("abc123", "def456"), fingerprint: fp }), true);
+  });
+
+  it("still reports stale when the cache is missing and scenes changed", () => {
+    assert.equal(audioIsStale({ sceneMode: true, changedScenes: 2, cachedFingerprint: null, fingerprint: fp }), true);
+    assert.equal(audioIsStale({ sceneMode: true, changedScenes: 2, cachedFingerprint: null }), true);
   });
 });

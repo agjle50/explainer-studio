@@ -29,7 +29,7 @@ import path from "node:path";
 import { abs, die, ensureDir, ffprobeFrames, parseArgs, run } from "./lib.mjs";
 import { ROOT, baseRenderOptions, bundleProject, loadMachine, loadRenderer, progressPrinter, withBrowser } from "./remotion.mjs";
 import { scenePlan } from "./scene-deps.mjs";
-import { audioChunkPlan, audioChunkSeconds, audioDurationMatches, audioFingerprint } from "./audio-chunks.mjs";
+import { audioChunkPlan, audioChunkSeconds, audioDurationMatches, audioFingerprint, audioIsStale } from "./audio-chunks.mjs";
 import { startJob } from "./jobs.mjs";
 
 const a = parseArgs();
@@ -240,7 +240,8 @@ await withBrowser(R, machine, async (browser) => {
     const audioFp = audioFingerprint({ comp: a.comp, F0, F1, fps: c.fps, chunk: opt.chunk, sampleRate, code: codeHash });
     const audioWavs = () => fs.readdirSync(parts).filter((f) => /^audio.*\.wav$/.test(f));
     // scene mode: SFX live in scene code, so any re-rendered scene means the audio is rendered again too
-    const stale = (a.scenes && changed > 0) || !fs.existsSync(audioFpFile) || fs.readFileSync(audioFpFile, "utf8") !== audioFp;
+    const cachedFp = fs.existsSync(audioFpFile) ? fs.readFileSync(audioFpFile, "utf8") : null;
+    const stale = audioIsStale({ sceneMode: Boolean(a.scenes), changedScenes: changed, cachedFingerprint: cachedFp, fingerprint: audioFp });
     if (stale) {
       if (audioWavs().length) console.log("  ↻ audio stale (code, range or scenes changed): discarding old audio chunks");
       for (const f of audioWavs()) fs.rmSync(path.join(parts, f), { force: true });
