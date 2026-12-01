@@ -8,3 +8,5 @@ export * from "./Infrastructure";
 export * from "./Diagram";
 export * from "./flat";
 export * from "./flatDiagrams";
+export * from "./flatChip";
+export * from "./flatSignal";

@@ -27,6 +27,7 @@ export * from "./styles/flatRecipes";
 export * from "./styles/flatFx";
 export * from "./styles/flatProcedural";
 export * from "./styles/flatPeople";
+export * from "./styles/flatProps";
 export * from "./styles/flatCharts";
 export * from "./styles/flatInfo";
 export * from "./fx";

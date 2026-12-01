@@ -9,6 +9,11 @@ Machine: Ryzen 5 3500U, Vega 8 iGPU, ~7 GB RAM, Windows 10.
 - `<ThreeCanvas>` sets frameloop "never" while rendering and calls `advance()` per frame; animate only from `useCurrentFrame()`, never `useFrame` state.
 - drei `Environment` / `ContactShadows`: pass `frames={1}` (static) — saves time, deterministic.
 - `<Sequence>` inside a canvas needs `layout="none"`.
+- **An SVG filter (e.g. `fk-glow`) on a perfectly horizontal or vertical line makes it vanish**: the filter region is a
+  percentage of the element's bounding box, and a flat line's box has zero height (V01 scene 2's voltage panel was
+  empty). Draw the glow as a wider translucent stroke under the line, or use `filterUnits="userSpaceOnUse"`.
+- Wide "city of tiles" shots: a top-down grid big enough for a wide view is ~10,000 tiles a frame; a receding
+  field (`SwitchField`: big tiles in front, single rects far away) gives depth for ~1,500 elements.
 - Windows MAX_PATH: a project deep in Temp made headless Chrome fail with `spawn … ENOENT`. Keep project paths short.
 
 ## Project wiring

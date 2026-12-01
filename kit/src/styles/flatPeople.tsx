@@ -342,7 +342,7 @@ const HairBack: React.FC<{ style: number; head: Head; color: string }> = ({ styl
     />
   ) : null;
 
-/** Hair on top of the head. Styles: 0 side sweep · 1 bun · 2 curls · 3 long (front part). */
+/** Hair on top of the head. Styles: 0 side sweep · 1 bun · 2 curls · 3 long (front part) · 4 bald with a side fringe · 5 short, neat side part. */
 const HairFront: React.FC<{ style: number; head: Head; color: string }> = ({ style, head, color }) => (
   <>
     {style === 0 && (
@@ -371,11 +371,25 @@ const HairFront: React.FC<{ style: number; head: Head; color: string }> = ({ sty
         fill={color}
       />
     )}
+    {style === 4 &&
+      [-1, 1].map((side) => (
+        <path
+          key={side}
+          d={`M${head.x + side * head.r * 1.02},${head.y + head.r * 0.25} Q${head.x + side * head.r * 1.12},${head.y - head.r * 0.45} ${head.x + side * head.r * 0.62},${head.y - head.r * 0.72} Q${head.x + side * head.r * 0.82},${head.y - head.r * 0.2} ${head.x + side * head.r * 0.8},${head.y + head.r * 0.25} Z`}
+          fill={color}
+        />
+      ))}
+    {style === 5 && (
+      <path
+        d={`M${head.x - head.r * 1.02},${head.y - head.r * 0.05} Q${head.x - head.r * 1.05},${head.y - head.r * 1.12} ${head.x - head.r * 0.1},${head.y - head.r * 1.08} Q${head.x + head.r * 0.95},${head.y - head.r * 1.05} ${head.x + head.r * 1.02},${head.y - head.r * 0.2} Q${head.x + head.r * 0.3},${head.y - head.r * 0.62} ${head.x - head.r * 0.3},${head.y - head.r * 0.68} Q${head.x - head.r * 0.8},${head.y - head.r * 0.6} ${head.x - head.r * 1.02},${head.y - head.r * 0.05} Z`}
+        fill={color}
+      />
+    )}
   </>
 );
 
 export type Pose = "sit" | "stand" | "walk";
-export type Action = "idle" | "phone" | "wave" | "shrug" | "think" | "cheer";
+export type Action = "idle" | "phone" | "wave" | "shrug" | "think" | "cheer" | "type" | "reach" | "hold";
 export type Expression = "neutral" | "happy" | "surprised" | "confused" | "worried";
 
 /**
@@ -447,6 +461,15 @@ export const FlatCharacter: React.FC<{
   pants?: string;
   hair?: string;
   glow?: number;
+  /** override the seeded hair style (0–5; 4 = bald with a side fringe, 5 = short neat) */
+  hairStyle?: number;
+  /** period / character details for stand-ins: round glasses, a beard or moustache, a tie, an open coat (lab coat, jacket) */
+  glasses?: boolean;
+  beard?: "full" | "moustache";
+  tie?: string;
+  coat?: string;
+  /** what the hands hold for "hold" / "reach" (drawn at the right hand, body coordinates) */
+  holding?: React.ReactNode;
 }> = ({
   x,
   y,
@@ -464,10 +487,17 @@ export const FlatCharacter: React.FC<{
   pants = "#3b2f7e",
   hair,
   glow = 1,
+  hairStyle: hairOverride,
+  glasses,
+  beard,
+  tie,
+  coat,
+  holding,
 }) => {
   const id = useSvgId("chr");
   const r = rng(seed * 977 + 3);
-  const hairStyle = Math.floor(r() * 4);
+  const seededStyle = Math.floor(r() * 4);
+  const hairStyle = hairOverride ?? seededStyle;
   const sk = skin ?? SKINS[Math.floor(r() * SKINS.length)];
   const hc = hair ?? HAIR[Math.floor(r() * HAIR.length)];
   const skDark = shadeHex(sk, -0.14);
@@ -494,6 +524,14 @@ export const FlatCharacter: React.FC<{
         return { e: [side * 64, sy - 14], h: [side * 74, sy - 76], mitten: side * (8 + Math.sin(t * 6 + side) * 6) };
       case "shrug":
         return { e: [side * 58, sy + 44], h: [side * 94, sy + 24] };
+      case "type": // both hands forward on a desk / keyboard, fingers tapping
+        return { e: [side * 30 + 26, sy + 52], h: [side * 14 + 70, sy + 78 - Math.max(0, Math.sin(t * 11 + side * 1.7)) * 5], mitten: 80 };
+      case "reach": // right hand forward and up (writing on a board, reaching a shelf); left hand rests
+        return side === 1
+          ? { e: [58, sy + 20], h: [96 + Math.sin(t * 3) * 6, sy - 34 + Math.cos(t * 3) * 5], mitten: 20 }
+          : { e: [-50, sy + 46], h: [-46, sy + 92] };
+      case "hold": // both hands in front of the chest holding something up to look at
+        return { e: [side * 46, sy + 50], h: [side * 18 + 40, sy + 30], mitten: 60 };
       case "think":
         return side === 1 ? { e: [44, sy + 54], h: [head.x + 16, head.y + head.r * 0.95] } : { e: [-44, sy + 52], h: [30, sy + 58] };
       default:
@@ -628,6 +666,20 @@ export const FlatCharacter: React.FC<{
         d={`M-46,${hipY + 6} C-50,${hipY - 64} -40,${shoulderY + 4 + shrugUp} 0,${shoulderY - 2 + shrugUp} C40,${shoulderY + 4 + shrugUp} 50,${hipY - 64} 46,${hipY + 6} Z`}
         fill={shirt}
       />
+      {tie && (
+        <path
+          d={`M-6,${shoulderY + 4 + shrugUp} L6,${shoulderY + 4 + shrugUp} L9,${shoulderY + 70 + shrugUp} L0,${shoulderY + 82 + shrugUp} L-9,${shoulderY + 70 + shrugUp} Z`}
+          fill={tie}
+        />
+      )}
+      {coat &&
+        [-1, 1].map((side) => (
+          <path
+            key={side}
+            d={`M${side * 46},${hipY + 14} C${side * 50},${hipY - 64} ${side * 40},${shoulderY + 4 + shrugUp} ${side * 4},${shoulderY - 2 + shrugUp} L${side * 18},${shoulderY + 40 + shrugUp} L${side * 16},${hipY + 14} Z`}
+            fill={side < 0 ? coat : shadeHex(coat, -0.08)}
+          />
+        ))}
       {arm(-1)}
       {action === "phone" && (
         <g>
@@ -667,8 +719,26 @@ export const FlatCharacter: React.FC<{
             <circle key={side} cx={head.x + 4 + side * head.r * 0.55} cy={head.y + head.r * 0.36} r={head.r * 0.13} fill="#ff8f9e" opacity={0.35} />
           ))}
         <HairFront style={hairStyle} head={head} color={hc} />
+        {beard === "full" && (
+          <path
+            d={`M${head.x - head.r * 0.92},${head.y + head.r * 0.05} Q${head.x - head.r * 0.85},${head.y + head.r * 1.35} ${head.x + 4},${head.y + head.r * 1.42} Q${head.x + head.r * 0.9},${head.y + head.r * 1.35} ${head.x + head.r * 0.96},${head.y + head.r * 0.05} Q${head.x + head.r * 0.5},${head.y + head.r * 0.62} ${mx},${my - 2} Q${head.x - head.r * 0.5},${head.y + head.r * 0.62} ${head.x - head.r * 0.92},${head.y + head.r * 0.05} Z`}
+            fill={hc}
+          />
+        )}
+        {beard && (
+          <path
+            d={`M${mx - head.r * 0.34},${my - 3} Q${mx},${my - head.r * 0.26} ${mx + head.r * 0.34},${my - 3} Q${mx},${my - head.r * 0.08} ${mx - head.r * 0.34},${my - 3} Z`}
+            fill={shadeHex(hc, 0.06)}
+          />
+        )}
+        {glasses &&
+          [-1, 1].map((side) => (
+            <circle key={side} cx={ex(side)} cy={eyeY} r={head.r * 0.21} fill="#cfe9ff" fillOpacity={0.18} stroke="#241c44" strokeWidth={2.6} />
+          ))}
+        {glasses && <line x1={ex(-1) + head.r * 0.21} y1={eyeY} x2={ex(1) - head.r * 0.21} y2={eyeY} stroke="#241c44" strokeWidth={2.4} />}
       </g>
       {arm(1)}
+      {holding && <g transform={`translate(${hand(1).h[0]} ${hand(1).h[1]})`}>{holding}</g>}
     </g>
   );
 };
