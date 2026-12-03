@@ -238,11 +238,10 @@ const onPath = () => (process.env.PATH ?? "").split(path.delimiter).some((d) => 
 function install() {
   fs.mkdirSync(BIN, { recursive: true });
   if (process.platform === "win32") fs.writeFileSync(path.join(BIN, "es.cmd"), `@echo off\r\nnode "${path.join(ROOT, "es.mjs")}" %*\r\n`);
-  else {
-    fs.writeFileSync(path.join(BIN, "es"), `#!/bin/sh\nexec node "${path.join(ROOT, "es.mjs")}" "$@"\n`);
-    fs.chmodSync(path.join(BIN, "es"), 0o755);
-  }
-  console.log(`✔ launcher: ${path.join(BIN, process.platform === "win32" ? "es.cmd" : "es")}`);
+  // a sh launcher too, for Git Bash on Windows and for macOS/Linux (forward slashes work in every shell)
+  fs.writeFileSync(path.join(BIN, "es"), `#!/bin/sh\nexec node "${path.join(ROOT, "es.mjs").replace(/\\/g, "/")}" "$@"\n`);
+  fs.chmodSync(path.join(BIN, "es"), 0o755);
+  console.log(`✔ launchers: ${path.join(BIN, "es")}${process.platform === "win32" ? " (Git Bash) + es.cmd (PowerShell, cmd)" : ""}`);
   if (process.platform === "win32") {
     // the folder goes through an environment variable, never into the command text (no quoting or injection issues)
     const ps = `$b=$env:ES_BIN; $p=[Environment]::GetEnvironmentVariable('Path','User'); if(-not $p){$p=''}

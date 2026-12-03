@@ -2,6 +2,9 @@
 
 The framework improves as it's used. Each change is recorded as a fragment in `docs/maintain/changes/` (`tools/changes.mjs add`) and folded in here at each release (`tools/changes.mjs release`), newest first.
 
+## v2.0.2 · 2026-12-03
+- **es works in Git Bash**: es install also writes a sh launcher next to es.cmd, so es runs in Git Bash as well as PowerShell and cmd.
+
 ## v2.0.1 · 2026-12-03
 - **Jobs pane: native progress bar, 12-hour times**: The explainer-jobs pane draws the app's native progress bar (text bar fallback) and shows times in 12-hour format.
 
