@@ -1,0 +1,1 @@
+- **Questions as multiple-choice popups**: The project brief, onboarding and AGENTS rule 1 ask through the agent app's multiple-choice popup (Claude Code: AskUserQuestion) instead of a written list: up to 4 questions per popup, the recommendation first, Other for free answers, as many popups as it takes. Apps without one keep the numbered list.

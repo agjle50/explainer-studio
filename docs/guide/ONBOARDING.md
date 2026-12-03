@@ -40,7 +40,8 @@ maths explainers, ~180 MB, `es setup --manim`) are offered when a project needs 
   Everything carries over in the project's STATUS file."
 
 ## 4. What I need from you
-Ask these together, with defaults so they can just say "defaults". They set up the machine and the first project;
+Ask these together, with defaults so they can just say "defaults", in multiple-choice popups when the app has
+them (Claude Code: `AskUserQuestion`, up to 4 per popup; "Other" takes a free answer such as the topic or a path). They set up the machine and the first project;
 the full questionnaire for each project follows in step 5 (`docs/reference/templates/project-brief.md`):
 1. Topic, or the notes / course material to turn into videos (a folder path is fine).
 2. Who it's for and how deep: maximum (every concept explained fully, default for courses) or focused.

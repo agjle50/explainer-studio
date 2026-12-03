@@ -27,7 +27,8 @@ in `--project` itself. Output is brief by default (✔ ✖ ⚠ ▶ lines; the fu
 ## The user's rules (defaults; `local/RULES.md` and a project's STATUS.md may refine them)
 1. **Unknowns first; ask, never guess.** Before a task, list what the user must decide and wait for the answers. A new
    project starts with the full questionnaire (`docs/reference/templates/project-brief.md`); an ambiguous,
-   incomplete or contradictory answer gets a follow-up question, never a guess.
+   incomplete or contradictory answer gets a follow-up question, never a guess. **Ask through multiple-choice
+   popups** when the app has them (Claude Code: `AskUserQuestion`), as many as it takes, never a written list.
 2. **Ask before building.** Offer options with a recommendation; the user approves design or architecture before
    anything is final (checkpoints: [docs/guide/WORKFLOW.md](docs/guide/WORKFLOW.md)).
 3. **Style and depth are the user's choice.** Style menu: [docs/guide/STYLES.md](docs/guide/STYLES.md) (standard:

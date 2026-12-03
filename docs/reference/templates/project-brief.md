@@ -5,6 +5,13 @@ planned, scripted or built until it is answered. The style brief (`style-brief.m
 (`docs/guide/TOOLS.md`) follows both.
 
 **How to ask (rules)**
+- **Popups, not text.** When the agent app has a multiple-choice question popup (Claude Code: `AskUserQuestion`), ask
+  every question through it, never as a written list: up to 4 questions per popup, 2–4 options each, your
+  recommendation first and marked "(Recommended)", a short description on each option. The popup always adds "Other"
+  for a free answer, so open questions (the topic, a folder path, names to pronounce) go there too, with likely
+  answers as options. Use as many popups as it takes: many short popups beat one long message. `multiSelect` when
+  several answers can be true (extras, sources to avoid). Apps without a popup: the same questions as a numbered
+  list with options.
 - Ask in rounds, not one wall of questions: **round 1** sections 1–4, **round 2** sections 5–10, **round 3**
   sections 11–13. Skip a question only when an earlier answer already settles it (say which).
 - Every question gets options and a recommendation, so a quick "yes" is enough.
