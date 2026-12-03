@@ -2,6 +2,9 @@
 
 The framework improves as it's used. Each change is recorded as a fragment in `docs/maintain/changes/` (`tools/changes.mjs add`) and folded in here at each release (`tools/changes.mjs release`), newest first.
 
+## v2.0.3 · 2026-12-03
+- **Jobs pane: live updates, spinner, folding Recent**: Progress is written 4 times a second and the pane reads it every 250 ms while a job runs (every 5 s when idle). Running jobs show a bold braille spinner; the Recent list folds into one clickable row. The pane installs as a plugin from this repo's marketplace (explainer-jobs 0.6.0).
+
 ## v2.0.2 · 2026-12-03
 - **es works in Git Bash**: es install also writes a sh launcher next to es.cmd, so es runs in Git Bash as well as PowerShell and cmd.
 

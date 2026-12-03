@@ -57,7 +57,7 @@ class Job:
 
     def _put(self, force: bool = False) -> None:
         t = time.monotonic()
-        if not force and t - self._last < 1.0:
+        if not force and t - self._last < 0.25:  # 4 writes a second, like tools/render/jobs.mjs
             return
         self._last = t
         self.entry["updated"] = _now()

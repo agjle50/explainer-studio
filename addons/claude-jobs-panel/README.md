@@ -13,5 +13,6 @@ Install it once and every Claude Code session has it. The framework repo is its 
     /plugin install explainer-jobs --marketplace agjle50/explainer-studio
 
 or, from a local clone: `claude plugin marketplace add <path to explainer-studio>` then
-`claude plugin install explainer-jobs@explainer-studio --scope user`. A local install reads this folder directly, so a
-`git pull` of the framework updates the pane too.
+`claude plugin install explainer-jobs@explainer-studio --scope user`. Claude Code installs a copy, so after changing
+this folder: bump `version` in `.claude-plugin/plugin.json`, then run `claude plugin marketplace update explainer-studio`
+and `claude plugin update explainer-jobs@explainer-studio`, and restart Claude Code.

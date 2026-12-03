@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 
 export const STALL_MS = 2 * 60 * 1000;
 export const KEEP_MS = 24 * 60 * 60 * 1000;
+export const WRITE_MS = 250; // progress writes: ~300 bytes, 4 a second, too small to slow a render
 export const jobsDir = () => process.env.EXPLAINER_JOBS_DIR || path.join(os.homedir(), ".explainer-studio", "jobs");
 const safeId = (id) =>
   String(id)
@@ -120,7 +121,7 @@ export function list({ sweep = true, now = Date.now() } = {}) {
 /**
  * Start (or join) a job. With EXPLAINER_JOB set, joins that job: updates its entry and leaves the final state to
  * its owner. Returns a handle: update({ step, stepIndex, steps, percent, detail, etaSec }), done(), fail(msg).
- * Writes are throttled to one a second unless forced (a new step or the end); errors never stop the tool.
+ * Writes are throttled to four a second (WRITE_MS) unless forced (a new step or the end); errors never stop the tool.
  */
 export function startJob({ name, project, id, steps } = {}) {
   const joined = process.env.EXPLAINER_JOB;
@@ -154,7 +155,7 @@ export function startJob({ name, project, id, steps } = {}) {
   let last = 0;
   const put = (force) => {
     const t = Date.now();
-    if (!force && t - last < 1000) return;
+    if (!force && t - last < WRITE_MS) return;
     last = t;
     entry.updated = now();
     try {

@@ -4,9 +4,9 @@ import type { Engine, Register } from "claude-code";
 import type { Job } from "../types";
 
 // Explainer Studio writes one small JSON file per long job (render, preview, voicing, ad render, queue) to
-// ~/.explainer-studio/jobs/, about once a second (tools/render/jobs.mjs). This pane reads them every 2 s and draws a
-// bar per running job; stalled (no update for 2 min: a sleeping laptop) and failed jobs are flagged; jobs that
-// finished in the last 6 h are listed below. It opens by itself when a job starts; /jobs opens it any time.
+// ~/.explainer-studio/jobs/, four times a second (tools/render/jobs.mjs). This pane reads them every 250 ms while a job
+// runs (5 s when idle, so open sessions cost nothing) and draws a bar and a spinner per running job; stalled (no update for 2 min: a sleeping laptop) and failed jobs are flagged; jobs that
+// finished in the last 6 h sit under a folded "Recent" row (press it to open). It opens by itself when a job starts; /jobs opens it any time.
 const PANE = "explainer-jobs";
 const STALL_MS = 2 * 60 * 1000;
 const RECENT_MS = 6 * 60 * 60 * 1000;
@@ -21,7 +21,13 @@ const bar = (pct: number, width: number) => {
 const hhmm = (iso: string) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
 const view = (j: Job, now: number) => (j.state === "running" && now - Date.parse(j.updated) > STALL_MS ? "stalled" : j.state);
 
+const SPIN = ["⣾", "⣽", "⣻", "⢿", "⡿", "⣟", "⣯", "⣷"]; // the dense braille spinner: fuller, easier to see than ⠋⠙⠹
+const FAST_MS = 250;
+const IDLE_EVERY = 20; // idle: read once every 20 ticks = 5 s
+
 let dir: string | null = null;
+let tick = 0;
+let showRecent = false; // the Recent list starts folded
 let wasRunning = false;
 
 /** Read every job file; keep running ones and those finished recently, newest first. */
@@ -50,7 +56,7 @@ async function poll($: Engine): Promise<void> {
   const running = list.filter((j) => view(j, now) === "running");
   // status line: the first running job, compact
   if (running.length) {
-    const j = running[0];
+    const j = running[0]!;
     $.ui.status(`${j.name}${j.percent != null ? ` ${Math.round(j.percent)} %` : ""}${j.etaSec != null ? ` · ${eta(j.etaSec)}` : ""}${running.length > 1 ? ` (+${running.length - 1})` : ""}`);
   } else $.ui.status(undefined);
   // a job just started: show the pane
@@ -65,7 +71,10 @@ export const register: Register = (on) => {
     dir = home ? `${String(home).replace(/\\/g, "/")}/.explainer-studio/jobs` : null;
     await $.command.register({ name: "jobs", description: "Show Explainer Studio's job progress pane" });
     await poll($);
-    $.clock.every(2000, () => poll($));
+    $.clock.every(FAST_MS, () => {
+      tick++;
+      if (wasRunning || tick % IDLE_EVERY === 0) return poll($);
+    });
     return next(e);
   });
 
@@ -76,7 +85,7 @@ export const register: Register = (on) => {
   });
 
   on("ui.render", { component: "Pane", requestId: PANE }, async ($, e) => {
-    const { Box, Text, Progress } = $.ui.resolve(e) as ReturnType<typeof $.ui.resolve> & { Progress?: any };
+    const { Box, Text, Button, Progress } = $.ui.resolve(e) as ReturnType<typeof $.ui.resolve> & { Progress?: any };
     const list = await read($, jobs);
     const now = Date.now();
     const width = Math.max(10, Math.min(40, (e.viewport?.columns ?? 50) - 12));
@@ -84,12 +93,13 @@ export const register: Register = (on) => {
     const finished = list.filter((j) => j.state !== "running");
     return (
       <Box flexDirection="column">
-        {list.length === 0 && <Text dimColor>No Explainer Studio jobs running. Renders, previews, voicing and ad renders show here.</Text>}
+        {active.length === 0 && <Text dimColor>No Explainer Studio jobs running. Renders, previews, voicing and ad renders show here.</Text>}
         {active.map((j) => {
           const v = view(j, now);
           return (
             <Box flexDirection="column" marginBottom={1}>
               <Text bold color={v === "stalled" ? "yellow" : undefined}>
+                <Text bold color={v === "stalled" ? "yellow" : "cyan"}>{v === "stalled" ? "⏸" : SPIN[tick % SPIN.length]}  </Text>
                 {j.name}
                 {j.project ? `  · ${j.project}` : ""}
               </Text>
@@ -106,13 +116,26 @@ export const register: Register = (on) => {
             </Box>
           );
         })}
-        {finished.length > 0 && <Text dimColor>Recent</Text>}
-        {finished.slice(0, 8).map((j) => (
-          <Text color={j.state === "failed" ? "red" : "green"}>
-            {j.state === "failed" ? "✖" : "✔"} {j.name} · {j.state} {hhmm(j.updated)}
-            {j.state === "failed" && j.detail ? ` · ${j.detail}` : ""}
-          </Text>
-        ))}
+        {finished.length > 0 && (
+          <Button
+            key="recent"
+            onPress={() => {
+              showRecent = !showRecent;
+              return update($, jobs, (l) => [...l]); // redraw
+            }}
+          >
+            <Text dimColor>
+              {showRecent ? "▾" : "▸"} Recent ({finished.length})
+            </Text>
+          </Button>
+        )}
+        {showRecent &&
+          finished.slice(0, 8).map((j) => (
+            <Text color={j.state === "failed" ? "red" : "green"}>
+              {j.state === "failed" ? "✖" : "✔"} {j.name} · {j.state} {hhmm(j.updated)}
+              {j.state === "failed" && j.detail ? ` · ${j.detail}` : ""}
+            </Text>
+          ))}
       </Box>
     );
   });
