@@ -18,7 +18,7 @@ import { useSvgId } from "./flatProcedural";
  *   <Vignette/>      darkened corners (HTML overlay)
  *   <Bloom/>         glow around its children (blurred copy, screen-blended); use on small hero elements only
  *   <Graded/>        colour grade for a whole shot (CSS filter)
- * Render cost: Caustics and Grain use feTurbulence; measure with tools/benchmark.mjs or a 96-frame render.
+ * Render cost: Caustics and Grain use feTurbulence; measure with tools/setup/benchmark.mjs or a 96-frame render.
  */
 
 /** Seeded organic value in [-1, 1] that changes smoothly with t (re-export-free helper over @remotion/noise). */

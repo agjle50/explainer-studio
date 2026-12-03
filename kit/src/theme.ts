@@ -22,7 +22,7 @@ const mono = loadMono("normal", { weights: ["400", "600"], subsets: ["latin"] })
 
 export const fonts = { sans: inter.fontFamily, mono: mono.fontFamily };
 
-// Type scale for 1920×1080 (see docs/styles/branch-dark.md)
+// Type scale for 1920×1080 (see docs/guide/styles/branch-dark.md)
 export const type = {
   kicker: 20,
   title: 34,

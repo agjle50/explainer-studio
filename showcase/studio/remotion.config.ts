@@ -11,4 +11,4 @@ const { applyKit } = require(`${process.env.EXPLAINER_STUDIO ?? require("path").
 Config.setRspack(true);
 Config.setDefaultPremountInSeconds(2);
 Config.setConcurrency(2); // tune per machine (7 GB RAM → 2)
-applyKit(Config, { packs: ["networking","common","characters"] });
+applyKit(Config, { packs: ["networking", "common", "characters"] });

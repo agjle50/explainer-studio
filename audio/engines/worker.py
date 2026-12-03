@@ -25,7 +25,7 @@ import soundfile as sf
 sys.stdout.reconfigure(encoding="utf-8")
 
 
-# Supply-chain pin (docs/ENGINEERING.md §9): the exact Hugging Face revision + SHA-256 of every file we load.
+# Supply-chain pin (docs/maintain/ENGINEERING.md §9): the exact Hugging Face revision + SHA-256 of every file we load.
 # Weights are safetensors; conds.pt is loaded with torch weights_only — verifying it first means only the known
 # file is ever unpickled. Update deliberately: new revision → re-hash → commit.
 CHATTERBOX = {

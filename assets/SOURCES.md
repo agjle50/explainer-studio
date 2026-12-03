@@ -28,7 +28,7 @@ Every reusable asset in `assets/` is listed here. Add a row the moment you downl
 | `ClaudeAnimationBase` | github.com/JohnHeibel/ClaudeAnimationBase | MIT (Clawd character is Anthropic's — not licensed) | hand-painted cartoon animation kit (p5.js + p5.brush) |
 | `mcp-for-blender` | github.com/ahujasid/mcp-for-blender | MIT | MCP server + Blender addon: Claude drives Blender (modelling/rendering) |
 | `librosa` | github.com/librosa/librosa | ISC | audio analysis: tempo, beats, onsets, loudness, spectra |
-| `claude-animation-skills` | github.com/artemnovitckii/claude-animation-skills | MIT (fonts OFL) | 10 reel styles, Parakeet word timings, code-made music/SFX, procedural textures, cartoon humans + IK — see docs/AUDIT-2026-11-26.md |
+| `claude-animation-skills` | github.com/artemnovitckii/claude-animation-skills | MIT (fonts OFL) | 10 reel styles, Parakeet word timings, code-made music/SFX, procedural textures, cartoon humans + IK — see docs/maintain/audits/AUDIT-2026-11-26.md |
 | `three.js` | github.com/mrdoob/three.js | MIT | full source + examples, shaders, addons, sample models/HDRIs/textures |
 Update: `git -C vendor/<name> pull --depth 1`.
 
@@ -38,10 +38,10 @@ Update: `git -C vendor/<name> pull --depth 1`.
 | ferndale_studio_04_1k, monochrome_studio_02_1k (studio softboxes — best for product/hardware shots) | Poly Haven (via three.js examples) | CC0 |
 | moonless_golf_1k (night), pedestrian_overpass_1k, quarry_01_1k, venice_sunset_1k, blouberg_sunrise_2_1k, spruit_sunrise_1k, san_giuseppe_bridge_2k | Poly Haven (via three.js examples) | CC0 |
 Skipped (license unclear): 752-hdri-skies-com_1k, lobe.hdr, spot1Lux.hdr, the .hdr.jpg variants.
-Use in R3F: `<Environment files={staticFile("kit/hdri/ferndale_studio_04_1k.hdr")} />` after `tools/sync-assets.mjs`.
+Use in R3F: `<Environment files={staticFile("kit/hdri/ferndale_studio_04_1k.hdr")} />` after `tools/build/sync-assets.mjs`.
 
 ## Fonts (`assets/fonts/`, from claude-animation-skills kit 2026-11-26)
-Inter (500/600/700), Inter Tight (700/800), JetBrains Mono (500), Poppins (400/500/600), Pixelify Sans (700) — woff2, SIL Open Font License 1.1 (OFL-*.txt alongside). Use via @font-face from `public/kit/fonts/` after `tools/sync-assets.mjs`.
+Inter (500/600/700), Inter Tight (700/800), JetBrains Mono (500), Poppins (400/500/600), Pixelify Sans (700) — woff2, SIL Open Font License 1.1 (OFL-*.txt alongside). Use via @font-face from `public/kit/fonts/` after `tools/build/sync-assets.mjs`.
 
 ## Sound library (`assets/sfx/lib`, imported 2026-11-27, approved by the user)
 | pack | files | licence | from |

@@ -1,129 +1,98 @@
-// Unit tests for the render tool's pure audio-chunk logic. Run: node tools/test.mjs (node:test, no dependencies).
-// These protect resume: wrong boundaries, wrong durations or an unstable fingerprint either re-render everything
-// silently or, worse, reuse a stale or half-written chunk.
+// Unit tests for the render tool's pure audio logic. Run: node tools/maintain/test.mjs (node:test, no dependencies).
+// These protect resume and invalidation: a wrong length or an unstable key either re-renders audio for nothing or,
+// worse, reuses a stale or half-written chunk (wrong sound, or sound drifting out of sync).
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
-import { audioChunkPlan, audioChunkSeconds, audioDurationMatches, audioFingerprint, audioIsStale } from "../audio-chunks.mjs";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { after, describe, it } from "node:test";
+import { audioAssetsHash, chunkAudioKey, chunkAudioValid, expectedSamples, samplesMatch } from "../lib/audio-chunks.mjs";
 
-const ranges = (plan) => plan.map((p) => [p.s, p.e]);
-
-describe("audioChunkPlan", () => {
-  it("covers the range exactly, in order, with no gaps or overlaps", () => {
-    const plan = audioChunkPlan(0, 47, 24);
-    assert.deepEqual(ranges(plan), [
-      [0, 23],
-      [24, 47],
-    ]);
-    assert.deepEqual(
-      plan.map((p) => p.name),
-      ["audio-chunk-0000", "audio-chunk-0001"],
-    );
-    assert.equal(plan[0].s, 0);
-    assert.equal(plan.at(-1).e, 47);
-    for (let i = 1; i < plan.length; i++) assert.equal(plan[i].s, plan[i - 1].e + 1);
+describe("expectedSamples + samplesMatch", () => {
+  it("is frames × rate ÷ fps", () => {
+    assert.equal(expectedSamples(48, 24, 48000), 96000);
+    assert.equal(expectedSamples(1440, 24, 48000), 2880000);
+    assert.equal(expectedSamples(30, 30, 44100), 44100);
   });
 
-  it("makes the last chunk shorter when the range does not divide evenly", () => {
-    assert.deepEqual(ranges(audioChunkPlan(0, 50, 20)), [
-      [0, 19],
-      [20, 39],
-      [40, 50],
-    ]);
+  it("rounds fractional fps and allows ±1 sample for it", () => {
+    const n = expectedSamples(1000, 29.97, 48000);
+    assert.equal(n, Math.round((1000 * 48000) / 29.97));
+    assert.equal(samplesMatch(n + 1, n), true);
+    assert.equal(samplesMatch(n - 1, n), true);
   });
 
-  it("renders one chunk when the chunk size exceeds the range", () => {
-    assert.deepEqual(ranges(audioChunkPlan(100, 120, 1000)), [[100, 120]]);
-  });
-
-  it("keeps a non-zero start frame (--frames / --at renders)", () => {
-    const plan = audioChunkPlan(100, 199, 30);
-    assert.deepEqual(ranges(plan), [
-      [100, 129],
-      [130, 159],
-      [160, 189],
-      [190, 199],
-    ]);
-    assert.equal(
-      plan.reduce((n, p) => n + (p.e - p.s + 1), 0),
-      100,
-    );
-  });
-
-  it("rejects ranges and chunk sizes that would silently lose audio", () => {
-    assert.throws(() => audioChunkPlan(10, 9, 10));
-    assert.throws(() => audioChunkPlan(-1, 10, 10));
-    assert.throws(() => audioChunkPlan(0, 10, 0));
-    assert.throws(() => audioChunkPlan(0, 10, 2.5));
-    assert.throws(() => audioChunkPlan(0.5, 10, 10));
+  it("rejects anything that would drift: 2 samples off, truncated, long or unreadable", () => {
+    assert.equal(samplesMatch(96000, 96000), true);
+    assert.equal(samplesMatch(96002, 96000), false);
+    assert.equal(samplesMatch(95000, 96000), false); // the old 0.05 s tolerance accepted 2,400 samples off
+    assert.equal(samplesMatch(NaN, 96000), false);
+    assert.equal(samplesMatch(null, 96000), false);
+    assert.equal(samplesMatch(Infinity, 96000), false);
   });
 });
 
-describe("audioChunkSeconds + audioDurationMatches", () => {
-  it("turns frames into seconds with the composition's fps", () => {
-    assert.equal(audioChunkSeconds({ s: 0, e: 23 }, 24), 1);
-    assert.equal(audioChunkSeconds({ s: 24, e: 47 }, 24), 1);
-    assert.equal(audioChunkSeconds({ s: 0, e: 15 }, 24), 16 / 24);
-  });
+describe("chunkAudioKey", () => {
+  const base = { comp: "V01", s: 0, e: 1439, fps: 24, sampleRate: 48000, assets: "a1", code: "c1" };
 
-  it("accepts a complete WAV and rejects truncated, long or unreadable ones", () => {
-    assert.equal(audioDurationMatches(2, 2), true);
-    assert.equal(audioDurationMatches(2.04, 2), true);
-    assert.equal(audioDurationMatches(1.96, 2), true);
-    assert.equal(audioDurationMatches(1.5, 2), false);
-    assert.equal(audioDurationMatches(2.5, 2), false);
-    assert.equal(audioDurationMatches(NaN, 2), false);
-    assert.equal(audioDurationMatches(Infinity, 2), false);
-  });
-});
-
-describe("audioFingerprint", () => {
-  const base = { comp: "V01", F0: 0, F1: 1439, fps: 24, chunk: 1440, sampleRate: 48000, code: "abc123" };
-
-  it("is stable for the same render inputs (cache hit)", () => {
-    assert.equal(audioFingerprint(base), audioFingerprint({ ...base }));
-    assert.deepEqual(JSON.parse(audioFingerprint(base)), base);
+  it("is stable for the same inputs (cache hit)", () => {
+    assert.equal(chunkAudioKey(base), chunkAudioKey({ ...base }));
   });
 
   it("changes for every input that can change the samples", () => {
-    for (const k of ["comp", "F0", "F1", "fps", "chunk", "sampleRate", "code"])
-      assert.notEqual(
-        audioFingerprint({ ...base, [k]: typeof base[k] === "number" ? base[k] + 1 : `${base[k]}x` }),
-        audioFingerprint(base),
-        `${k} must invalidate the audio`,
-      );
+    for (const k of ["comp", "s", "e", "fps", "sampleRate", "assets", "code"])
+      assert.notEqual(chunkAudioKey({ ...base, [k]: typeof base[k] === "number" ? base[k] + 1 : `${base[k]}x` }), chunkAudioKey(base), `${k} must invalidate`);
   });
 
   it("ignores video-only settings, so a preview→final switch keeps the audio", () => {
-    assert.equal(audioFingerprint({ ...base, crf: 16, x264: "slow", scale: 1 }), audioFingerprint({ ...base, crf: 23, x264: "veryfast", scale: 0.5 }));
+    assert.equal(chunkAudioKey({ ...base, crf: 16, scale: 1 }), chunkAudioKey({ ...base, crf: 23, scale: 0.5 }));
+  });
+
+  describe("--scenes mode", () => {
+    const sc = { ...base, sceneFp: "scene-A", timeline: "t1" };
+    it("follows the chunk's scene fingerprint, not the whole bundle (other scenes' edits keep this audio)", () => {
+      assert.equal(chunkAudioKey({ ...sc, code: "c2" }), chunkAudioKey(sc));
+      assert.notEqual(chunkAudioKey({ ...sc, sceneFp: "scene-A2" }), chunkAudioKey(sc));
+    });
+    it("still changes with the timeline (music level, ducking) and the audio files", () => {
+      assert.notEqual(chunkAudioKey({ ...sc, timeline: "t2" }), chunkAudioKey(sc));
+      assert.notEqual(chunkAudioKey({ ...sc, assets: "a2" }), chunkAudioKey(sc));
+    });
   });
 });
 
-describe("audioIsStale (--scenes invalidation)", () => {
-  const fp = audioFingerprint({ comp: "V01", F0: 0, F1: 1439, fps: 24, chunk: 1440, sampleRate: 48000, code: "abc123" });
-
-  it("keeps the audio when the fingerprint matches and no scene re-rendered", () => {
-    assert.equal(audioIsStale({ sceneMode: true, changedScenes: 0, cachedFingerprint: fp, fingerprint: fp }), false);
+describe("chunkAudioValid", () => {
+  const key = chunkAudioKey({ comp: "V01", s: 0, e: 47, fps: 24, sampleRate: 48000, assets: "a", code: "c" });
+  const ok = { storedKey: key, key, samples: 96000, frames: 48, fps: 24, sampleRate: 48000 };
+  it("accepts the right key with the exact length", () => assert.equal(chunkAudioValid(ok), true));
+  it("rejects a missing or different key", () => {
+    assert.equal(chunkAudioValid({ ...ok, storedKey: null }), false);
+    assert.equal(chunkAudioValid({ ...ok, storedKey: `${key}x` }), false);
   });
-
-  it("discards the audio when --scenes re-rendered a scene, even with a matching fingerprint", () => {
-    assert.equal(audioIsStale({ sceneMode: true, changedScenes: 1, cachedFingerprint: fp, fingerprint: fp }), true);
-    assert.equal(audioIsStale({ sceneMode: true, changedScenes: 7, cachedFingerprint: fp, fingerprint: fp }), true);
+  it("rejects a half-written or unreadable file", () => {
+    assert.equal(chunkAudioValid({ ...ok, samples: 40000 }), false);
+    assert.equal(chunkAudioValid({ ...ok, samples: NaN }), false);
   });
+});
 
-  it("leaks no changed scenes into a normal render (the count is only read in --scenes mode)", () => {
-    assert.equal(audioIsStale({ sceneMode: false, changedScenes: 3, cachedFingerprint: fp, fingerprint: fp }), false);
-    assert.equal(audioIsStale({ changedScenes: 3, cachedFingerprint: fp, fingerprint: fp }), false);
-  });
+describe("audioAssetsHash", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "es-assets-"));
+  after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(dir, "narration"));
+  const wav = path.join(dir, "narration", "V01.wav");
+  fs.writeFileSync(wav, "aaaa");
+  fs.writeFileSync(path.join(dir, "frame.png"), "png");
+  const h0 = audioAssetsHash(dir);
 
-  it("discards the audio on the first run and whenever the fingerprint changes", () => {
-    assert.equal(audioIsStale({ cachedFingerprint: null, fingerprint: fp }), true);
-    assert.equal(audioIsStale({ cachedFingerprint: undefined, fingerprint: fp }), true);
-    assert.equal(audioIsStale({ cachedFingerprint: fp, fingerprint: fp.replace("abc123", "def456") }), true);
-    assert.equal(audioIsStale({ cachedFingerprint: fp.replace("abc123", "def456"), fingerprint: fp }), true);
+  it("is stable when nothing changed", () => assert.equal(audioAssetsHash(dir), h0));
+  it("changes when an audio file is replaced under the same name (re-voiced narration)", () => {
+    fs.writeFileSync(wav, "bbbbbb");
+    assert.notEqual(audioAssetsHash(dir), h0);
   });
-
-  it("still reports stale when the cache is missing and scenes changed", () => {
-    assert.equal(audioIsStale({ sceneMode: true, changedScenes: 2, cachedFingerprint: null, fingerprint: fp }), true);
-    assert.equal(audioIsStale({ sceneMode: true, changedScenes: 2, cachedFingerprint: null }), true);
+  it("ignores non-audio files", () => {
+    const h1 = audioAssetsHash(dir);
+    fs.writeFileSync(path.join(dir, "frame.png"), "png2");
+    assert.equal(audioAssetsHash(dir), h1);
   });
+  it("is empty-safe for a missing folder", () => assert.equal(typeof audioAssetsHash(path.join(dir, "nope")), "string"));
 });

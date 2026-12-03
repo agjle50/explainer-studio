@@ -1,5 +1,5 @@
 """
-Subtitles (SRT) that follow broadcast rules (docs/CRAFT.md §11):
+Subtitles (SRT) that follow broadcast rules (docs/guide/CRAFT.md §11):
   ≤ 42 characters per line, ≤ 2 lines per cue, ≤ 20 characters per second (spaces + punctuation count),
   ≥ 5/6 s on screen (20 frames @ 24 fps), ≤ 7 s, ≥ 2 frames between cues, lines broken at grammar
   boundaries (after punctuation, before conjunctions/prepositions), never mid-phrase if avoidable.

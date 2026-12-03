@@ -1,7 +1,7 @@
 {
   "name": "@explainer-studio/kit",
   "private": true,
-  "description": "Explainer Studio core kit. Not installed: projects import it through the @kit alias (kit/remotion-kit.cjs). These are the versions the kit is TESTED with \u00e2\u20ac\u201d tools/new-project.mjs installs exactly these, tools/check.mjs verifies a project matches.",
+  "description": "Explainer Studio core kit. Not installed: projects import it through the @kit alias (kit/remotion-kit.cjs). These are the versions the kit is TESTED with — tools/setup/new-project.mjs installs exactly these, tools/maintain/check.mjs verifies a project matches.",
   "license": "MIT",
   "peerDependencies": {
     "remotion": "4.0.547",
@@ -36,5 +36,10 @@
   "devPeerDependencies": {
     "@types/three": "^0.187.0",
     "typescript": "^5.9.3"
-  }
+  },
+  "overrides": {
+    "ws": "^8.23.1",
+    "cross-spawn": "^7.1.2"
+  },
+  "overridesWhy": "Security pins for transitive dependencies of Remotion 4.0.547 (npm audit 2026-12-02): ws < 8.23.0 memory-exhaustion DoS (GHSA-37g9-w4hg-h9qr), cross-spawn < 7.1.0 Windows batch-file command injection (GHSA-ghv9-86vm-4v8m). Remove a pin once Remotion ships the fixed version itself."
 }

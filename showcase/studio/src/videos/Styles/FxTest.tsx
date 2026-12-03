@@ -15,7 +15,7 @@ import { scanlines } from "@remotion/effects/scanlines";
 import { FLAT2, FlatStage, Moon, SvgTag, SvgText, Tree } from "@kit";
 
 /**
- * Effects smoke test: one GPU effect per frame (0 = none) over the same flat scene, so tools/stills.mjs can show which
+ * Effects smoke test: one GPU effect per frame (0 = none) over the same flat scene, so tools/look/stills.mjs can show which
  * @remotion/effects run on this machine's renderer. Frames: 0 none · 1 glow · 2 light leak · 3 chromatic aberration ·
  * 4 lens blur · 5 film burn · 6 snow · 7 rain · 8 halftone · 9 vignette · 10 lightning · 11 shine · 12 scanlines.
  */

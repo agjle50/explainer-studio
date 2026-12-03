@@ -9,7 +9,7 @@ runs in its **own venv** here (their PyTorch versions clash with each other and 
 | qwen3tts | `qwen3tts/` | 3.12 | ~0.08× (≈ 3.8 h) + ~24 min load | 3.5 GB | Apache-2.0. Built-in speakers + style instruction. |
 | voxcpm | `voxcpm/` | 3.12 | ~0.02× (≈ 15 h) | 3.9 GB | Too slow for full episodes on this machine. |
 
-Install: `node tools/setup.mjs --engine chatterbox` (creates `<engine>/.venv` from `<engine>/requirements.lock`, `--no-deps`).
+Install: `node tools/setup/setup.mjs --engine chatterbox` (creates `<engine>/.venv` from `<engine>/requirements.lock`, `--no-deps`).
 Chatterbox runs on newer, patched libraries than it pins (torch 2.15, transformers 5.24, diffusers 0.43 — verified, see SECURITY.md),
 without its unused gradio demo UI, with a `pkg_resources` shim in `worker.py` for its watermarker.
 Try an engine upgrade safely: build a second venv and run `EXPLAINER_ENGINE_VENV=<venv> python audio/tts.py …` on a sample.
@@ -24,4 +24,4 @@ Other files: `bench.py` (speed/RAM audition of one text), `compare.py` (Whisper 
 
 New engine: add an adapter to `worker.py` (`load()` returns `gen(text) -> (float32 audio, sample_rate)`), install
 its venv, `uv pip freeze --python <venv> > <engine>/requirements.lock`, add it to `ENGINES` in `tts.py` and
-`tools/setup.mjs`.
+`tools/setup/setup.mjs`.

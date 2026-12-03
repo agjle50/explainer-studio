@@ -13,8 +13,8 @@ import { lightTrail } from "@remotion/effects/light-trail";
 
 /**
  * GPU effects for any shot (the "after effects" stack): 90 WebGPU effects from @remotion/effects, applied to whatever
- * is inside <FxLayer>. Full list with every parameter: docs/EFFECTS-CATALOG.md (generated). When to use what, the
- * flat-style presets below, transitions and render cost: docs/EFFECTS.md.
+ * is inside <FxLayer>. Full list with every parameter: docs/reference/EFFECTS-CATALOG.md (generated). When to use what, the
+ * flat-style presets below, transitions and render cost: docs/guide/EFFECTS.md.
  * Runs in Remotion's bundled Chrome 158 (HTML-in-canvas + WebGPU are switched on by the renderer; verified here).
  * Deterministic: anything that moves takes `f` (frame) or `t` (seconds) from the scene, never wall time.
  */

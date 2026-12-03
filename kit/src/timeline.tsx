@@ -67,6 +67,9 @@ export const makeTimeline = (m: Manifest, opts: TimelineOptions = {}) => {
     const start = k === 0 ? 0 : f(m.scenes[id].start);
     const next = k + 1 < ids.length ? f(m.scenes[ids[k + 1]].start) : f(m.duration) + Math.round(outro * fps);
     const sents = m.sentences.filter((s) => s.scene === id).map((s) => ({ text: s.text, from: f(s.start) - start, to: f(s.end) - start }));
+    // Lookups run on EVERY frame (scenes call t.at / t.word in their body), so everything is normalised once and
+    // every answer is cached: an uncached t.word(…, within) re-searched the sentences once per word in the scene,
+    // ~1.6 M string normalisations a frame in a 45-cue scene (+0.6 s/frame, measured on Networking V01 scene 2).
     // Match priority: exact sentence → sentence starting with the phrase → sentence containing it.
     // (Plain "contains" made "Server." hit "Client, and server." first.)
     const norm = (x: string) =>
@@ -74,21 +77,38 @@ export const makeTimeline = (m: Manifest, opts: TimelineOptions = {}) => {
         .toLowerCase()
         .replace(/[\s"“”'’.,!?;:]+/g, " ")
         .trim();
+    const normed = sents.map((s) => norm(s.text));
+    const found = new Map<string, (typeof sents)[number]>();
     const find = (text: string) => {
+      const cached = found.get(text);
+      if (cached) return cached;
       const q = norm(text);
-      const hit = sents.find((s) => norm(s.text) === q) ?? sents.find((s) => norm(s.text).startsWith(q)) ?? sents.find((s) => norm(s.text).includes(q));
-      if (!hit) throw new Error(`scene "${id}": no sentence contains "${text}"`);
-      return hit;
+      let k = normed.indexOf(q);
+      if (k < 0) k = normed.findIndex((s) => s.startsWith(q));
+      if (k < 0) k = normed.findIndex((s) => s.includes(q));
+      if (k < 0) throw new Error(`scene "${id}": no sentence contains "${text}"`);
+      found.set(text, sents[k]);
+      return sents[k];
     };
     const raw = m.sentences.filter((s) => s.scene === id);
-    const words = raw.flatMap((s) => (s.words ?? []).map((w) => ({ w: w.w, from: f(w.s) - start, to: f(w.e) - start, sentence: s.text })));
     const wnorm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const words = raw.flatMap((s) => (s.words ?? []).map((w) => ({ w: w.w, n: wnorm(w.w), from: f(w.s) - start, to: f(w.e) - start, sentence: s.text })));
+    const wordCache = new Map<string, number>();
     const word = (phrase: string, within?: string) => {
-      if (!words.length) return within ? find(within).from : find(phrase).from;
-      const q = phrase.split(/\s+/).map(wnorm).filter(Boolean);
-      const pool = within ? words.filter((w) => w.sentence === find(within).text) : words;
-      for (let i = 0; i + q.length <= pool.length; i++) if (q.every((t, j) => wnorm(pool[i + j].w) === t)) return pool[i].from;
-      throw new Error(`scene "${id}": no words "${phrase}"${within ? ` in "${within}"` : ""}`);
+      const key = `${phrase}\u0000${within ?? ""}`;
+      const cached = wordCache.get(key);
+      if (cached !== undefined) return cached;
+      let hit: number | undefined;
+      if (!words.length) hit = within ? find(within).from : find(phrase).from;
+      else {
+        const q = phrase.split(/\s+/).map(wnorm).filter(Boolean);
+        const target = within ? find(within).text : null;
+        const pool = target ? words.filter((w) => w.sentence === target) : words;
+        for (let i = 0; hit === undefined && i + q.length <= pool.length; i++) if (q.every((t, j) => pool[i + j].n === t)) hit = pool[i].from;
+      }
+      if (hit === undefined) throw new Error(`scene "${id}": no words "${phrase}"${within ? ` in "${within}"` : ""}`);
+      wordCache.set(key, hit);
+      return hit;
     };
     scenes[id] = {
       id,

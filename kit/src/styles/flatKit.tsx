@@ -6,7 +6,7 @@ import { FLAT, StarField } from "./flatSpace";
 /**
  * Flat-space building blocks for whole explainer scenes (not just space): palette, glow, shaded shapes, SVG
  * labels and signal paths. Look: flat vector shapes lit from one side (a darker "shadow side" + a thin light edge),
- * saturated accents that glow on dark backgrounds, rounded everything. Spec: docs/styles/flat-space.md.
+ * saturated accents that glow on dark backgrounds, rounded everything. Spec: docs/guide/styles/flat-space.md.
  * Everything is a pure function of props, so scenes stay frame-driven and chunk-safe.
  */
 const POP = styleFonts.poppins();

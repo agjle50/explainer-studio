@@ -25,7 +25,7 @@ export type Label3DProps = {
 
 /**
  * A callout that follows a 3D point: dot on the object, leader line, then the card.
- * Clutter rule (docs/styles/branch-dark.md): max ~3 on screen; fade out when narration moves on.
+ * Clutter rule (docs/guide/styles/branch-dark.md): max ~3 on screen; fade out when narration moves on.
  */
 export const Label3D: React.FC<Label3DProps> = ({
   shot,

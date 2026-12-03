@@ -30,7 +30,7 @@ export type SfxName =
 /**
  * One sound effect at a frame. Volume defaults keep SFX under the narration.
  * `rate` changes speed AND pitch (tape-style, @remotion/media default) — handy for variation.
- * `at` may sit a few frames BEFORE a cut (J-cut, docs/CRAFT.md §5).
+ * `at` may sit a few frames BEFORE a cut (J-cut, docs/guide/CRAFT.md §5).
  */
 export const Sfx: React.FC<{ name: SfxName | LibSfxName; at: number; volume?: number; rate?: number }> = ({ name, at, volume = 0.5, rate = 1 }) => (
   <Sequence from={Math.round(at)} layout="none" name={`sfx:${name}`}>
@@ -99,7 +99,7 @@ export const duckAt = (ranges: [number, number][], f: number, attack: number, re
  * Background music bed with automatic ducking under narration.
  * `speech` = [startFrame, endFrame] ranges where the voice is talking (from the TTS manifest).
  * Ranges closer than `holdGap` s are merged (no pumping between sentences); the duck starts `attack` s
- * before speech and releases over `release` s after it (docs/CRAFT.md §10).
+ * before speech and releases over `release` s after it (docs/guide/CRAFT.md §10).
  */
 export const MusicBed: React.FC<{
   src: string;

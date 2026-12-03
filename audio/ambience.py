@@ -3,7 +3,7 @@
   python audio/ambience.py                  write every bed to assets/sfx/ambience/<bed>.wav (40 s, 48 kHz stereo)
   python audio/ambience.py --only underwater
 
-Use in a video with the kit's <Ambience bed="underwater" from={…} to={…} /> (docs/SOUND.md). Beds are mixed low
+Use in a video with the kit's <Ambience bed="underwater" from={…} to={…} /> (docs/guide/SOUND.md). Beds are mixed low
 under the narration; each is RMS-normalised to the same level so switching places doesn't jump in volume.
 Loops are seamless: the last seconds are cross-faded (equal power) into the start.
 """

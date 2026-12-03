@@ -53,7 +53,7 @@ Poppins, Pixelify Sans. Lora and Montserrat are not bundled: they are fetched at
 - lucide-react (icons): ISC. KaTeX (formulas): MIT. Shiki (code highlighting): MIT.
 - @remotion/* packages: MIT or the Remotion License, as listed in each package.
 
-## Models and tools used (not included in the repository; downloaded by `tools/setup.mjs` or on first use)
+## Models and tools used (not included in the repository; downloaded by `tools/setup/setup.mjs` or on first use)
 - Kokoro-82M (kokoro-onnx model files): Apache-2.0.
 - Chatterbox TTS (Resemble AI): MIT. Qwen3-TTS: Apache-2.0. VoxCPM: see its repository.
 - NVIDIA Parakeet TDT 0.6B (via sherpa-onnx): CC-BY-4.0. Whisper (faster-whisper): MIT.
@@ -64,4 +64,4 @@ See `vendor.json` for each repository and its licence. lemo-opuscar's style prom
 The Clawd character in ClaudeAnimationBase belongs to Anthropic and is not licensed for reuse.
 
 ## humanizer
-https://github.com/blader/humanizer (v4.0.0, commit b48c832). MIT License, Copyright (c) 2025 Siqi Chen. Cloned read-only into `vendor/humanizer/` by `tools/setup.mjs`; its 26 patterns are summarised for narration in `docs/NARRATION.md` §3a and partly checked by `tools/script-lint.mjs`.
+https://github.com/blader/humanizer (v4.0.0, commit b48c832). MIT License, Copyright (c) 2025 Siqi Chen. Cloned read-only into `vendor/humanizer/` by `tools/setup/setup.mjs`; its 26 patterns are summarised for narration in `docs/guide/NARRATION.md` §3a and partly checked by `tools/write/script-lint.mjs`.

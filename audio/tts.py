@@ -46,6 +46,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -53,6 +54,7 @@ import soundfile as sf
 import soxr
 
 import subs
+from jobs import Job, eta_from
 
 HERE = Path(__file__).resolve().parent
 sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
@@ -205,9 +207,26 @@ def synth_batch(engine: str, voice: str | None, options: dict, jobs: list[tuple[
     jf = raw / "jobs.json"
     jf.write_text(json.dumps(spec), encoding="utf8")
     print(f"  {engine}: {len(jobs)} new sentence(s) — loading the model (minutes on CPU)…", flush=True)
-    subprocess.run([str(py), str(HERE / "engines" / "worker.py"), str(jf)], check=True)
+    # the worker writes each finished take into _raw atomically: count them for the job panel while it runs
+    proc = subprocess.Popen([str(py), str(HERE / "engines" / "worker.py"), str(jf)])
+    t0, names = time.monotonic(), {f.name for _, f in jobs}
+    while proc.poll() is None:
+        time.sleep(2)
+        n = sum(1 for x in raw.iterdir() if x.name in names)
+        progress(n, len(jobs), time.monotonic() - t0)
+    if proc.returncode != 0:
+        raise subprocess.CalledProcessError(proc.returncode, proc.args)
     for _, f in jobs:
         finish(f)
+
+
+JOB: Job | None = None
+
+
+def progress(done: int, total: int, elapsed: float) -> None:
+    """Voicing progress for the job panel (audio/jobs.py); best effort, never stops voicing."""
+    if JOB and total:
+        JOB.update(step="voicing", percent=100 * done / total, detail=f"{done}/{total} sentences", etaSec=eta_from(elapsed, done / total))
 
 
 def read_script(path: Path) -> str:
@@ -221,7 +240,7 @@ def read_script(path: Path) -> str:
     return text
 
 
-# Broadcast-style voice chain (docs/CRAFT.md §10): rumble out, sibilance tamed, level evened. Gentle on purpose;
+# Broadcast-style voice chain (docs/guide/CRAFT.md §10): rumble out, sibilance tamed, level evened. Gentle on purpose;
 # the final loudness is mastered by render.mjs. Judged by ear (Claude can't hear): opt-in via voice.json "polish".
 POLISH = "highpass=f=80:poles=2,deesser=i=0.35:m=0.5:f=0.5,acompressor=threshold=-20dB:ratio=2:attack=8:release=160:makeup=1:knee=4,alimiter=limit=0.89:level=false"
 
@@ -258,7 +277,7 @@ def render(script_path: Path, out: Path, voice: str, speed: float, engine: str =
     sentences, scenes = [], {}
     scene = None
     last_was_say = False
-    # Lint: Kokoro garbles one-word sentences ("On." → "Oned", "LAN." → "land"). See docs/LESSONS.md.
+    # Lint: Kokoro garbles one-word sentences ("On." → "Oned", "LAN." → "land"). See docs/maintain/LESSONS.md.
     lonely = [v for k, v in events if k == "say" and len(re.findall(r"[A-Za-z0-9']+", v)) == 1]
     if lonely:
         print(f"⚠ {len(lonely)} one-word sentence(s) — Kokoro often garbles these; give each a phrase: {', '.join(repr(x) for x in lonely[:12])}")
@@ -285,9 +304,11 @@ def render(script_path: Path, out: Path, voice: str, speed: float, engine: str =
     print(f"  {len(keyed)} sentences, {len(todo)} to voice with {engine}")
     if todo:
         if engine == "kokoro":
+            t0 = time.monotonic()
             for k, (sp, f) in enumerate(todo):
                 synth_kokoro(sp, voice, speed, f)
                 print(f"\r  {k + 1}/{len(todo)} voiced", end="", flush=True)
+                progress(k + 1, len(todo), time.monotonic() - t0)
             print()
         else:
             synth_batch(engine, voice, options, todo, cache)
@@ -349,6 +370,8 @@ def main():
     ap.add_argument("--polish", action="store_true", help="apply the voice chain (HPF, de-ess, gentle compression); raw kept as narration.raw.wav")
     ap.add_argument("--pause-scale", type=float, help="multiply every pause (sentence gap, paragraph, [beat]); 1.25 = more relaxed pacing")
     a = ap.parse_args()
+    global JOB
+    JOB = Job(f"{a.script.stem} voicing", project=a.out.resolve().parent.parent.name)
     prof = json.loads(a.profile.read_text(encoding="utf8")) if a.profile else {}
     engine = a.engine or prof.get("engine", "kokoro")
     voice = a.voice or prof.get("voice") or ("am_onyx" if engine == "kokoro" else None)
@@ -367,6 +390,7 @@ def main():
             render(a.script, a.out / name, spec, speed)
     else:
         render(a.script, a.out, voice, speed, engine, options, bool(prof.get("polish", False)) or a.polish)
+    JOB.done()
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-// Networking pack. See ../../../docs/CATALOG.md (Networking section).
+// Networking pack. See ../../../docs/reference/CATALOG.md (Networking section).
 export * from "./theme";
 export * from "./Laptop";
 export * from "./HomeRouter";

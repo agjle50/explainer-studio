@@ -3,7 +3,7 @@
     "name": "lemo-opuscar",
     "repo": "https://github.com/lemomo-ai/lemo-opuscar.git",
     "license": "code MIT, docs CC BY-NC 4.0",
-    "use": "99 film styles to port (docs/STYLES.md), music sampler, pipeline reference",
+    "use": "99 film styles to port (docs/guide/STYLES.md), music sampler, pipeline reference",
     "commit": "8ca0dd805e214bcc1d30714cd5b9d21cc02a454b"
   },
   {
@@ -52,7 +52,7 @@
     "name": "humanizer",
     "repo": "https://github.com/blader/humanizer.git",
     "license": "MIT",
-    "use": "the humanizer skill (26 AI-writing patterns): narration humanizer pass, docs/NARRATION.md §3a",
+    "use": "the humanizer skill (26 AI-writing patterns): narration humanizer pass, docs/guide/NARRATION.md §3a",
     "commit": "b48c832f0f809c1b5658edbb838c2521b72f2413"
   }
 ]

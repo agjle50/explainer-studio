@@ -1,4 +1,4 @@
-# Planted AI-writing patterns (fixture: script-lint must flag every one; checked by tools/check.mjs)
+# Planted AI-writing patterns (fixture: script-lint must flag every one; checked by tools/maintain/check.mjs)
 - **Depth:** maximum
 - **Sources:** none
 

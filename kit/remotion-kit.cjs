@@ -1,6 +1,6 @@
 // Wires an Explainer Studio project to the shared kit + topic packs.
 // Used from a project's remotion.config.ts:
-//   const { applyKit } = require("<framework root>/kit/remotion-kit.cjs");  (tools/new-project.mjs writes this)
+//   const { applyKit } = require("<framework root>/kit/remotion-kit.cjs");  (tools/setup/new-project.mjs writes this)
 //   applyKit(Config, { packs: ["networking"] });
 const path = require("path");
 

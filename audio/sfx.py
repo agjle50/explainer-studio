@@ -4,7 +4,7 @@ Explainer Studio SFX synthesiser — procedural, royalty-free, deterministic (se
   python sfx.py --out <dir>            write every sound as <name>.wav (48 kHz mono)
   python sfx.py --out <dir> --reel     also write reel.wav: each sound announced by Kokoro, then played
 
-House rule (docs/styles/branch-dark.md): 80% subtle (whoosh, tick, hum, riser, blip), 20% punchy (impact, storm, error).
+House rule (docs/guide/styles/branch-dark.md): 80% subtle (whoosh, tick, hum, riser, blip), 20% punchy (impact, storm, error).
 """
 
 from __future__ import annotations

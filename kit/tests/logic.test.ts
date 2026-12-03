@@ -1,4 +1,4 @@
-// Unit tests for the kit's pure logic. Run: node tools/test.mjs  (bundled with the project's esbuild, run
+// Unit tests for the kit's pure logic. Run: node tools/maintain/test.mjs  (bundled with the project's esbuild, run
 // with node:test — no extra dependencies). Each test names the bug or rule it protects.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
@@ -51,6 +51,15 @@ describe("timeline (makeTimeline)", () => {
   });
   it("unknown cue text throws (a silent 0 would mistime animations)", () => {
     assert.throws(() => tl.scenes.a.at("nonexistent"));
+  });
+  it("word cues inside a named sentence, cached answers stay identical, misses keep throwing", () => {
+    const b = tl.scenes.b;
+    const first = b.word("laptop", "A packet leaves");
+    assert.equal(first, Math.round((10.1 + 1.5) * 24) - b.from);
+    for (let i = 0; i < 3; i++) assert.equal(b.word("laptop", "A packet leaves"), first);
+    assert.equal(tl.scenes.a.at("Server."), tl.scenes.a.at("Server."));
+    assert.throws(() => b.word("server", "A packet leaves"));
+    assert.throws(() => b.word("server", "A packet leaves"));
   });
 });
 

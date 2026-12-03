@@ -25,7 +25,7 @@ import {
 } from "@kit";
 
 /**
- * The flat-space kit on one sheet (rendered to docs/styles/flat-kit-sheet.png by tools/kit-sheet.mjs), so Claude and
+ * The flat-space kit on one sheet (rendered to docs/guide/styles/flat-kit-sheet.png by tools/build/kit-sheet.mjs), so Claude and
  * the user can see every piece at a glance instead of reading code. 1920 × 1080, one still.
  */
 const Cell: React.FC<{ x: number; y: number; w: number; h: number; name: string; children: React.ReactNode }> = ({ x, y, w, h, name, children }) => (

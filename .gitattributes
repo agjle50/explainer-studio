@@ -18,12 +18,12 @@
 *.onnx binary
 
 # Merges: the changelog keeps both sides' lines (git's built-in union driver, no setup needed per clone)
-docs/CHANGELOG.md merge=union
+docs/maintain/CHANGELOG.md merge=union
 
 # Generated files: never merged by hand. tools/resolve.mjs regenerates them after a merge or rebase;
 # GitHub collapses them in pull requests.
-docs/API.md linguist-generated=true
-docs/EFFECTS-CATALOG.md linguist-generated=true
-docs/SFX-CATALOG.md linguist-generated=true
+docs/reference/API.md linguist-generated=true
+docs/reference/EFFECTS-CATALOG.md linguist-generated=true
+docs/reference/SFX-CATALOG.md linguist-generated=true
 kit/src/sfxLibrary.ts linguist-generated=true
 assets/sfx/lib/index.json linguist-generated=true

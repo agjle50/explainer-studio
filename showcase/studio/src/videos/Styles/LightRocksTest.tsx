@@ -4,7 +4,7 @@ import { Caustics, FLAT2, FlatStage, FxLayer, GodRays, Motes, Pebbles, ProcRock,
 
 /**
  * Review sheet for the light + procedural pieces (flatFx GodRays / Caustics / Motes, flatProcedural ProcRock /
- * Pebbles): left half under water, right half a soil cross-section. Also used by tools/kit-sheet.mjs.
+ * Pebbles): left half under water, right half a soil cross-section. Also used by tools/build/kit-sheet.mjs.
  * Render-cost test via the `mode` prop: 0 = no light effects · 1 = SVG light (default) · 2 = SVG light + GPU looks.
  */
 export const LightRocksTest: React.FC<{ mode?: number }> = ({ mode = 1 }) => {

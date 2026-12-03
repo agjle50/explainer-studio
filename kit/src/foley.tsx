@@ -14,7 +14,7 @@ import type { LibSfxName } from "./sfxLibrary";
  *   <FoleySound role="success" at={f0} />        one role-based sound anywhere (inside SVG too)
  *
  * Which components sound: Shots (cut), ZoomThrough (zoom), LabelSet (label per label), DrawPath (draw),
- * Popped with `at` (pop). Roles pick from pools of house + library sounds (docs/SOUND.md); the pick is seeded by the
+ * Popped with `at` (pop). Roles pick from pools of house + library sounds (docs/guide/SOUND.md); the pick is seeded by the
  * cue frame, so it's stable across renders and neighbours differ. Sounds render through a portal into a hidden
  * container outside any SVG.
  */

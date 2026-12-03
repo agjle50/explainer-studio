@@ -47,7 +47,7 @@ def recognizer():
 
     d = glob.glob(str(HERE / "models" / "sherpa-onnx-nemo-parakeet*"))
     if not d:
-        sys.exit("Parakeet model missing: run  node tools/setup.mjs  (it downloads audio/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8)")
+        sys.exit("Parakeet model missing: run  node tools/setup/setup.mjs  (it downloads audio/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8)")
     d = d[0]
     return sherpa_onnx.OfflineRecognizer.from_transducer(
         encoder=f"{d}/encoder.int8.onnx", decoder=f"{d}/decoder.int8.onnx", joiner=f"{d}/joiner.int8.onnx",

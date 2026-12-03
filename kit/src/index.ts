@@ -1,4 +1,4 @@
-// Explainer Studio — core kit. See ../../docs/CATALOG.md for what each export is for.
+// Explainer Studio — core kit. See ../../docs/reference/CATALOG.md for what each export is for.
 export * from "./anim";
 export * from "./theme";
 export * from "./three/materials";

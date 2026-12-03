@@ -1,7 +1,7 @@
 # Runs the framework self-check on every push / pull request:
 # typecheck (kit + packs via the showcase project), unit tests (TS + Python), formatting, Python compile,
 # JSON/regex sanity, and "project versions match kit/package.json".
-# No rendering here (needs a GPU + ffmpeg); renders are checked locally with tools/qa.mjs.
+# No rendering here (needs a GPU + ffmpeg); renders are checked locally with tools/look/qa.mjs.
 name: check
 
 on:
@@ -41,4 +41,4 @@ jobs:
         run: python -m pip install --quiet numpy soundfile soxr ruff==0.9.10
 
       - name: Framework self-check
-        run: node tools/check.mjs --project showcase/studio
+        run: node tools/maintain/check.mjs --project showcase/studio

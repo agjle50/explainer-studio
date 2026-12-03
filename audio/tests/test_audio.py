@@ -1,4 +1,4 @@
-"""Unit tests for the audio tools (stdlib unittest; run via `node tools/test.mjs` or
+"""Unit tests for the audio tools (stdlib unittest; run via `node tools/maintain/test.mjs` or
 `audio/.venv/Scripts/python.exe -m unittest discover -s audio/tests`)."""
 
 import json

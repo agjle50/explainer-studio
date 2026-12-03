@@ -148,7 +148,7 @@ export const StreetLamp: React.FC<{ x: number; y: number; s?: number; flicker?: 
 
 /**
  * Pick a stable variant for item i of a repeated set (rocks, plants, fish…): never the same shape twice in a row.
- * Rule (docs/styles/flat-space.md "Variation"): multiples always vary in shape, size, colour, rotation and timing.
+ * Rule (docs/guide/styles/flat-space.md "Variation"): multiples always vary in shape, size, colour, rotation and timing.
  */
 export const variantOf = (i: number, n: number, seed = 0) => {
   const v = Math.floor(Math.abs(Math.sin((i + 1) * 12.9898 + seed * 78.233)) * 43758.5453) % n;

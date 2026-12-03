@@ -3,7 +3,7 @@ import { rng } from "../three/textures";
 
 /**
  * Procedural flat props: every call with a new `seed` draws a genuinely different shape (outline, proportions, facets,
- * cracks, speckles, colour), so repeated things never look copy-pasted. Rule (docs/styles/flat-space.md "Variation"):
+ * cracks, speckles, colour), so repeated things never look copy-pasted. Rule (docs/guide/styles/flat-space.md "Variation"):
  * variation is generated, not picked from 3–4 presets.
  *
  *   rockPath(seed, opts)   the outline maths (also usable for any blob: bushes, clouds, islands)

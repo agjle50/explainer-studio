@@ -1,4 +1,4 @@
-"""Live job progress for the Claude app's job panel: the Python side of tools/jobs.mjs (same file format).
+"""Live job progress for the Claude app's job panel: the Python side of tools/render/jobs.mjs (same file format).
 
 One small JSON file per job in ~/.explainer-studio/jobs/<id>.json (EXPLAINER_JOBS_DIR overrides), written atomically
 and at most about once a second. With EXPLAINER_JOB set (a preview or queue job started this), it updates that job's
@@ -28,7 +28,7 @@ def _now() -> str:
 
 
 def eta_from(elapsed_s: float, fraction: float) -> float | None:
-    """Seconds left from progress so far, none until 1 % done (same rule as tools/jobs.mjs)."""
+    """Seconds left from progress so far, none until 1 % done (same rule as tools/render/jobs.mjs)."""
     return elapsed_s * (1 - fraction) / fraction if 0.01 <= fraction < 1 else None
 
 

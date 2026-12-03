@@ -8,7 +8,7 @@ import { cancelRender, continueRender, delayRender, staticFile } from "remotion"
  * with a hard day/night terminator (flat-style crescent), city lights on the night side, drifting clouds, an
  * atmosphere glow, and optional storm spirals pinned to real places.
  *
- * Needs `node tools/sync-assets.mjs --project <studio> --include sfx,textures` (files under public/kit/textures).
+ * Needs `node tools/build/sync-assets.mjs --project <studio> --include sfx,textures` (files under public/kit/textures).
  * HTML component: place it in a FlatStage `overlay` (or any positioned parent); cx/cy/r are in canvas pixels.
  */
 const TEX = "kit/textures/earth/";

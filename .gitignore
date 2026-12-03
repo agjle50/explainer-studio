@@ -43,3 +43,10 @@ local/
 
 # Projects kept inside the framework (tools/config.mjs --projects inside): each user's own, never pushed
 /projects/
+
+# Other agents' local state and lint caches
+.freebuff/
+.ruff_cache/
+
+# Add-on venvs (es setup --motion-ad)
+addons/*/.venv/
