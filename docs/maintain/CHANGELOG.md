@@ -2,6 +2,9 @@
 
 The framework improves as it's used. Each change is recorded as a fragment in `docs/maintain/changes/` (`tools/changes.mjs add`) and folded in here at each release (`tools/changes.mjs release`), newest first.
 
+## v2.0.1 · 2026-12-03
+- **Jobs pane: native progress bar, 12-hour times**: The explainer-jobs pane draws the app's native progress bar (text bar fallback) and shows times in 12-hour format.
+
 ## v2.0.0 · 2026-12-03
 - **Flat props, chip pack, period characters (Networking V01 scenes 1–3)**: kit flatProps.tsx: FlatLightSwitch, FlatLamp, Odometer (real carry), CarDashboard, Typewriter, Desk, Blackboard, VacuumTubeRack (generated tubes, pop), Mainframe (generic 1960s), PeriodRoom (era tints), WallNote. FlatCharacter: hairStyle override (+ bald fringe, short neat), glasses, beard, tie, coat, holding; actions type / reach / hold (history stand-ins). Networking pack flatChip.tsx: MiniTile, SwitchCity (top-down die), SwitchField (receding switch landscape, cheap far rows), ChipPackage, PhoneInside (CHIP_IN_PHONE), TransistorSection (real MOSFET cross-section, gate → channel), BitTray, HexCard, SpeedScreen, WifiSettingsScreen, PointContactTransistor (1947).
 - **Signal pack and more props (Networking V01 scenes 4–8)**: packs/networking flatSignal.tsx: FlatLaptop, Teleprinter, CodeChart, RetroTerminal, Trace (+ levelsFromBits, manchesterLevels), TwistedPair, CableCutaway (TIA-568 pair colours), Constellation (QAM with noise blur), FibreCore (zig-zag TIR, colour channels), FlatTelegraphKey, Repeater. kit flatProps: DinerBooth, Ruler, Stopwatch, WashingMachine, FishTank, Medal, PhotoLandscape + photoColor (smooth and pixel versions agree). CATALOG rows for flatProps / flatChip / flatSignal.

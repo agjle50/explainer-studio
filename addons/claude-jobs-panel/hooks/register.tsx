@@ -13,18 +13,12 @@ const RECENT_MS = 6 * 60 * 60 * 1000;
 const jobs = atom({ plugin: "explainer-jobs", key: "jobs" } as const, [], { shape: "jobs-1" });
 
 const eta = (sec: number | null) =>
-  sec == null || !Number.isFinite(sec) || sec < 0
-    ? ""
-    : sec < 60
-      ? `~${Math.max(1, Math.round(sec))} s left`
-      : sec < 5940
-        ? `~${Math.round(sec / 60)} min left`
-        : `~${(sec / 3600).toFixed(1)} h left`;
+  sec == null || !Number.isFinite(sec) || sec < 0 ? "" : sec < 60 ? `~${Math.max(1, Math.round(sec))} s left` : sec < 5940 ? `~${Math.round(sec / 60)} min left` : `~${(sec / 3600).toFixed(1)} h left`;
 const bar = (pct: number, width: number) => {
   const n = Math.round((Math.max(0, Math.min(100, pct)) / 100) * width);
   return `${"█".repeat(n)}${"░".repeat(width - n)}`;
 };
-const hhmm = (iso: string) => new Date(iso).toTimeString().slice(0, 5);
+const hhmm = (iso: string) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
 const view = (j: Job, now: number) => (j.state === "running" && now - Date.parse(j.updated) > STALL_MS ? "stalled" : j.state);
 
 let dir: string | null = null;
@@ -51,15 +45,13 @@ async function poll($: Engine): Promise<void> {
       /* half-written or just removed */
     }
   }
-  list.sort((a, b) => ((a.state === "running") !== (b.state === "running") ? (a.state === "running" ? -1 : 1) : Date.parse(b.updated) - Date.parse(a.updated)));
+  list.sort((a, b) => (a.state === "running") !== (b.state === "running") ? (a.state === "running" ? -1 : 1) : Date.parse(b.updated) - Date.parse(a.updated));
   await update($, jobs, () => list);
   const running = list.filter((j) => view(j, now) === "running");
   // status line: the first running job, compact
   if (running.length) {
     const j = running[0];
-    $.ui.status(
-      `${j.name}${j.percent != null ? ` ${Math.round(j.percent)} %` : ""}${j.etaSec != null ? ` · ${eta(j.etaSec)}` : ""}${running.length > 1 ? ` (+${running.length - 1})` : ""}`,
-    );
+    $.ui.status(`${j.name}${j.percent != null ? ` ${Math.round(j.percent)} %` : ""}${j.etaSec != null ? ` · ${eta(j.etaSec)}` : ""}${running.length > 1 ? ` (+${running.length - 1})` : ""}`);
   } else $.ui.status(undefined);
   // a job just started: show the pane
   if (running.length && !wasRunning) void $.ui.open({ id: PANE, title: "Explainer jobs" });
@@ -84,7 +76,7 @@ export const register: Register = (on) => {
   });
 
   on("ui.render", { component: "Pane", requestId: PANE }, async ($, e) => {
-    const { Box, Text } = $.ui.resolve(e);
+    const { Box, Text, Progress } = $.ui.resolve(e) as ReturnType<typeof $.ui.resolve> & { Progress?: any };
     const list = await read($, jobs);
     const now = Date.now();
     const width = Math.max(10, Math.min(40, (e.viewport?.columns ?? 50) - 12));
@@ -101,9 +93,13 @@ export const register: Register = (on) => {
                 {j.name}
                 {j.project ? `  · ${j.project}` : ""}
               </Text>
-              <Text color={v === "stalled" ? "yellow" : "cyan"}>
-                {bar(j.percent ?? 0, width)} {j.percent != null ? `${Math.round(j.percent)} %` : ""}
-              </Text>
+              {Progress ? (
+                <Progress label={j.name} value={j.percent ?? undefined} max={100} color={v === "stalled" ? "yellow" : undefined} />
+              ) : (
+                <Text color={v === "stalled" ? "yellow" : "cyan"}>
+                  {bar(j.percent ?? 0, width)} {j.percent != null ? `${Math.round(j.percent)} %` : ""}
+                </Text>
+              )}
               <Text dimColor>
                 {[j.step, j.detail, v === "stalled" ? `stalled since ${hhmm(j.updated)} (asleep or stuck)` : eta(j.etaSec)].filter(Boolean).join(" · ")}
               </Text>
