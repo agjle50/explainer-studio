@@ -16,8 +16,10 @@ breaks headless Chrome), and folder names with `%`, `!` or quotes. Then, with th
 Run `node tools/setup/doctor.mjs --json` (small output). If anything **required** is missing, tell the user what and why
 in one line each, and ask once: "Want me to install these now? It takes about N minutes." On yes, run
 `node tools/setup/doctor.mjs --install` in the background (it uses winget / brew / apt for system tools, then
-`tools/setup/setup.mjs`: audio environment, voice models with checksums, ambience beds, the skill). Carry on with step 2
-while it runs; report when it's done. Optional pieces (the natural Chatterbox voice, ~4 GB; Manim with LaTeX for
+`tools/setup/setup.mjs`: audio environment, voice models with checksums, ambience beds, the skill, and in Claude Code
+the **jobs pane**: live progress bars beside the chat for every render, voicing and audit). Carry on with step 2
+while it runs; report when it's done, and tell the user to restart Claude Code (or `/reload-plugins`) so the pane
+loads: it opens by itself when a job starts, and `/jobs` opens it any time. Other agents and terminals: `es jobs`. Optional pieces (the natural Chatterbox voice, ~4 GB; Manim with LaTeX for
 maths explainers, ~180 MB, `es setup --manim`) are offered when a project needs them, never forced.
 
 ## 2. Say what this is (short)
@@ -44,7 +46,8 @@ the full questionnaire for each project follows in step 5 (`docs/reference/templ
 2. Who it's for and how deep: maximum (every concept explained fully, default for courses) or focused.
 3. Length: one video, or a series (we'll plan the series map first). Typical: 10–30 min each, Shorts optional.
 4. Style: flat space, detailed (default, recommended), or another from the menu (`docs/guide/STYLES.md`).
-5. Voice: **no default**. Which engines may we try: the local ones (free) and/or ElevenLabs (paid voices,
+5. Voice: **no default**. Narration at all, and how should it speak (tone, energy, formality, humour, pace: the
+   brief's §7 asks each)? Which engines may we try: the local ones (free) and/or ElevenLabs (paid voices,
    [SOUND](SOUND.md#elevenlabs-voices))? For ElevenLabs ask: is the ElevenLabs connector installed in your Claude (or
    other agent app)? If not, add it from the app's connectors settings. Do you have an API key, and are you on the free
    or a paid plan? (Free: non-commercial, credit ElevenLabs; check their terms.) The voice itself is designed together,

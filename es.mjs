@@ -27,7 +27,7 @@ const STAGES = ["setup", "write", "voice", "build", "look", "render", "publish",
 const AD = (f) => `addons/motion-ad/scripts/${f}`;
 export const COMMANDS = {
   doctor: ["setup", T("setup", "doctor"), "is this machine ready? (toolchain, disk, projects, updates)", null, "full"],
-  setup: ["setup", T("setup", "setup"), "install / repair everything (audio venv, models, assets, skill); safe to re-run", null, "brief"],
+  setup: ["setup", T("setup", "setup"), "install / repair everything (audio venv, models, assets, skill, jobs pane); safe to re-run", null, "brief"],
   config: ["setup", T("setup", "config"), "where projects live; --register a project; --forget-missing", null, "full"],
   new: ["setup", T("setup", "new-project"), 'make a project: es new "Name" --packs networking [--non-commercial]', null, "brief"],
   update: ["setup", T("setup", "update"), "pull framework updates and redo only the setup they need", null, "brief"],

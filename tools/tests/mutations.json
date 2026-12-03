@@ -669,6 +669,36 @@
       "tests": [
         "tools/tests/audit-trend.test.mjs"
       ]
+    },
+    {
+      "name": "jobs pane reinstalled when present",
+      "file": "tools/setup/jobs-pane.mjs",
+      "from": "if (/explainer-jobs@explainer-studio/.test(pluginList)) return [];",
+      "to": "",
+      "run": "tools",
+      "tests": [
+        "tools/tests/jobs-pane.test.mjs"
+      ]
+    },
+    {
+      "name": "jobs pane marketplace added twice",
+      "file": "tools/setup/jobs-pane.mjs",
+      "from": "if (!/^\\s*❯?\\s*explainer-studio\\s*$/m.test(marketList)) steps.push",
+      "to": "steps.push",
+      "run": "tools",
+      "tests": [
+        "tools/tests/jobs-pane.test.mjs"
+      ]
+    },
+    {
+      "name": "desktop claude version sorted as text",
+      "file": "tools/setup/jobs-pane.mjs",
+      "from": "!best || newer(f.v, best.v)",
+      "to": "!best || f.v > best.v",
+      "run": "tools",
+      "tests": [
+        "tools/tests/jobs-pane.test.mjs"
+      ]
     }
   ]
 }

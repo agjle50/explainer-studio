@@ -8,6 +8,7 @@
 //   node tools/setup/setup.mjs --engine chatterbox   also install a TTS engine venv (chatterbox | qwen3tts | voxcpm)
 //   node tools/setup/setup.mjs --no-path            skip putting `es` on PATH (es install does it any time)
 //   node tools/setup/setup.mjs --motion-ad           also the motion-ad add-on venv (Pillow, numpy, scipy, OpenCV; locked)
+//   node tools/setup/setup.mjs --jobs-pane           only (re)install the jobs pane (Claude Code plugin; --no-jobs-pane skips it)
 //   node tools/setup/setup.mjs --manim               also the Manim add-on (locked venv, ~103 MB) + TinyTeX for LaTeX (74 MB, pinned)
 //
 // Needs: Node ≥ 20, git, ffmpeg on PATH, Python (any) for uv, internet.
@@ -17,6 +18,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { die, parseArgs, run } from "../lib/lib.mjs";
+import { installJobsPane } from "./jobs-pane.mjs";
 
 const a = parseArgs();
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -37,6 +39,10 @@ const installSkill = () => {
 if (a.skill) {
   installSkill();
   process.exit(0);
+}
+if (a["jobs-pane"]) {
+  step("installing the jobs pane (Claude Code plugin)");
+  process.exit(installJobsPane(ROOT) ? 0 : 1);
 }
 
 // --- prerequisites ---
@@ -279,6 +285,11 @@ if (a.blender) {
 }
 
 installSkill();
+// live progress bars beside the chat in Claude Code, for every render, voicing and audit
+if (!a["no-jobs-pane"]) {
+  step("installing the jobs pane (Claude Code plugin)");
+  installJobsPane(ROOT);
+}
 // the one command on PATH (es install: a launcher in ~/.explainer-studio/bin + that folder on the user's PATH)
 if (!a["no-path"]) run("node", [path.join(ROOT, "es.mjs"), "install"], { allowFail: true });
 console.log("\n✔ Explainer Studio is set up. Open a new terminal and type  es help   (docs: README.md, AGENTS.md)");

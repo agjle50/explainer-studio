@@ -21,7 +21,8 @@
     "tools/tests/glsl-loader.test.mjs": 6,
     "audio/tests/test_analyze.py": 11,
     "audio/tests/test_manim_addon.py": 8,
-    "tools/tests/frames.test.mjs": 2
+    "tools/tests/frames.test.mjs": 2,
+    "tools/tests/jobs-pane.test.mjs": 5
   },
   "log": [
     {

@@ -55,7 +55,7 @@ and Linux are supported by the tools. Pick a short folder that isn't cloud-synce
 ```powershell
 git clone https://github.com/agjle50/explainer-studio.git <your folder>
 cd <your folder>
-node es.mjs setup --no-vendor          # audio env (locked), voice models (sha256-checked), ambience beds, the skill, `es` on PATH
+node es.mjs setup --no-vendor          # audio env (locked), voice models (sha256-checked), ambience beds, the skill, the jobs pane, `es` on PATH
 npm ci --prefix showcase/studio        # the showcase studio (every style as a demo)
 node es.mjs config --projects "<a folder for your video projects>"
 ```

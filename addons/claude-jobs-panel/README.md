@@ -8,7 +8,8 @@ that finished in the last six hours are listed underneath. The pane opens by its
 sits in the status line while one runs, and `/jobs` opens the pane any time. No setup: it reads what the framework
 already writes.
 
-Install it once and every Claude Code session has it. The framework repo is its own plugin marketplace:
+`es setup` installs it for you (once, for every Claude Code session; `--no-jobs-pane` skips it, `es setup --jobs-pane`
+installs only it). By hand: the framework repo is its own plugin marketplace:
 
     /plugin install explainer-jobs --marketplace agjle50/explainer-studio
 

@@ -10,7 +10,7 @@ the tools' own tests. The `tools/<name>.mjs` files at the top are forwarders fro
 | command | script | what it does |
 |---|---|---|
 | `es doctor` | `tools/setup/doctor.mjs` | is this machine ready? (toolchain, disk, projects, updates) |
-| `es setup` | `tools/setup/setup.mjs` | install / repair everything (audio venv, models, assets, skill); safe to re-run |
+| `es setup` | `tools/setup/setup.mjs` | install / repair everything (audio venv, models, assets, skill, jobs pane); safe to re-run |
 | `es config` | `tools/setup/config.mjs` | where projects live; --register a project; --forget-missing |
 | `es new` | `tools/setup/new-project.mjs` | make a project: es new "Name" --packs networking [--non-commercial] |
 | `es update` | `tools/setup/update.mjs` | pull framework updates and redo only the setup they need |

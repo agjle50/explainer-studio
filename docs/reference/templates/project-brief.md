@@ -77,11 +77,27 @@ planned, scripted or built until it is answered. The style brief (`style-brief.m
     (own work, licensed, or "don't know": then ask before using it).
 
 ## 7. Voice and narration **(per video)**
-1. **Local voice or ElevenLabs?** (ask every video; ElevenLabs is priced first and needs a yes)
-2. The voice: an existing profile (`voice.json`), or a voice interview (`docs/guide/VOICE-DESIGN.md`)?
-3. The narrator: "I", "we" or no persona? Tone: warm, calm, energetic, dry, playful? How much humour?
-4. Pace: relaxed, normal, brisk (the voice is measured: `es analyze voice`)?
-5. Names and terms that must be pronounced a certain way?
+1. **Narration at all?** A narrated video, on-screen text and music only, or captions only?
+   (none: skip the rest of this section)
+2. **Local voice or ElevenLabs?** (ask every video; ElevenLabs is priced first and needs a yes)
+3. The voice: an existing profile (`voice.json`), or a voice interview (`docs/guide/VOICE-DESIGN.md`)?
+
+**How the narrator speaks** (ask each; an answer like "normal" or "professional" gets a follow-up with two short
+example lines read two ways, never a guess. The answers set the script's wording and the voice's knobs, VOICE-DESIGN
+steps 5–7):
+4. Who is talking: "I", "we" or no persona? A teacher, a friend explaining, a documentary narrator, a guide on a tour?
+5. **Tone**: warm, calm, curious, enthusiastic, serious, dry, playful? One main tone, and where it may change (a
+   warning, a reveal, the payoff).
+6. **Energy and emotion**: steady and even, or lively with rises and falls? How much excitement on a big idea?
+7. **Formality**: casual (contractions, "you", everyday words) or formal (precise, textbook)? Jargon explained, or
+   assumed?
+8. **Humour**: none, a light touch, or often? What kind (wordplay, dry asides, everyday comparisons)?
+9. **Pace and pauses**: relaxed, normal or brisk? Pauses to let a picture land, or tight? (measured: `es analyze voice`)
+10. **The voice itself**: lower or higher, younger or older, an accent (or neutral), breathy or clear? A voice they
+    like as a reference (describe it; no impersonating a real person)?
+11. **Never sound like**: salesy, over-cheerful, robotic, condescending, breathless, monotone? Anything they dislike in
+    AI voices they've heard?
+12. Names and terms that must be pronounced a certain way?
 
 ## 8. Music **[gate]** **(per video)**
 1. Music: none, the original composer, or a library bed? Mood and energy, and how it changes per chapter.

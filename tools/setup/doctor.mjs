@@ -162,14 +162,27 @@ if (a.json) {
 if (a.install) {
   // system packages first, then the framework's own setup (it needs them)
   const sys = missing.filter((c) => c.fix && /^(winget|brew|sudo apt)/.test(c.fix));
+  // quiet on purpose: an agent reads this output, and installers print thousands of progress lines. One line per
+  // step; on failure the last lines, and the setup's full log is kept (es brief output).
+  const quiet = (label, cmd, args) => {
+    console.log(`\n▶ ${label}`);
+    const r = run(cmd, args, { capture: true, allowFail: true });
+    if (r.status === 0) return console.log(`  ✓ done`);
+    const tail = `${r.stdout ?? ""}${r.stderr ?? ""}`
+      .replace(/\r/g, "\n")
+      .split("\n")
+      .filter((l) => l.trim())
+      .slice(-12);
+    console.log(`  ✖ exited with ${r.status}\n${tail.map((l) => `    ${l}`).join("\n")}`);
+  };
   for (const c of sys) {
-    console.log(`\n▶ ${c.fix}`);
     const [cmd, ...args] = c.fix.split(" ");
-    run(cmd, args, { allowFail: true });
+    quiet(c.fix, cmd, args);
   }
   if (missing.some((c) => c.fix?.startsWith("node tools/setup/setup.mjs --no-vendor")))
-    run("node", [toolPath("setup.mjs"), "--no-vendor"], { allowFail: true });
-  if (missing.some((c) => c.fix?.startsWith("npm ci"))) run("npm", ["ci", "--prefix", path.join(ROOT, "showcase", "studio")], { allowFail: true });
+    run("node", [path.join(ROOT, "es.mjs"), "setup", "--no-vendor"], { allowFail: true }); // brief: ✔ ✖ ⚠ ▶ lines, full log saved
+  if (missing.some((c) => c.fix?.startsWith("npm ci")))
+    quiet("showcase packages (npm ci)", "npm", ["ci", "--prefix", path.join(ROOT, "showcase", "studio"), "--no-audit", "--no-fund"]);
   console.log("\nRe-run node tools/setup/doctor.mjs to confirm (a new terminal may be needed for PATH changes).");
 }
 process.exit(report.ok ? 0 : 1);

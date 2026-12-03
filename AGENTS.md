@@ -101,7 +101,7 @@ in `--project` itself. Output is brief by default (✔ ✖ ⚠ ▶ lines; the fu
 - **Look cheaply.** Contact sheets at `--width 960`, `--scene` for one scene, `es review` for the user's timestamps.
 - **Long work runs in the background** (renders, voicing, previews) or in `es queue`; never busy-poll. Progress:
   `es jobs list`. People watch live with `es jobs` in a terminal, or in Claude Code the `explainer-jobs` pane
-  (`addons/claude-jobs-panel`): it opens by itself when a job starts, and a bar sits above the message box. Every `es` command that runs over
+  (`addons/claude-jobs-panel`, installed by `es setup`): it opens by itself when a job starts, and a bar sits above the message box. Every `es` command that runs over
   1.5 s gets a bar by itself (tools that report progress fill it; others show "working" and the time);
   elsewhere send the user a short line at each step change and every few minutes.
 - **Fresh session per big task**: a project's `CONTEXT.md` + `STATUS.md` carry everything over. Ask the user to

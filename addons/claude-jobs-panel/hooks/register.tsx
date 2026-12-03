@@ -13,7 +13,13 @@ const RECENT_MS = 6 * 60 * 60 * 1000;
 const jobs = atom({ plugin: "explainer-jobs", key: "jobs" } as const, [], { shape: "jobs-1" });
 
 const eta = (sec: number | null) =>
-  sec == null || !Number.isFinite(sec) || sec < 0 ? "" : sec < 60 ? `~${Math.max(1, Math.round(sec))} s left` : sec < 5940 ? `~${Math.round(sec / 60)} min left` : `~${(sec / 3600).toFixed(1)} h left`;
+  sec == null || !Number.isFinite(sec) || sec < 0
+    ? ""
+    : sec < 60
+      ? `~${Math.max(1, Math.round(sec))} s left`
+      : sec < 5940
+        ? `~${Math.round(sec / 60)} min left`
+        : `~${(sec / 3600).toFixed(1)} h left`;
 /** A bar for a job with no percent yet: a block sliding back and forth, one step per tick (like es jobs). */
 const slide = (width: number, t: number) => {
   const seg = Math.max(3, Math.round(width / 6));
@@ -74,7 +80,9 @@ async function poll($: Engine): Promise<void> {
   // status line: the first running job, compact
   if (running.length) {
     const j = running[0]!;
-    $.ui.status(`${j.name}${j.percent != null ? ` ${Math.round(j.percent)} %` : ""}${j.etaSec != null ? ` · ${eta(j.etaSec)}` : ""}${running.length > 1 ? ` (+${running.length - 1})` : ""}`);
+    $.ui.status(
+      `${j.name}${j.percent != null ? ` ${Math.round(j.percent)} %` : ""}${j.etaSec != null ? ` · ${eta(j.etaSec)}` : ""}${running.length > 1 ? ` (+${running.length - 1})` : ""}`,
+    );
   } else $.ui.status(undefined);
   // a job just started: show the pane
   if (running.length && !wasRunning) void $.ui.open({ id: PANE, title: "Explainer jobs" });
@@ -109,7 +117,7 @@ export const register: Register = (on) => {
     const { Box, Text, Button } = $.ui.resolve(e);
     const j = running[0]!;
     const v = view(j, now);
-    const c = v === "stalled" ? "yellow" : "cyan";
+    const c = v === "stalled" ? "yellow" : "claude";
     const cols = e.viewport?.columns ?? 80;
     const tail = `${j.percent != null ? ` ${Math.round(j.percent)}%` : ""}${v === "stalled" ? "  stalled" : eta(j.etaSec) ? `  ${eta(j.etaSec)}` : ""}${running.length > 1 ? `  (+${running.length - 1})` : ""}`;
     const bw = Math.max(6, Math.min(20, cols - 4 - Math.min(j.name.length, 24) - tail.length));
@@ -152,16 +160,18 @@ export const register: Register = (on) => {
           return (
             <Box key={j.id} flexDirection="column" marginBottom={1}>
               <Text bold wrap="truncate-end" color={v === "stalled" ? "yellow" : undefined}>
-                <Text bold color={v === "stalled" ? "yellow" : "cyan"}>{v === "stalled" ? "⏸" : SPIN[tick % SPIN.length]}  </Text>
+                <Text bold color={v === "stalled" ? "yellow" : "claude"}>
+                  {v === "stalled" ? "⏸" : SPIN[tick % SPIN.length]}{" "}
+                </Text>
                 {j.name}
                 {j.project ? `  · ${j.project}` : ""}
               </Text>
               {/* the app's own bar always fits the pane; with no percent it shows its "working" animation */}
               {Progress ? (
-                <Progress label={j.name} value={j.percent ?? undefined} max={100} color={v === "stalled" ? "yellow" : undefined} />
+                <Progress label={j.name} value={j.percent ?? undefined} max={100} color={v === "stalled" ? "yellow" : "claude"} />
               ) : (
                 <Box flexDirection="row">
-                  <Text mono wrap="clip" color={v === "stalled" ? "yellow" : "cyan"}>
+                  <Text mono wrap="clip" color={v === "stalled" ? "yellow" : "claude"}>
                     {j.percent != null ? bar(j.percent, width) : slide(width, tick)}
                   </Text>
                   <Text>{j.percent != null ? ` ${Math.round(j.percent)}%` : ""}</Text>
