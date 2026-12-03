@@ -8,5 +8,10 @@ that finished in the last six hours are listed underneath. The pane opens by its
 sits in the status line while one runs, and `/jobs` opens the pane any time. No setup: it reads what the framework
 already writes.
 
-To install it in Claude Code for good: copy this folder into a plugin directory you load (for example with
-`--plugin-dir`, or `CLAUDE_CODE_PLUGIN_DIRS`), or let an agent that writes mods put it in its mods folder.
+Install it once and every Claude Code session has it. The framework repo is its own plugin marketplace:
+
+    /plugin install explainer-jobs --marketplace agjle50/explainer-studio
+
+or, from a local clone: `claude plugin marketplace add <path to explainer-studio>` then
+`claude plugin install explainer-jobs@explainer-studio --scope user`. A local install reads this folder directly, so a
+`git pull` of the framework updates the pane too.

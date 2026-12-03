@@ -1,0 +1,11 @@
+{
+  "name": "explainer-studio",
+  "owner": { "name": "agjle50" },
+  "plugins": [
+    {
+      "name": "explainer-jobs",
+      "source": "./addons/claude-jobs-panel",
+      "description": "Live progress bars for Explainer Studio's renders, voicing and ad renders in a pane beside the chat (/jobs)"
+    }
+  ]
+}
