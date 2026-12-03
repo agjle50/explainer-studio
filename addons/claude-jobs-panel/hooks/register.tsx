@@ -35,6 +35,17 @@ const bar = (pct: number, width: number) => {
 const hhmm = (iso: string) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
 const view = (j: Job, now: number) => (j.state === "running" && now - Date.parse(j.updated) > STALL_MS ? "stalled" : j.state);
 
+// open the pane only where something can draw it: a headless or background session (claude -p, an agent's own run)
+// has no surface, and ui.open there fails with "no-surface". Never throws: the pane is a viewer.
+const openPane = async ($: Engine) => {
+  try {
+    if (!(await $.session.surfaces()).length) return;
+    await $.ui.open({ id: PANE, title: "Explainer jobs" });
+  } catch {
+    /* nothing to draw on, or the surface went away */
+  }
+};
+
 const SPIN = ["⣾", "⣽", "⣻", "⢿", "⡿", "⣟", "⣯", "⣷"]; // the dense braille spinner: fuller, easier to see than ⠋⠙⠹
 const FAST_MS = 250;
 const IDLE_EVERY = 20; // idle: read once every 20 ticks = 5 s
@@ -85,7 +96,7 @@ async function poll($: Engine): Promise<void> {
     );
   } else $.ui.status(undefined);
   // a job just started: show the pane
-  if (running.length && !wasRunning) void $.ui.open({ id: PANE, title: "Explainer jobs" });
+  if (running.length && !wasRunning) void openPane($);
   if (!running.length && wasRunning) $.ui.toast("Explainer Studio: job finished");
   wasRunning = running.length > 0;
 }
@@ -105,7 +116,7 @@ export const register: Register = (on) => {
 
   on("command.run", { command: "jobs" }, async ($) => {
     await poll($);
-    await $.ui.open({ id: PANE, title: "Explainer jobs" });
+    await openPane($);
     return { text: "Explainer jobs pane opened." };
   });
 
@@ -123,7 +134,7 @@ export const register: Register = (on) => {
     const bw = Math.max(6, Math.min(20, cols - 4 - Math.min(j.name.length, 24) - tail.length));
     return (
       <Box>
-        <Button key="open-jobs" onPress={() => $.ui.open({ id: PANE, title: "Explainer jobs" })}>
+        <Button key="open-jobs" onPress={() => openPane($)}>
           <Text bold color={c}>
             {v === "stalled" ? "⏸" : SPIN[tick % SPIN.length]}{" "}
           </Text>
