@@ -2,12 +2,14 @@
 // Used from a project's remotion.config.ts:
 //   const { applyKit } = require("<framework root>/kit/remotion-kit.cjs");  (tools/setup/new-project.mjs writes this)
 //   applyKit(Config, { packs: ["networking"] });
+//   applyKit(Config, { packs: [...], nonCommercial: true })  only for a non-commercial project: allows lygia shaders
 const path = require("path");
 
 const STUDIO_ROOT = path.resolve(__dirname, "..");
 const KIT_SRC = path.join(STUDIO_ROOT, "kit", "src");
 
-const applyKit = (Config, { packs = [], projectRoot = process.cwd() } = {}) => {
+const applyKit = (Config, { packs = [], projectRoot = process.cwd(), nonCommercial = false } = {}) => {
+  const nodeModules = [path.join(projectRoot, "node_modules")];
   const alias = { "@kit": KIT_SRC };
   for (const p of packs) alias[`@pack/${p}`] = path.join(STUDIO_ROOT, "packs", p, "src");
 
@@ -21,6 +23,14 @@ const applyKit = (Config, { packs = [], projectRoot = process.cwd() } = {}) => {
       // Kit/pack files live outside the project: make their imports of
       // react / three / remotion resolve to the PROJECT's single copy.
       modules: [path.join(projectRoot, "node_modules"), "node_modules"],
+    },
+    module: {
+      ...current.module,
+      rules: [
+        ...(current.module?.rules ?? []),
+        // shaders as strings with #include inlined (kit/glsl-loader.cjs); lygia only for non-commercial projects
+        { test: /\.(glsl|frag|vert)$/, use: [{ loader: path.join(__dirname, "glsl-loader.cjs"), options: { nodeModules, nonCommercial } }], type: "javascript/auto" },
+      ],
     },
   }));
 

@@ -32,6 +32,17 @@ Every reusable asset in `assets/` is listed here. Add a row the moment you downl
 | `three.js` | github.com/mrdoob/three.js | MIT | full source + examples, shaders, addons, sample models/HDRIs/textures |
 Update: `git -C vendor/<name> pull --depth 1`.
 
+## Libraries for pictures, maths and analysis (installed 2026-12-03; downloads approved by the user)
+| Package | Version | Source | License / credit | Where |
+|---|---|---|---|---|
+| `@react-three/postprocessing` | 3.2.2 | github.com/pmndrs/react-postprocessing | MIT | kit `Effects`; every project (kit peer) |
+| `n8ao` | 2.1.0 | github.com/N8python/n8ao | ISC | kit `PostFX` ambient occlusion; every project |
+| `@sparkjsdev/spark` | 2.4.0 | github.com/sparkjsdev/spark | MIT | kit `Splats`; every project |
+| `lygia` | 1.4.1 | github.com/patriciogonzalezvivo/lygia | **Prosperity License 3.0: non-commercial use only** (30-day commercial trial). Keep the notice: "Contributor: Patricio Gonzalez Vivo", https://github.com/patriciogonzalezvivo/lygia | only projects made with `es new --non-commercial` (the showcase is one); the shader loader refuses it elsewhere |
+| `librosa` | 1.0.1 | github.com/librosa/librosa | ISC | `audio/analyze.py` (`es analyze`, `es beats`), voice lab, sfx measure |
+| `manim` (Community) | 0.22.1 | github.com/ManimCommunity/manim | MIT | `addons/manim` (`es manim`) |
+| TinyTeX | TinyTeX-1 v2026.12, SHA-256 2fe98de9…4656 | github.com/rstudio/tinytex-releases | GPL-2 (TinyTeX) and the TeX Live package licences | LaTeX for Manim, in `~/.explainer-studio/tools/TinyTeX` (a tool; nothing of it ships in a video) |
+
 ## HDRIs (`assets/hdri/`, copied from three.js examples 2026-11-26)
 | File | Origin | License |
 |---|---|---|

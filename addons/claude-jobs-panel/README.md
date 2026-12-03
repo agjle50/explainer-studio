@@ -15,4 +15,7 @@ Install it once and every Claude Code session has it. The framework repo is its 
 or, from a local clone: `claude plugin marketplace add <path to explainer-studio>` then
 `claude plugin install explainer-jobs@explainer-studio --scope user`. Claude Code installs a copy, so after changing
 this folder: bump `version` in `.claude-plugin/plugin.json`, then run `claude plugin marketplace update explainer-studio`
-and `claude plugin update explainer-jobs@explainer-studio`, and restart Claude Code.
+and `claude plugin update explainer-jobs@explainer-studio`, and restart Claude Code. `es update` does both for you when
+this folder changed. To have Claude Code do it by itself, add `"autoUpdate": true` to the `explainer-studio` entry
+under `extraKnownMarketplaces` in `~/.claude/settings.json`: a few minutes into a session it refreshes the pane (only
+when its `version` went up) and says `Plugin updated`; `/reload-plugins` or the next launch loads it.

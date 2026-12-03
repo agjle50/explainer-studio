@@ -8,7 +8,8 @@
 //   --final     CRF 16, x264 "slow", JPEG frames q95, loudness −14 LUFS two-pass   (deliverable)
 //   --preview   scale 0.5 (540p), CRF 23, x264 "veryfast", JPEG q80, no loudnorm   (review copy)
 //   (neither)   CRF 16, x264 "medium", JPEG q90
-// Options: --chunk 1440  --crf N  --x264-preset P  --jpeg-quality Q  --scale S  --concurrency N
+// Options: --res 720|1080|1440|4k (default 1080p; preview 540p)
+//          --chunk 1440  --crf N  --x264-preset P  --jpeg-quality Q  --scale S  --concurrency N
 //          --loudnorm -14 (LUFS)  --no-audio  --keep-bundle (reuse <out>.parts/bundle: only if code is unchanged)
 //          --frames A-B  render only that range (e.g. to re-check one scene); --at 0:20-0:35 the same in video time
 //          --qa          run tools/look/qa.mjs on the result (always on with --final)
@@ -33,6 +34,8 @@ import { scenePlan } from "../lib/scene-deps.mjs";
 import { audioAssetsHash, chunkAudioKey, chunkAudioValid, expectedSamples, samplesMatch } from "../lib/audio-chunks.mjs";
 import { startJob } from "./jobs.mjs";
 import { toolPath } from "../lib/paths.mjs";
+import { resScale } from "../lib/res.mjs";
+import { chunkRanges } from "../lib/chunks.mjs";
 
 const a = parseArgs();
 if (!a.project || !a.comp || !a.out)
@@ -45,11 +48,18 @@ const PRESET = a.final
   : a.preview
     ? { crf: 23, x264: "veryfast", jpeg: 80, scale: 0.5, loudnorm: null }
     : { crf: 16, x264: "medium", jpeg: 90, scale: 1, loudnorm: null };
+const resOrDie = (r) => {
+  try {
+    return resScale(r);
+  } catch (e) {
+    die(e.message);
+  }
+};
 const opt = {
   crf: Number(a.crf ?? PRESET.crf),
   x264: String(a["x264-preset"] ?? PRESET.x264),
   jpeg: Number(a["jpeg-quality"] ?? PRESET.jpeg),
-  scale: Number(a.scale ?? PRESET.scale),
+  scale: Number(a.scale ?? resOrDie(a.res) ?? PRESET.scale), // --res 720|1080|1440|4k; final/default = 1080p
   loudnorm: a.loudnorm !== undefined ? Number(a.loudnorm) : PRESET.loudnorm,
   chunk: Number(a.chunk ?? 1440), // 1 min @ 24 fps: each extra chunk costs ~2.7 s of page warm-up (measured), resume loses ≤ 1 chunk
 };
@@ -186,8 +196,7 @@ await withBrowser(R, machine, async (browser) => {
       for (const f of fs.readdirSync(parts)) if (/^(chunk-\d+\.mp4|list\.txt)$/.test(f)) fs.rmSync(path.join(parts, f), { force: true });
     }
     fs.writeFileSync(fpFile, fingerprint);
-    plan = [];
-    for (let s = F0, i = 0; s <= F1; s += opt.chunk, i++) plan.push({ s, e: Math.min(F1, s + opt.chunk - 1), name: `chunk-${String(i).padStart(4, "0")}` });
+    plan = chunkRanges(F0, F1, opt.chunk).map((r, i) => ({ ...r, name: `chunk-${String(i).padStart(4, "0")}` }));
   }
   // audio: one WAV per chunk, written in the same pass as its video; a side file holds the key it was made with
   const sampleRate = c.defaultSampleRate ?? 48000;

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Live progress of long jobs (render, preview, voicing, queue) for any display, e.g. the Claude app's job panel.
 // Each job writes one small JSON file to ~/.explainer-studio/jobs/<id>.json (EXPLAINER_JOBS_DIR overrides), written
-// atomically (temp file + rename), at most about once a second. A tool started inside another job (render under
+// atomically (temp file + rename), at most four times a second (WRITE_MS). A tool started inside another job (render under
 // preview, anything under queue) gets that job's id through the EXPLAINER_JOB env var and updates the same entry
 // instead of adding its own, so one bar follows the whole job.
 //
@@ -67,7 +67,7 @@ export const etaFrom = (elapsedMs, fraction) => (fraction >= 0.01 && fraction < 
 /** The entry as a display state: stalled when running with no update for STALL_MS. */
 export const viewState = (e, now = Date.now()) => (e.state === "running" && e.percent != null && now - Date.parse(e.updated) > STALL_MS ? "stalled" : e.state);
 
-const hhmm = (iso) => new Date(iso).toTimeString().slice(0, 5);
+const hhmm = (iso) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
 
 /** One display line, e.g. "V01 preview · render 42 % · chunk 9/20 · ~18 min left". */
 export function line(e, now = Date.now()) {
@@ -97,8 +97,16 @@ export function sweepEntries(entries, now = Date.now(), isAlive = alive) {
       changed.push(f);
     } else keep.push(e);
   }
-  // running first (newest started first), then finished (newest first)
-  keep.sort((a, b) => ((a.state === "running") !== (b.state === "running") ? (a.state === "running" ? -1 : 1) : Date.parse(b.updated) - Date.parse(a.updated)));
+  // running first, in the order they started (a progress update never moves a row: sorting running jobs by `updated`
+  // made two of them swap places on every update), then finished, newest first. Ties fall back to the id.
+  const t = (x) => Date.parse(x) || 0;
+  keep.sort((a, b) => {
+    const ra = a.state === "running";
+    const rb = b.state === "running";
+    if (ra !== rb) return ra ? -1 : 1;
+    const d = ra ? t(a.started) - t(b.started) : t(b.updated) - t(a.updated);
+    return d || String(a.id).localeCompare(String(b.id));
+  });
   return { keep, remove, changed };
 }
 
@@ -123,6 +131,49 @@ export function list({ sweep = true, now = Date.now() } = {}) {
  * its owner. Returns a handle: update({ step, stepIndex, steps, percent, detail, etaSec }), done(), fail(msg).
  * Writes are throttled to four a second (WRITE_MS) unless forced (a new step or the end); errors never stop the tool.
  */
+/** Read one job entry (null when there is none). */
+export const readJob = (id) => readEntry(fileOf(id));
+
+/** Does a job entry exist (any state)? */
+export const jobExists = (id) => fs.existsSync(fileOf(id));
+
+/**
+ * Mark a job finished from outside it: es uses this when the command it ran exits, so a tool that joined the job
+ * (and so never sets the final state itself) never leaves it "running" or swept to "failed: process ended".
+ */
+export function finishJob(id, ok, detail) {
+  const e = readEntry(fileOf(id));
+  if (!e || e.state !== "running") return;
+  const done = { ...e, state: ok ? "done" : "failed", etaSec: null, updated: new Date().toISOString() };
+  if (ok) done.percent = 100;
+  if (detail !== undefined) done.detail = detail;
+  try {
+    writeEntry(done);
+  } catch {
+    /* best effort */
+  }
+}
+
+/**
+ * For a tool that runs inside another command's job (EXPLAINER_JOB set, e.g. test-guard under es audit): a function
+ * that writes one line of progress into that job. It re-reads the entry and changes only detail + updated, so the
+ * owner's step and percent stay; the fresh `updated` is what keeps a long step from showing as stalled. Outside a
+ * job it does nothing.
+ */
+export function jobNote() {
+  const id = process.env.EXPLAINER_JOB;
+  if (!id) return () => {};
+  return (detail) => {
+    const e = readEntry(fileOf(id));
+    if (!e || e.state !== "running") return;
+    try {
+      writeEntry({ ...e, detail, updated: new Date().toISOString() });
+    } catch {
+      /* progress is best effort */
+    }
+  };
+}
+
 export function startJob({ name, project, id, steps } = {}) {
   const joined = process.env.EXPLAINER_JOB;
   const jobId = joined || id || `${safeId(name ?? "job")}-${Date.now().toString(36)}`;
@@ -149,7 +200,9 @@ export function startJob({ name, project, id, steps } = {}) {
       started: now(),
       updated: now(),
       state: "running",
-      pid: process.pid,
+      // a child that joins before its owner wrote the entry records the owner's process, not its own: the child
+      // may end long before the job does (ad render under ad-lint), and the sweep must not call the job dead then
+      pid: (joined && Number(process.env.EXPLAINER_JOB_PID)) || process.pid,
     };
   } else entry = { ...entry, state: "running", project: entry.project ?? project ?? null };
   let last = 0;
@@ -165,7 +218,10 @@ export function startJob({ name, project, id, steps } = {}) {
     }
   };
   put(true);
-  if (!joined) process.env.EXPLAINER_JOB = jobId; // children (spawned with the env) join this job
+  if (!joined) {
+    process.env.EXPLAINER_JOB = jobId; // children (spawned with the env) join this job
+    process.env.EXPLAINER_JOB_PID = String(process.pid); // and know whose process keeps it alive
+  }
   const owner = !joined;
   const finish = (state, detail) => {
     if (!owner) return put(true);

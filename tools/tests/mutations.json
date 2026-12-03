@@ -1,0 +1,674 @@
+{
+  "about": "Deliberate bugs for `es test-guard --mutate`: each one must make its tests fail. Add one for every new piece of logic (docs/maintain/PHILOSOPHY.md §5). run: tools (node --test on `tests`), kit (kit/tests only), all (every suite), py (audio unittest: the `tests` modules, so each bug runs only the tests that own it).",
+  "mutations": [
+    {
+      "name": "chunk overlap",
+      "file": "tools/lib/chunks.mjs",
+      "from": "s + size - 1",
+      "to": "s + size",
+      "run": "tools",
+      "tests": [
+        "tools/tests/render-plan.test.mjs"
+      ]
+    },
+    {
+      "name": "chunk gap",
+      "file": "tools/lib/chunks.mjs",
+      "from": "s += size",
+      "to": "s += size + 1",
+      "run": "tools",
+      "tests": [
+        "tools/tests/render-plan.test.mjs"
+      ]
+    },
+    {
+      "name": "scene cache ignores a scene's imports",
+      "file": "tools/lib/scene-deps.mjs",
+      "from": "vis.map((id) => [id, depHash[id]])",
+      "to": "vis.map((id) => [id])",
+      "run": "tools",
+      "tests": [
+        "tools/tests/render-plan.test.mjs"
+      ]
+    },
+    {
+      "name": "scene cache forgets the cross-fade",
+      "file": "tools/lib/scene-deps.mjs",
+      "from": "starts[k + 1] + crossfade",
+      "to": "starts[k + 1]",
+      "run": "tools",
+      "tests": [
+        "tools/tests/render-plan.test.mjs"
+      ]
+    },
+    {
+      "name": "audio length tolerance too loose",
+      "file": "tools/lib/audio-chunks.mjs",
+      "from": "Math.abs(got - expected) <= 1",
+      "to": "Math.abs(got - expected) <= 5",
+      "run": "tools",
+      "tests": [
+        "tools/tests/audio-chunks.test.mjs"
+      ]
+    },
+    {
+      "name": "4k is not 2x",
+      "file": "tools/lib/res.mjs",
+      "from": "\"4k\": 2",
+      "to": "\"4k\": 1.5",
+      "run": "tools",
+      "tests": [
+        "tools/tests/res.test.mjs"
+      ]
+    },
+    {
+      "name": "stalled jobs never detected",
+      "file": "tools/render/jobs.mjs",
+      "from": "> STALL_MS",
+      "to": "> STALL_MS * 1000",
+      "run": "tools",
+      "tests": [
+        "tools/tests/jobs.test.mjs"
+      ]
+    },
+    {
+      "name": "terminal lines not cut to width",
+      "file": "tools/render/jobs-watch.mjs",
+      "from": "[...text].length <= n ? text",
+      "to": "true ? text",
+      "run": "tools",
+      "tests": [
+        "tools/tests/jobs-watch.test.mjs"
+      ]
+    },
+    {
+      "name": "working block frozen",
+      "file": "tools/render/jobs-watch.mjs",
+      "from": "const k = tick % (2 * span || 1);",
+      "to": "const k = 0;",
+      "run": "tools",
+      "tests": [
+        "tools/tests/jobs-watch.test.mjs"
+      ]
+    },
+    {
+      "name": "did-you-mean off",
+      "file": "es.mjs",
+      "from": "const d = (a, b) => {",
+      "to": "const d = (a, b) => 99; const _d = (a, b) => {",
+      "run": "tools",
+      "tests": [
+        "tools/tests/cues.test.mjs"
+      ]
+    },
+    {
+      "name": "cue frames ignore the lead-in",
+      "file": "tools/lib/cues.mjs",
+      "from": "Math.round((sec + lead) * fps)",
+      "to": "Math.round(sec * fps)",
+      "run": "tools",
+      "tests": [
+        "tools/tests/cues.test.mjs"
+      ]
+    },
+    {
+      "name": "music ducking attack wrong",
+      "file": "kit/src/audio.tsx",
+      "from": "1 - (a - f) / attack",
+      "to": "1 - (a - f) / (attack * 2)",
+      "run": "kit"
+    },
+    {
+      "name": "captions too short to read",
+      "file": "audio/subs.py",
+      "from": "MIN_DUR = 5 / 6",
+      "to": "MIN_DUR = 1 / 6",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_audio.py"
+      ]
+    },
+    {
+      "name": "sfx: loudness calibration off by 3 dB",
+      "file": "audio/sfxkit.py",
+      "from": "return float(-0.691 + 10 * np.log10(np.mean(g)))",
+      "to": "return float(2.309 + 10 * np.log10(np.mean(g)))",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_sfxkit.py"
+      ]
+    },
+    {
+      "name": "sfx: loudness relative gate removed",
+      "file": "audio/sfxkit.py",
+      "from": "g = pw[(ld > -70) & (ld > rel)]",
+      "to": "g = pw[(ld > -70)]",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_sfxkit.py"
+      ]
+    },
+    {
+      "name": "sfx: momentary loudness averages instead of max",
+      "file": "audio/sfxkit.py",
+      "from": "max(np.max(p), 1e-12)",
+      "to": "max(np.mean(p), 1e-12)",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_sfxkit.py"
+      ]
+    },
+    {
+      "name": "sfx: pan law not constant-power",
+      "file": "audio/sfxkit.py",
+      "from": "return np.stack([x * np.cos(th), x * np.sin(th)], axis=1)",
+      "to": "return np.stack([x * (1 - th / (np.pi / 2)), x * th / (np.pi / 2)], axis=1)",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_sfxkit.py"
+      ]
+    },
+    {
+      "name": "sfx: saw not band-limited",
+      "file": "audio/sfxkit.py",
+      "from": "return 2 * ph - 1 - _polyblep(ph, dt)",
+      "to": "return 2 * ph - 1",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_sfxkit.py"
+      ]
+    },
+    {
+      "name": "sfx: glides linear instead of logarithmic",
+      "file": "audio/sfxkit.py",
+      "from": "    if log:\n        lo0",
+      "to": "    if False:\n        lo0",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_sfxkit.py"
+      ]
+    },
+    {
+      "name": "sfx: true-peak ceiling not enforced",
+      "file": "audio/sfxkit.py",
+      "from": "if tp <= ceiling + 0.05:",
+      "to": "if True:",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_sfxkit.py"
+      ]
+    },
+    {
+      "name": "sfx: limiting headroom ignored",
+      "file": "audio/sfxkit.py",
+      "from": "ceiling - true_peak_db(x) + M.get(\"max_limit\", 2.0)",
+      "to": "ceiling - true_peak_db(x) + 20",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_sfxkit.py"
+      ]
+    },
+    {
+      "name": "sfx: no Doppler",
+      "file": "audio/sfxkit.py",
+      "from": "pos = np.arange(n) - dist / 343.0 * SR",
+      "to": "pos = np.arange(n) + 0 * dist",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_sfxkit.py"
+      ]
+    },
+    {
+      "name": "sfx: decay time wrong",
+      "file": "audio/sfxkit.py",
+      "from": "e = np.exp(-6.9078 * np.maximum(tt, 0)",
+      "to": "e = np.exp(-3.0 * np.maximum(tt, 0)",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_sfxkit.py"
+      ]
+    },
+    {
+      "name": "voice: spends credits without a yes",
+      "file": "audio/elevenlabs.py",
+      "from": "    if not spend_ok:\n",
+      "to": "    if False:\n",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_elevenlabs.py"
+      ]
+    },
+    {
+      "name": "voice: Flash priced like full models",
+      "file": "audio/elevenlabs.py",
+      "from": "rate = 0.5 if any(",
+      "to": "rate = 1.0 if any(",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_elevenlabs.py"
+      ]
+    },
+    {
+      "name": "voice: imported clips off by one",
+      "file": "audio/tts.py",
+      "from": "number.setdefault(sp, len(number) + 1)",
+      "to": "number.setdefault(sp, len(number))",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_elevenlabs.py",
+        "audio/tests/test_voice_lab.py"
+      ]
+    },
+    {
+      "name": "voice: key leaks into the request body",
+      "file": "audio/elevenlabs.py",
+      "from": "    body = {\"text\": text, \"model_id\": options.get(\"model\", DEFAULT_MODEL)}",
+      "to": "    body = {\"text\": text, \"model_id\": options.get(\"model\", DEFAULT_MODEL), \"k\": key}",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_elevenlabs.py"
+      ]
+    },
+    {
+      "name": "ad-lint: dissolves pass",
+      "file": "addons/motion-ad/scripts/lint_motion.py",
+      "from": "        if 0.2 < a < 0.8 and res < 0.12:",
+      "to": "        if 0.2 < a < 0.8 and res < 0.0:",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_lint_motion.py"
+      ]
+    },
+    {
+      "name": "ad-lint: cut needs quiet neighbours ignored",
+      "file": "addons/motion-ad/scripts/lint_motion.py",
+      "from": "max(motion[i - 1], motion[i + 1]) < 0.15 * motion[i]",
+      "to": "max(motion[i - 1], motion[i + 1]) < 1e9",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_lint_motion.py"
+      ]
+    },
+    {
+      "name": "ad-lint: stillness by raw pixels only",
+      "file": "addons/motion-ad/scripts/lint_motion.py",
+      "from": "still = _runs((shift < 0.01) & (motion < 0.12)",
+      "to": "still = _runs((motion < 0.12)",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_lint_motion.py"
+      ]
+    },
+    {
+      "name": "ad-lint: no fade check",
+      "file": "addons/motion-ad/scripts/lint_motion.py",
+      "from": "        if (mx < 12 and min(ma, mb) > 30)",
+      "to": "        if False and (mx < 12 and min(ma, mb) > 30)",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_lint_motion.py"
+      ]
+    },
+    {
+      "name": "joined job records the child's process",
+      "file": "tools/render/jobs.mjs",
+      "from": "(joined && Number(process.env.EXPLAINER_JOB_PID)) || process.pid",
+      "to": "process.pid",
+      "run": "tools",
+      "tests": [
+        "tools/tests/jobs.test.mjs"
+      ]
+    },
+    {
+      "name": "tts loses its folder under python -I",
+      "file": "audio/tts.py",
+      "from": "sys.path.insert(0, str(Path(__file__).resolve().parent))",
+      "to": "pass",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_isolated_imports.py"
+      ]
+    },
+    {
+      "name": "model hash mismatch ignored",
+      "file": "audio/engines/worker.py",
+      "from": "        if got != want:",
+      "to": "        if False:",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_model_pins.py"
+      ]
+    },
+    {
+      "name": "running jobs ordered by last update (rows swap)",
+      "file": "tools/render/jobs.mjs",
+      "from": "ra ? t(a.started) - t(b.started) :",
+      "to": "ra ? t(b.updated) - t(a.updated) :",
+      "run": "tools",
+      "tests": [
+        "tools/tests/jobs.test.mjs"
+      ]
+    },
+    {
+      "name": "guard journal never restores",
+      "file": "tools/maintain/guard-journal.mjs",
+      "from": "if (now !== rec.content) fs.writeFileSync(rec.file, rec.content);",
+      "to": "",
+      "run": "tools",
+      "tests": [
+        "tools/tests/guard-journal.test.mjs"
+      ]
+    },
+    {
+      "name": "tone pitch goes the wrong way",
+      "file": "audio/tts.py",
+      "from": "2 ** (tone['pitch'] / 12)",
+      "to": "2 ** (-tone['pitch'] / 12)",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_voice_lab.py"
+      ]
+    },
+    {
+      "name": "silent default voice is back",
+      "file": "audio/tts.py",
+      "from": "    if engine is None:\n        return (",
+      "to": "    if False:\n        return (",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_voice_lab.py"
+      ]
+    },
+    {
+      "name": "voice lab takes not loudness-matched",
+      "file": "audio/voice_lab.py",
+      "from": "gain = 10 ** ((TARGET_LUFS - lufs(a)) / 20)",
+      "to": "gain = 1.0",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_voice_lab.py"
+      ]
+    },
+    {
+      "name": "voice lab card hides what changed",
+      "file": "audio/voice_lab.py",
+      "from": "if a.get(k) != b.get(k)]",
+      "to": "if False]",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_voice_lab.py"
+      ]
+    },
+    {
+      "name": "audit trend ignores the absolute limit",
+      "file": "tools/maintain/trend.mjs",
+      "from": "if (grew > pct && v - b > min)",
+      "to": "if (grew > pct)",
+      "run": "tools",
+      "tests": [
+        "tools/tests/audit-trend.test.mjs"
+      ]
+    },
+    {
+      "name": "major npm updates not spotted",
+      "file": "tools/maintain/updates.mjs",
+      "from": "major(o[n].latest) > major(o[n].current)",
+      "to": "false",
+      "run": "tools",
+      "tests": [
+        "tools/tests/audit-trend.test.mjs"
+      ]
+    },
+    {
+      "name": "unreachable venv reported as up to date",
+      "file": "tools/maintain/updates.mjs",
+      "from": "if (r.status !== 0) return { count: 0, names: [], error: true };",
+      "to": "",
+      "run": "tools",
+      "tests": [
+        "tools/tests/audit-trend.test.mjs"
+      ]
+    },
+    {
+      "name": "exception ignores version change",
+      "file": "tools/maintain/exceptions.mjs",
+      "from": "if (have !== e.version)",
+      "to": "if (false)",
+      "run": "tools",
+      "tests": [
+        "tools/tests/security-exceptions.test.mjs"
+      ]
+    },
+    {
+      "name": "exception ignores new watched release",
+      "file": "tools/maintain/exceptions.mjs",
+      "from": "if (l && l !== w.version)",
+      "to": "if (false)",
+      "run": "tools",
+      "tests": [
+        "tools/tests/security-exceptions.test.mjs"
+      ]
+    },
+    {
+      "name": "exception never ages",
+      "file": "tools/maintain/exceptions.mjs",
+      "from": "if (!(days <= (e.maxDays ?? DEFAULT_MAX_DAYS)))",
+      "to": "if (days > 1e9)",
+      "run": "tools",
+      "tests": [
+        "tools/tests/security-exceptions.test.mjs"
+      ]
+    },
+    {
+      "name": "unlisted advisory accepted",
+      "file": "tools/maintain/exceptions.mjs",
+      "from": "(ok ? accepted : open).set",
+      "to": "accepted.set",
+      "run": "tools",
+      "tests": [
+        "tools/tests/security-exceptions.test.mjs"
+      ]
+    },
+    {
+      "name": "job note does not refresh updated",
+      "file": "tools/render/jobs.mjs",
+      "from": "writeEntry({ ...e, detail, updated: new Date().toISOString() })",
+      "to": "writeEntry({ ...e, detail })",
+      "run": "tools",
+      "tests": [
+        "tools/tests/jobs.test.mjs"
+      ]
+    },
+    {
+      "name": "job note clobbers the owner step",
+      "file": "tools/render/jobs.mjs",
+      "from": "writeEntry({ ...e, detail, updated",
+      "to": "writeEntry({ ...e, step: detail, detail, updated",
+      "run": "tools",
+      "tests": [
+        "tools/tests/jobs.test.mjs"
+      ]
+    },
+    {
+      "name": "media: halve keeps the wrong beat phase",
+      "file": "audio/analyze.py",
+      "from": "int(np.argmax([strength[0::2].sum(), strength[1::2].sum()]))",
+      "to": "0",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_analyze.py"
+      ]
+    },
+    {
+      "name": "media: halve keeps the fast tempo",
+      "file": "audio/analyze.py",
+      "from": "return tempo / 2, bframes[k::2]",
+      "to": "return tempo, bframes[k::2]",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_analyze.py"
+      ]
+    },
+    {
+      "name": "media: downbeats ignore the accents",
+      "file": "audio/analyze.py",
+      "from": "int(np.argmax([strength[k::4].sum() for k in range(4)]))",
+      "to": "0",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_analyze.py"
+      ]
+    },
+    {
+      "name": "media: pauses smeared by a long window",
+      "file": "audio/analyze.py",
+      "from": "frame_length=2 * hop",
+      "to": "frame_length=16 * hop",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_analyze.py"
+      ]
+    },
+    {
+      "name": "media: beat tie goes later",
+      "file": "kit/src/beats.ts",
+      "from": "<= Math.abs(b - (frame - from))",
+      "to": "< Math.abs(b - (frame - from))",
+      "run": "kit"
+    },
+    {
+      "name": "media: beat pulse ignores the music start",
+      "file": "kit/src/beats.ts",
+      "from": "const i = lastIndex(frame - from, marks);\n  if (i < 0) return 0;",
+      "to": "const i = lastIndex(frame, marks);\n  if (i < 0) return 0;",
+      "run": "kit"
+    },
+    {
+      "name": "media: galaxy splats outside the radius",
+      "file": "kit/src/three/splatShapes.ts",
+      "from": "const r = t * radius;",
+      "to": "const r = t * radius * 1.2;",
+      "run": "kit"
+    },
+    {
+      "name": "media: lygia allowed in a commercial project",
+      "file": "kit/glsl-loader.cjs",
+      "from": "pkg === \"lygia\" && !allowLygia",
+      "to": "pkg === \"lygia\" && false",
+      "run": "tools",
+      "tests": [
+        "tools/tests/glsl-loader.test.mjs"
+      ]
+    },
+    {
+      "name": "media: shader include inlined twice",
+      "file": "kit/glsl-loader.cjs",
+      "from": "if (seen.has(target)) return",
+      "to": "if (false) return",
+      "run": "tools",
+      "tests": [
+        "tools/tests/glsl-loader.test.mjs"
+      ]
+    },
+    {
+      "name": "media: manim size uses the wrong aspect side",
+      "file": "addons/manim/scripts/render.py",
+      "from": "(short * a / b, short)",
+      "to": "(short * b / a, short)",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_manim_addon.py"
+      ]
+    },
+    {
+      "name": "media: manim first scene ignores the lead",
+      "file": "addons/manim/es_manim.py",
+      "from": "start = 0 if k == 0 else f(scenes[scene][\"start\"])",
+      "to": "start = f(scenes[scene][\"start\"])",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_manim_addon.py"
+      ]
+    },
+    {
+      "name": "media: manim waits backwards",
+      "file": "addons/manim/es_manim.py",
+      "from": "if t > now + 1e-6:",
+      "to": "if True:",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_manim_addon.py"
+      ]
+    },
+    {
+      "name": "media: lint misses a direct EffectComposer",
+      "file": "tools/lib/cues.mjs",
+      "from": "/import\\s*\\{[^}]*\\bEffectComposer\\b",
+      "to": "/import\\s*\\{[^}]*\\bEffectComposerX\\b",
+      "run": "tools",
+      "tests": [
+        "tools/tests/cues.test.mjs"
+      ]
+    },
+    {
+      "name": "media: manim last scene ignores the outro",
+      "file": "addons/manim/es_manim.py",
+      "from": "else f(end_s) + _round(outro * fps)",
+      "to": "else f(end_s)",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_manim_addon.py"
+      ]
+    },
+    {
+      "name": "media: manim ignores the video's lead",
+      "file": "addons/manim/scripts/render.py",
+      "from": "\"lead\": opt(\"lead\", 1.5)",
+      "to": "\"lead\": 1.5",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_manim_addon.py"
+      ]
+    },
+    {
+      "name": "media: lygia reachable by a relative path",
+      "file": "kit/glsl-loader.cjs",
+      "from": "if (!allowLygia && isLygia(target))",
+      "to": "if (false)",
+      "run": "tools",
+      "tests": [
+        "tools/tests/glsl-loader.test.mjs"
+      ]
+    },
+    {
+      "name": "media: lint misses inline splats",
+      "file": "tools/lib/cues.mjs",
+      "from": "(?:galaxySplats|cloudSplats)\\s*\\(",
+      "to": "(?:galaxySplatsX)\\s*\\(",
+      "run": "tools",
+      "tests": [
+        "tools/tests/cues.test.mjs"
+      ]
+    },
+    {
+      "name": "smoke: black reads as video-range 16",
+      "file": "tools/lib/frames.mjs",
+      "from": "\"format=gray,signalstats,",
+      "to": "\"signalstats,",
+      "run": "tools",
+      "tests": [
+        "tools/tests/frames.test.mjs"
+      ]
+    },
+    {
+      "name": "audit eta counts finished steps",
+      "file": "tools/maintain/trend.mjs",
+      "from": "!done.has(k) && typeof v",
+      "to": "typeof v",
+      "run": "tools",
+      "tests": [
+        "tools/tests/audit-trend.test.mjs"
+      ]
+    }
+  ]
+}

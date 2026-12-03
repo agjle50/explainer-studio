@@ -118,6 +118,44 @@
         color: #f5d04e;
         line-height: 1.4;
       }
+      .sx {
+        margin-top: 7px;
+        font-size: 13.5px;
+        color: #ff8fd0;
+        line-height: 1.4;
+      }
+      .look {
+        position: absolute;
+        right: 10px;
+        top: 12px;
+        padding: 3px 9px;
+        border-radius: 99px;
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        z-index: 2;
+      }
+      /* the invisible crosshair: the action must sit on it */
+      .frame::before,
+      .frame::after {
+        content: "";
+        position: absolute;
+        background: rgba(255, 255, 255, 0.35);
+        z-index: 1;
+      }
+      .frame::before {
+        left: 50%;
+        top: calc(50% - 14px);
+        width: 1px;
+        height: 28px;
+      }
+      .frame::after {
+        top: 50%;
+        left: calc(50% - 14px);
+        height: 1px;
+        width: 28px;
+      }
       .tr {
         margin-top: 7px;
         font-size: 13.5px;
@@ -130,12 +168,14 @@
     <div class="board">
       <h1>Brand <span>· ad · storyboard</span></h1>
       <div class="sub">
-        What the ad is, its length, and the rules it follows. Blue = voiceover, yellow = what moves, green = how this shot becomes the next.
+        What the ad is, its length, and the rules it follows. Blue = voiceover, yellow = what moves (something always does), green = how this shot transforms
+        into the next (never a cross dissolve), pink = sound. The crosshair is dead centre: the action sits on it.
       </div>
       <div class="grid" id="g"></div>
     </div>
     <script>
-      // [time, frame image (or ''), field colour, headline on the frame, title, VO line, description, motion, transition]
+      // [time, frame image (or ''), field colour, headline on the frame, title, VO line, description, motion, transition,
+      //  look ("3D" | "2D" | "2D + 3D"), sound (es sfx / library names, e.g. "morph → hit-soft")]
       const S = [
         [
           "0.0–2.0s",
@@ -147,14 +187,16 @@
           "What we see.",
           "What moves and how.",
           "How it becomes shot 2.",
+          "3D",
+          "whoosh-reverse into hit-soft on the landing",
         ],
       ];
       document.getElementById("g").innerHTML = S.map(
         (
-          [t, img, bg, hl, b, vo, d, mv, tr],
+          [t, img, bg, hl, b, vo, d, mv, tr, look, sx],
           i,
-        ) => `<div><div class="frame" style="background:${bg}"><div class="num">${i + 1}</div>${img ? `<img src="${img}">` : ""}${hl ? `<div class="hl">${hl}</div>` : ""}</div>
-  <div class="t">${t}</div><div class="b">${b}</div>${vo ? `<div class="vo">${vo}</div>` : ""}<div class="d">${d}</div>${mv ? `<div class="mv">${mv}</div>` : ""}<div class="tr">→ ${tr}</div></div>`,
+        ) => `<div><div class="frame" style="background:${bg}"><div class="num">${i + 1}</div>${img ? `<img src="${img}">` : ""}${hl ? `<div class="hl">${hl}</div>` : ""}${look ? `<div class="look">${look}</div>` : ""}</div>
+  <div class="t">${t}</div><div class="b">${b}</div>${vo ? `<div class="vo">${vo}</div>` : ""}<div class="d">${d}</div>${mv ? `<div class="mv">${mv}</div>` : ""}<div class="tr">→ ${tr}</div>${sx ? `<div class="sx">♪ ${sx}</div>` : ""}</div>`,
       ).join("");
     </script>
   </body>

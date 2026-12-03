@@ -12,7 +12,7 @@ the tools' own tests. The `tools/<name>.mjs` files at the top are forwarders fro
 | `es doctor` | `tools/setup/doctor.mjs` | is this machine ready? (toolchain, disk, projects, updates) |
 | `es setup` | `tools/setup/setup.mjs` | install / repair everything (audio venv, models, assets, skill); safe to re-run |
 | `es config` | `tools/setup/config.mjs` | where projects live; --register a project; --forget-missing |
-| `es new` | `tools/setup/new-project.mjs` | make a project: es new "Name" --packs networking |
+| `es new` | `tools/setup/new-project.mjs` | make a project: es new "Name" --packs networking [--non-commercial] |
 | `es update` | `tools/setup/update.mjs` | pull framework updates and redo only the setup they need |
 | `es resolve` | `tools/setup/resolve.mjs` | finish a merge/rebase: settles generated files, shows real conflicts |
 | `es benchmark` | `tools/setup/benchmark.mjs` | measure render speed per concurrency, save machine.json |
@@ -31,22 +31,27 @@ the tools' own tests. The `tools/<name>.mjs` files at the top are forwarders fro
 
 | command | script | what it does |
 |---|---|---|
+| `es voice-lab` | `audio/voice_lab.py` | design the voice with the user: es voice-lab knobs \| phrases \| engines \| try \| add \| list \| save |
 | `es voice` | `audio/tts.py` | voice a script: es voice scripts/V01.md --out audio/V01 --profile voice.json |
 | `es words` | `audio/words.py` | word timings + word-exact subtitles + voice check for a voiced folder |
 | `es revoice` | `audio/revoice.py` | re-voice only the sentences the recogniser misheard |
 | `es music` | `audio/music.py` | compose a music bed: --cue curiosity --seconds 1046 --out <dir> |
 | `es sync-narration` | `tools/voice/sync-narration.mjs` | bring narration.wav + manifest into the project |
+| `es analyze` | `audio/analyze.py` | audio in numbers (librosa): es analyze beats\|voice\|sfx <file> [--fps 24] |
+| `es beats` | `audio/analyze.py` | a music bed's tempo, beats, downbeats and onsets as video frames: es beats music.wav [--fps 24] |
 
 ## build
 
 | command | script | what it does |
 |---|---|---|
+| `es sfx` | `audio/sfxkit.py` | make studio-grade sound effects: es sfx list \| make <preset> \| recipe \| measure \| look \| pack |
 | `es sync-assets` | `tools/build/sync-assets.mjs` | copy shared SFX / textures / fonts into the project |
 | `es cues` | `tools/build/cues.mjs` | a scene's sentences and frames, compactly (--words for word frames) |
 | `es find` | `tools/build/find.mjs` | a kit / pack component: file, props, one-line purpose |
 | `es kit-sheet` | `tools/build/kit-sheet.mjs` | render the kit sheets (every flat piece on one image) |
 | `es catalog-gen` | `tools/build/catalog-gen.mjs` | regenerate docs/reference/API.md |
 | `es fx-catalog` | `tools/build/fx-catalog.mjs` | regenerate docs/reference/EFFECTS-CATALOG.md |
+| `es manim` | `addons/manim/scripts/render.py` | render a Manim scene to a clip for the video: es manim scene.py Scene --out clip.mp4 [--alpha] [--cues manifest.json --scene id] |
 
 ## look
 
@@ -66,7 +71,7 @@ the tools' own tests. The `tools/<name>.mjs` files at the top are forwarders fro
 | `es preview` | `tools/render/preview.mjs` | voice-ready → phone-ready preview (+ sheet, QA, phone copy) |
 | `es render` | `tools/render/render.mjs` | chunked, resumable render (--preview \| --final, --scenes) |
 | `es queue` | `tools/render/queue.mjs` | overnight queue that survives crashes and reboots |
-| `es jobs` | `tools/render/jobs.mjs` | progress of running / recent long jobs |
+| `es jobs` | `tools/render/jobs-watch.mjs` | live progress bars of every running job (es jobs list: a snapshot) |
 
 ## publish
 
@@ -80,10 +85,11 @@ the tools' own tests. The `tools/<name>.mjs` files at the top are forwarders fro
 | command | script | what it does |
 |---|---|---|
 | `es next` | `tools/maintain/next.mjs` | where the project stands and the exact next command |
-| `es audit` | `tools/maintain/audit.mjs` | the whole health audit in one command (--smoke: + renders) |
+| `es audit` | `tools/maintain/audit.mjs` | the full health audit, every time: security, software, tests real, renders, performance, usage, updates |
 | `es check` | `tools/maintain/check.mjs` | framework self-check (types, lint, tests, docs, format, pins) |
 | `es smoke` | `tools/maintain/smoke.mjs` | render first/middle/last frame of every composition |
 | `es test` | `tools/maintain/test.mjs` | unit tests (kit, tools, audio) |
+| `es test-guard` | `tools/maintain/test-guard.mjs` | are the tests real? (--mutate: break code on purpose, tests must fail) |
 | `es lint-docs` | `tools/maintain/lint-docs.mjs` | every doc link and file reference resolves |
 | `es lint-kit` | `tools/maintain/lint-kit.mjs` | kit checks tsc can't do (hook deps, non-determinism) |
 | `es changes` | `tools/maintain/changes.mjs` | record a change: es changes add "Title" "what and why" |
@@ -94,10 +100,11 @@ the tools' own tests. The `tools/<name>.mjs` files at the top are forwarders fro
 | command | script | what it does |
 |---|---|---|
 | `es ad-check` | `addons/motion-ad/scripts/check.mjs` | check an ad page without rendering: page contract, missing files, pinned libraries |
-| `es ad-new` | `addons/motion-ad/scripts/new.mjs` | start an ad folder: es ad-new "<folder>" --type 3d\|2d (template + engine + storyboard) |
+| `es ad-new` | `addons/motion-ad/scripts/new.mjs` | start an ad folder: es ad-new "<folder>" --type 3d\|2d\|mixed (template + engine + storyboard) |
 | `es ad-stills` | `addons/motion-ad/scripts/render.mjs` | stills from an ad page: es ad-stills index.html out 0.5 1.2 [--gpu] |
-| `es ad-render` | `addons/motion-ad/scripts/render.mjs` | render an ad: es ad-render index.html "Ad - 4K.mp4" --fps 25 --scale 2 [--gpu] |
+| `es ad-render` | `addons/motion-ad/scripts/render.mjs` | render an ad: es ad-render index.html "Ad.mp4" [--res 1080\|4k] [--fps 25] [--gpu] |
 | `es ad-sheet` | `addons/motion-ad/scripts/contact_sheet.py` | tile an ad's stills into one labelled review sheet: es ad-sheet out sheet.jpg |
+| `es ad-lint` | `addons/motion-ad/scripts/lint_motion.py` | check an ad's motion: stillness, centre, cross dissolves, cuts, fades: es ad-lint index.html [--gpu] |
 | `es ad-mix` | `addons/motion-ad/scripts/mix.py` | place sound effects on the ad's beats and check the sync |
 | `es ad-sfx` | `addons/motion-ad/scripts/synth_sfx.py` | build a small free sound kit: es ad-sfx sounds/ |
 | `es ad-key` | `addons/motion-ad/scripts/key.py` | cut an illustration out of its background |

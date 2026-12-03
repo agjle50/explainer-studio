@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "kit/tests/logic.test.ts": 25,
+    "tools/tests/audio-chunks.test.mjs": 15,
+    "tools/tests/cues.test.mjs": 14,
+    "tools/tests/jobs-watch.test.mjs": 5,
+    "tools/tests/jobs.test.mjs": 12,
+    "tools/tests/render-plan.test.mjs": 12,
+    "tools/tests/res.test.mjs": 1,
+    "audio/tests/test_audio.py": 14,
+    "audio/tests/test_sfxkit.py": 21,
+    "audio/tests/test_elevenlabs.py": 11,
+    "audio/tests/test_lint_motion.py": 8,
+    "audio/tests/test_isolated_imports.py": 1,
+    "audio/tests/test_model_pins.py": 4,
+    "tools/tests/guard-journal.test.mjs": 2,
+    "audio/tests/test_voice_lab.py": 11,
+    "tools/tests/audit-trend.test.mjs": 7,
+    "tools/tests/security-exceptions.test.mjs": 7,
+    "kit/tests/media.test.ts": 6,
+    "tools/tests/glsl-loader.test.mjs": 6,
+    "audio/tests/test_analyze.py": 11,
+    "audio/tests/test_manim_addon.py": 8,
+    "tools/tests/frames.test.mjs": 2
+  },
+  "log": [
+    {
+      "date": "2026-12-03",
+      "reason": "first baseline: every current test file and count",
+      "drops": []
+    }
+  ]
+}

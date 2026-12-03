@@ -15,7 +15,10 @@ Voice profile (JSON, lives in the PROJECT so the choice isn't hidden in tool def
   the pace with pauseScale and shorter sentences instead. Stretching prints a warning.
   Chatterbox: emotion via exaggeration; cfg_weight barely changes pace (measured 213 → 210 wpm for 0.4 → 0.3);
   "voice" = optional reference clip you have the rights to.
-  CLI flags override the profile.
+  "tone": {"pitch": -1.5, "warmth": 2, "presence": 1}: the same knobs for every engine, applied to the finished
+  narration (TONE below says what each does). "polish": true adds the broadcast chain after them.
+  There is NO default voice: with neither --profile nor --engine it stops and asks for es voice-lab (designed with
+  the user, docs/guide/VOICE-DESIGN.md). CLI flags override the profile.
 
 Script format (plain text, written for the ear):
   # comment                     ignored
@@ -53,8 +56,9 @@ import numpy as np
 import soundfile as sf
 import soxr
 
-import subs
-from jobs import Job, eta_from
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # es runs Python with -I, which leaves the script's folder off the path
+import subs  # noqa: E402
+from jobs import Job, eta_from  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
@@ -64,7 +68,9 @@ PARAGRAPH_GAP = 0.75
 BEAT = 0.45
 
 _kokoro = None
-ENGINES = ("kokoro", "chatterbox", "qwen3tts", "voxcpm")
+ENGINES = ("kokoro", "chatterbox", "qwen3tts", "voxcpm", "elevenlabs", "import")
+SPEND_OK = False  # --spend-ok: the user said yes to the ElevenLabs credits this run costs
+IMPORT_DIR: Path | None = None  # --import-dir: clips made elsewhere (the ElevenLabs connector), 001.mp3 = sentence 1
 
 
 def kokoro():
@@ -220,6 +226,67 @@ def synth_batch(engine: str, voice: str | None, options: dict, jobs: list[tuple[
         finish(f)
 
 
+def _store(a: np.ndarray, sr: int, f: Path) -> None:
+    a = a.astype(np.float32)
+    if sr != SR:
+        a = soxr.resample(a, sr, SR)
+    sf.write(f, trim(a.astype(np.float32)), SR)
+
+
+def synth_elevenlabs(voice: str | None, options: dict, todo: list[tuple[str, Path]]) -> None:
+    """ElevenLabs API, one request per uncached sentence, neighbours passed as context. Priced first; spends only with --spend-ok."""
+    import elevenlabs as el
+
+    if not voice:
+        raise SystemExit("✖ ElevenLabs needs --voice <voice id> (list them: es voice --engine elevenlabs --voices)")
+    try:
+        el.price_or_stop(sum(len(sp) for sp, _ in todo), len(todo), options, SPEND_OK)
+        key = el.need_key()
+        t0 = time.monotonic()
+        for k, (sp, f) in enumerate(todo):
+            prev = todo[k - 1][0] if k else None
+            nxt = todo[k + 1][0] if k + 1 < len(todo) else None
+            a, sr = el.speak(key, sp, voice, options, prev, nxt, seed=int(f.stem[:8], 16))
+            _store(a, sr, f)
+            print(f"\r  {k + 1}/{len(todo)} voiced", end="", flush=True)
+            progress(k + 1, len(todo), time.monotonic() - t0)
+        print()
+    except el.ElevenLabsError as e:
+        raise SystemExit(f"✖ {e}") from None
+
+
+def synth_import(todo: list[tuple[str, Path]], ordered: list[str]) -> None:
+    """Clips made outside (e.g. the ElevenLabs connector): --import-dir holds 001.mp3, 002.wav … numbered as
+    `es voice <script> --list-sentences` prints them."""
+    if not IMPORT_DIR or not IMPORT_DIR.is_dir():
+        raise SystemExit("✖ --engine import needs --import-dir <folder of 001.mp3, 002.mp3 …> (numbers from --list-sentences)")
+    number: dict[str, int] = {}
+    for sp in ordered:
+        number.setdefault(sp, len(number) + 1)
+    missing = []
+    for sp, f in todo:
+        n = number[sp]
+        clip = next((c for c in sorted(IMPORT_DIR.glob(f"{n:03d}.*")) if c.suffix.lower() in (".mp3", ".wav", ".flac", ".ogg")), None)
+        if clip is None:
+            missing.append(n)
+            continue
+        a, sr = sf.read(clip, dtype="float32", always_2d=True)
+        _store(a.mean(axis=1), sr, f)
+    if missing:
+        raise SystemExit(f"✖ no clip for sentence(s) {', '.join(f'{m:03d}' for m in missing)} in {IMPORT_DIR}")
+
+
+def sentence_list(script: Path) -> list[str]:
+    """Every distinct sentence in speaking order, as the voice engine receives it (pronunciation rules applied)."""
+    rules = load_pronunciations()
+    out: list[str] = []
+    for k, v in parse(read_script(script)):
+        sp = spoken(v, rules) if k == "say" else None
+        if sp and sp not in out:
+            out.append(sp)
+    return out
+
+
 JOB: Job | None = None
 
 
@@ -261,11 +328,45 @@ def stretch(a: np.ndarray, tempo: float) -> np.ndarray:
     return np.frombuffer(r.stdout, dtype=np.float32).copy()
 
 
-def polish(src: Path, dst: Path) -> None:
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", POLISH, "-c:a", "pcm_s16le", str(dst)], check=True)
+# Tone knobs, the same for every engine (voice.json "tone"; docs/guide/VOICE-DESIGN.md). Each one: (low, high, what it does).
+TONE = {
+    "pitch": (-3.0, 3.0, "semitones; −1 to −2 sounds deeper, + lighter. Rubber Band with formants kept, so it stays the same person and the timing doesn't move"),
+    "warmth": (-4.0, 6.0, "dB of low shelf at 180 Hz; + fuller, chestier, 'radio' body; − thinner, clearer on small speakers"),
+    "presence": (-4.0, 6.0, "dB at 3.5 kHz; + clearer and closer, cuts through music; − softer, darker, less harsh"),
+}
 
 
-def render(script_path: Path, out: Path, voice: str, speed: float, engine: str = "kokoro", options: dict | None = None, polished: bool = False):
+def tone_filter(tone: dict | None) -> str:
+    """ffmpeg filter for the tone knobs; '' when none is set. Out-of-range values stop the run (no surprise sound)."""
+    tone = {k: float(v) for k, v in (tone or {}).items() if v not in (None, 0, 0.0)}
+    bad = [k for k in tone if k not in TONE]
+    if bad:
+        raise SystemExit(f"✖ unknown tone knob(s) {bad}: use {', '.join(TONE)}")
+    for k, v in tone.items():
+        lo, hi, _ = TONE[k]
+        if not lo <= v <= hi:
+            raise SystemExit(f"✖ tone {k} {v} is outside {lo}…{hi}")
+    f = []
+    if "pitch" in tone:
+        f.append(f"rubberband=pitch={2 ** (tone['pitch'] / 12):.6f}:formant=preserved:pitchq=quality:transients=mixed:detector=soft")
+    if "warmth" in tone:
+        f.append(f"bass=g={tone['warmth']:g}:f=180:t=q:w=0.7")
+    if "presence" in tone:
+        f.append(f"equalizer=f=3500:t=q:w=1:g={tone['presence']:g}")
+    return ",".join(f)
+
+
+def finish(audio: np.ndarray, out: Path, polished: bool, tone: dict | None) -> None:
+    """Write narration.wav: tone knobs first, then the optional polish chain, in one ffmpeg pass."""
+    chain = ",".join(x for x in (tone_filter(tone), POLISH if polished else "") if x)
+    if not chain:
+        sf.write(out / "narration.wav", audio, SR)
+        return
+    sf.write(out / "narration.raw.wav", audio, SR)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out / "narration.raw.wav"), "-af", chain, "-c:a", "pcm_s16le", str(out / "narration.wav")], check=True)
+
+
+def render(script_path: Path, out: Path, voice: str, speed: float, engine: str = "kokoro", options: dict | None = None, polished: bool = False, tone: dict | None = None):
     out.mkdir(parents=True, exist_ok=True)
     cache = out / "cache"
     cache.mkdir(exist_ok=True)
@@ -310,6 +411,10 @@ def render(script_path: Path, out: Path, voice: str, speed: float, engine: str =
                 print(f"\r  {k + 1}/{len(todo)} voiced", end="", flush=True)
                 progress(k + 1, len(todo), time.monotonic() - t0)
             print()
+        elif engine == "elevenlabs":
+            synth_elevenlabs(voice, options, todo)
+        elif engine == "import":
+            synth_import(todo, [keyed[v][0] for k, v in events if k == "say"])
         else:
             synth_batch(engine, voice, options, todo, cache)
 
@@ -344,18 +449,28 @@ def render(script_path: Path, out: Path, voice: str, speed: float, engine: str =
     audio = np.concatenate(pieces) if pieces else np.zeros(1, np.float32)
     peak = float(np.max(np.abs(audio))) or 1.0
     audio = audio * (0.89 / peak)  # ≈ −1 dBFS peak; loudness is finalised in the mix
-    if polished:
-        sf.write(out / "narration.raw.wav", audio, SR)
-        polish(out / "narration.raw.wav", out / "narration.wav")
-    else:
-        sf.write(out / "narration.wav", audio, SR)
+    finish(audio, out, polished, tone)
 
     srt = subs.build(sentences)
     (out / "narration.srt").write_text(srt, encoding="utf8")
     cues = srt.count(" --> ")
-    manifest = {"sampleRate": SR, "engine": engine, "voice": voice, "speed": speed, "options": options, "polish": polished, "pauses": {"sentence": SENTENCE_GAP, "paragraph": PARAGRAPH_GAP, "beat": BEAT}, "duration": round(t, 3), "scenes": scenes, "sentences": sentences}
+    manifest = {"sampleRate": SR, "engine": engine, "voice": voice, "speed": speed, "options": options, "polish": polished, "tone": tone or {}, "pauses": {"sentence": SENTENCE_GAP, "paragraph": PARAGRAPH_GAP, "beat": BEAT}, "duration": round(t, 3), "scenes": scenes, "sentences": sentences}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf8")
     print(f"✔ {out / 'narration.wav'}  {t / 60:.2f} min, {len(sentences)} sentences, {cues} subtitle cues (run words.py for word-exact timing)")
+
+
+# engines that need a named voice: Kokoro (a preset or blend), Qwen3-TTS (a built-in speaker), ElevenLabs (a voice id)
+NEEDS_VOICE = {"kokoro", "qwen3tts", "elevenlabs"}
+
+
+def no_voice_chosen(engine: str | None, voice: str | None) -> str | None:
+    """There is no default voice: a project's voice is designed with the user (es voice-lab). The message, or None."""
+    if engine is None:
+        return ("✖ no voice chosen for this project: there is no default voice. Design one with the user first "
+                "(docs/guide/VOICE-DESIGN.md: es voice-lab), then pass --profile voice.json.")
+    if engine in NEEDS_VOICE and not voice:
+        return f"✖ {engine} needs a voice (\"voice\" in voice.json or --voice): pick it with the user in es voice-lab."
+    return None
 
 
 def main():
@@ -369,13 +484,36 @@ def main():
     ap.add_argument("--compare", help="Kokoro: comma list of voice specs (use ; between blend specs)")
     ap.add_argument("--polish", action="store_true", help="apply the voice chain (HPF, de-ess, gentle compression); raw kept as narration.raw.wav")
     ap.add_argument("--pause-scale", type=float, help="multiply every pause (sentence gap, paragraph, [beat]); 1.25 = more relaxed pacing")
+    ap.add_argument("--spend-ok", action="store_true", help="ElevenLabs: the user agreed to the price shown by a run without this flag")
+    ap.add_argument("--import-dir", type=Path, help="--engine import: folder of clips 001.mp3, 002.mp3 … (made with the ElevenLabs connector)")
+    ap.add_argument("--list-sentences", action="store_true", help="print the numbered sentences to voice (for the ElevenLabs connector), voice nothing")
+    if "--account" in sys.argv or "--voices" in sys.argv:  # es voice --engine elevenlabs --account | --voices
+        import elevenlabs
+
+        return elevenlabs.main([x for x in sys.argv[1:] if x in ("--account", "--voices")])
+    if "--list-sentences" in sys.argv:
+        ap.parse_known_args()
+        script = Path(sys.argv[1])
+        sents = sentence_list(script)
+        for i, s in enumerate(sents, 1):
+            print(json.dumps({"n": f"{i:03d}", "text": s}, ensure_ascii=False))
+        chars = sum(len(s) for s in sents)  # stderr: stdout stays one JSON object a line
+        sys.stdout.flush()
+        print(f"{len(sents)} sentences, {chars} characters: about {chars} credits on most models (check with estimate_only)", file=sys.stderr)
+        return 0
     a = ap.parse_args()
+    global SPEND_OK, IMPORT_DIR
+    SPEND_OK, IMPORT_DIR = a.spend_ok, a.import_dir
+    prof = json.loads(a.profile.read_text(encoding="utf8")) if a.profile else {}
+    engine = a.engine or prof.get("engine")
+    voice = a.voice or prof.get("voice")
+    need = no_voice_chosen(engine, voice)
+    if need:
+        print(need)
+        return 2
     global JOB
     JOB = Job(f"{a.script.stem} voicing", project=a.out.resolve().parent.parent.name)
-    prof = json.loads(a.profile.read_text(encoding="utf8")) if a.profile else {}
-    engine = a.engine or prof.get("engine", "kokoro")
-    voice = a.voice or prof.get("voice") or ("am_onyx" if engine == "kokoro" else None)
-    speed = a.speed if a.speed is not None else float(prof.get("speed", 0.92 if engine == "kokoro" else 1.0))
+    speed = a.speed if a.speed is not None else float(prof.get("speed", 1.0))
     pause = a.pause_scale if a.pause_scale is not None else float(prof.get("pauseScale", 1.0))
     options = prof.get("options", {})
     global SENTENCE_GAP, PARAGRAPH_GAP, BEAT
@@ -389,7 +527,7 @@ def main():
             print(f"▶ {spec}")
             render(a.script, a.out / name, spec, speed)
     else:
-        render(a.script, a.out, voice, speed, engine, options, bool(prof.get("polish", False)) or a.polish)
+        render(a.script, a.out, voice, speed, engine, options, bool(prof.get("polish", False)) or a.polish, prof.get("tone"))
     JOB.done()
 
 

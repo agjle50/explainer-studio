@@ -1,6 +1,6 @@
 {
   "name": "explainer-jobs",
-  "version": "0.6.0",
+  "version": "0.10.1",
   "license": "MIT",
   "description": "Live progress bars for Explainer Studio's long jobs (renders, previews, voicing, ads, queue) in a pane beside the chat",
   "types": "./types/index.d.ts"

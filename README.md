@@ -3,7 +3,8 @@
 A framework for making narrated, animated explainer videos and whole video courses **with an AI agent** (Claude,
 Codex, Cursor, Gemini, Copilot, DeepSeek… any agent that reads [`AGENTS.md`](AGENTS.md)): flat motion graphics in the
 style of the big science channels (the standard look), semi-realistic 3D hardware, or any of eleven ready styles.
-Everything is built in code with **Remotion + three.js**, narrated locally (**Kokoro**, or **Chatterbox** for a natural
+Everything is built in code with **Remotion + three.js** (plus **Manim** for maths that moves, Gaussian splats for
+scans and volumes), every sound measured with **librosa**, narrated locally (**Kokoro**, or **Chatterbox** for a natural
 human voice), scored with an original procedural composer, and finished with a sound library, ambience beds and
 automatic foley. It all runs on your own computer.
 
@@ -20,8 +21,10 @@ automatic foley. It all runs on your own computer.
 | run something | `es help` (every command by stage) · [tools/README.md](tools/README.md) |
 | learn how a video gets made | [docs/guide/WORKFLOW.md](docs/guide/WORKFLOW.md) |
 | find a component, sound or effect | `es find <name>` · [docs/reference/CATALOG.md](docs/reference/CATALOG.md) |
+| see which tool makes which part of a video | [docs/guide/TOOLS.md](docs/guide/TOOLS.md) |
 | make a short ad for a business | [addons/motion-ad/README.md](addons/motion-ad/README.md) |
-| change the framework | [docs/maintain/ENGINEERING.md](docs/maintain/ENGINEERING.md) · [docs/maintain/MAINTAINING.md](docs/maintain/MAINTAINING.md) |
+| make a maths explainer | [addons/manim/GUIDE.md](addons/manim/GUIDE.md) |
+| change the framework | [docs/maintain/PHILOSOPHY.md](docs/maintain/PHILOSOPHY.md) (first) · [docs/maintain/ENGINEERING.md](docs/maintain/ENGINEERING.md) · [docs/maintain/MAINTAINING.md](docs/maintain/MAINTAINING.md) |
 
 ```
 explainer-studio/
@@ -81,7 +84,7 @@ runs the checks, shows what's new); `es doctor` tells you when updates are waiti
 ## Quality gates
 
 ```powershell
-es audit --smoke                 # everything below + npm/pip audit, kit lookup, jobs, disk, git: one line each
+es audit                         # full every time: security, tests real, renders, performance, usage, updates: one line each
 es check                         # typecheck, unit tests, formatting, docs links, version pins, Python lint
 es smoke                         # renders first/middle/last frame of every composition
 es qa output/V01.mp4             # delivery: codec, loudness −14 LUFS, true peak, flashes (WCAG 2.3.1)

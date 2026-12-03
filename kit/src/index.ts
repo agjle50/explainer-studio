@@ -41,3 +41,7 @@ export * from "./three/voxel";
 export * from "./three/SkyStudio";
 export * from "./shorts";
 export * from "./styles/stick";
+export * from "./beats";
+export * from "./three/splatShapes";
+// heavier, imported by path so a video that doesn't use them never bundles them:
+//   @kit/three/Effects (react-postprocessing), @kit/three/Splats (Spark), @kit/three/ShaderPlane (GLSL, lygia)

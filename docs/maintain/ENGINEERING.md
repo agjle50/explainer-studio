@@ -7,6 +7,10 @@ Remotion renders frames in any order, in several browser tabs, in separate chunk
 - Everything visible is a **pure function of the frame** (or `t = frame / fps`). No state carried between frames, no `Math.random()`, `Date.now()`, `performance.now()`, timers, or physics stepping. Use `rng(seed)` from `three/textures.ts` and closed-form motion (`kf`, `interpolate`, parabolas for bounces).
 - `useFrame` only for the post chain (PostFX). Scene code reads `useCurrentFrame()`.
 - Ported timeline code (GSAP, HyperFrames) is rewritten as frame maths, never driven by a clock.
+- A library that settles asynchronously (react-postprocessing's composer, Spark's splat sort) gets a kit wrapper that
+  holds the frame with `delayRender` until it has settled for THIS frame, then `advance((frame * 1000) / fps)` (a
+  timestamp from the frame, never the wall clock). Scenes use the wrapper (`Effects`, `Splats`); `es lint-scene`
+  flags the raw library. Prove it with two separate renders of the same frame: byte-identical.
 
 ## 2. GPU resources: create once, dispose always
 - Geometry / material / texture built in a component → `useDisposable(factory, deps)` (or `useMemo` + an effect that disposes).
@@ -46,6 +50,9 @@ Remotion renders frames in any order, in several browser tabs, in separate chunk
 - Loudness: two-pass `loudnorm` (measure, then `linear=true` with the measured values) and verify the second pass stayed linear [6]. Target −14 LUFS integrated, ≤ −1 dBTP.
 - Keep TTS engine-agnostic: one adapter interface (Kokoro, Chatterbox, Qwen3-TTS, VoxCPM…) behind `tts.py`, with the voice/speed/pause choice in the **project** (voice profile file), not in tool defaults.
 - Python output on Windows: `sys.stdout.reconfigure(encoding="utf-8")`.
+- Analysis (tempo, beats, onsets, pitch, pauses, pace) only through `audio/analyze.py` (librosa, imported lazily:
+  it costs seconds); loudness and true peak through the BS.1770 meters in `sfxkit.py`. Test each measure against a
+  signal whose answer is known (a click track, a pure tone with gaps).
 
 ## 7b. Tools and the `es` command
 - A command lives in `tools/<stage>/<name>.mjs` (stages: setup, write, voice, build, look, render, publish, maintain);

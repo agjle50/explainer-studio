@@ -10,7 +10,8 @@ Do sound **after** the picture is approved. Visual changes move every beat.
    posterised ad pass `--quant 12` (or 8) so each cue lands on the pose where the change first appears.
 2. Find the user's sound library (ask, or search for folders of WAVs, e.g. UI packs). Survey it by category
    (`find … | sed` the names, count by prefix) before choosing. A specific set for this ad can go in the ad's folder. A licensed
-   library gives the richest sound, so check its licence covers this use. If there's none, `python3 synth_sfx.py sounds/` builds a small free kit, not as rich but
+   library gives the richest sound, so check its licence covers this use. In Explainer Studio the motion library (`assets/sfx/lib/motion-*`, 252 loudness-matched sounds, 4 takes each) and
+   `es sfx make <preset>` cover this for free; pass `--lib assets/sfx/lib` to mix.py. If there's none, `python3 synth_sfx.py sounds/` builds a small free kit, not as rich but
    nothing is downloaded or charged, and you can extend the script with new sounds for a specific ad.
 3. Write `cues.json`, one entry per beat: `{"at": 3.15, "file": "part of the file name", "db": -14, "align": "peak"}`.
    - `align: peak` for hits, pops, whooshes (the loudest moment lands on the beat); `start` for beds and long whooshes;

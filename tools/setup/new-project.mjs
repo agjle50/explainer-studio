@@ -3,6 +3,7 @@
 //
 //   node new-project.mjs "My Topic"  (into the projects folder from tools/setup/config.mjs) | node new-project.mjs "../My Topic" [--packs networking,cpu] [--title "My Topic"] [--format youtube|reel] [--bare]
 //   --format reel  = 1080x1920 @ 30 fps (Instagram/TikTok/Shorts); youtube (default) = 1920x1080 @ 24 fps
+//   --non-commercial = the brief says the video is non-commercial: installs lygia and allows it (kit/package.json nonCommercialPeers)
 //   --bare         = only the studio/ project: no plan/scripts/output/STATUS, no git init (e.g. the framework showcase)
 //
 // Creates:  <dir>/studio (Remotion + three.js, wired to kit/packs)  <dir>/plan  <dir>/scripts
@@ -19,8 +20,7 @@ const arg = a._[0];
 if (!arg) die('usage: new-project.mjs <name | path> [--packs networking] [--title "Title"]');
 const bare = !/[\\/]/.test(arg) && !path.isAbsolute(arg);
 const projectsDir = readConfig().projectsDir;
-if (bare && !projectsDir)
-  die("no projects folder chosen yet: ask the user where projects should live, then node tools/setup/config.mjs --projects inside | <folder>");
+if (bare && !projectsDir) die("no projects folder chosen yet: ask the user where projects should live, then es config --projects inside | <folder>");
 const dir = bare ? path.join(projectsDir, arg) : path.resolve(arg);
 const packs = a.packs
   ? String(a.packs)
@@ -50,6 +50,8 @@ run("npx", ["--yes", `create-video@${rv}`, "--yes", "--blank", "--no-tailwind", 
 console.log("▶ installing the kit's tested 3D + media stack (kit/package.json)");
 const peers = Object.entries(KIT.peerDependencies).filter(([n]) => !["remotion", "@remotion/cli", "react", "react-dom"].includes(n));
 run("npm", ["i", "--save-exact", ...peers.map(([n, v]) => `${n}@${v.replace(/^\^/, "")}`)], { cwd: studio });
+const nc = !!a["non-commercial"];
+if (nc) run("npm", ["i", "--save-exact", ...Object.entries(KIT.nonCommercialPeers ?? {}).map(([n, v]) => `${n}@${v}`)], { cwd: studio });
 run("npm", ["i", "-D", "--save-exact", ...Object.entries(KIT.devPeerDependencies).map(([n, v]) => `${n}@${v.replace(/^\^/, "")}`)], { cwd: studio });
 // security pins for transitive dependencies (kit/package.json "overrides"; why: "overridesWhy")
 if (KIT.overrides) {
@@ -84,7 +86,7 @@ const { applyKit } = require(path.join(STUDIO, "kit", "remotion-kit.cjs"));
 Config.setRspack(true);
 Config.setDefaultPremountInSeconds(2);
 Config.setConcurrency(2); // tune per machine (7 GB RAM → 2)
-applyKit(Config, { packs: ${JSON.stringify(packs)} });
+${nc ? "// non-commercial project (the brief): lygia shaders allowed (Prosperity License 3.0, assets/SOURCES.md)\n" : ""}applyKit(Config, { packs: ${JSON.stringify(packs)}${nc ? ", nonCommercial: true" : ""} });
 `,
 );
 
@@ -148,16 +150,21 @@ if (!a.bare) {
     path.join(dir, "STATUS.md"),
     `# ${title} — status (read this first in any new session)
 
-  Created ${new Date().toISOString().slice(0, 10)} with Explainer Studio (${studioRootFwd}).
-  Packs: ${packs.length ? packs.join(", ") : "none"}
+Created ${new Date().toISOString().slice(0, 10)} with Explainer Studio (${studioRootFwd}).
+Packs: ${packs.length ? packs.join(", ") : "none"}
 
-  ## Where we are
-  - Project scaffolded. Next: checkpoint 1 (series/chapter plan) — see the explainer-studio skill workflow.
+## Current state (authoritative; keep this section short and true)
+- ${new Date().toISOString().slice(0, 10)} project scaffolded${nc ? " (non-commercial: lygia allowed)" : ""}.
+- **Next:** record the project brief's answers below (explainer-studio docs/reference/templates/project-brief.md; ask anything still missing or unclear, never guess), then checkpoint 1 (series plan), then checkpoint 2: style brief and the tool plan (docs/guide/TOOLS.md).
 
-  ## Decisions so far
+## Brief (answers, dated)
 
-  ## Project-specific technical notes
-  `,
+## Tool plan (approved)
+
+## Decisions so far
+
+## Project-specific technical notes
+`,
   );
   fs.writeFileSync(path.join(dir, ".gitignore"), "node_modules/\noutput/**/*.mp4\noutput/**/*.parts/\nassets-src/downloads/\n");
   run("git", ["init", "-q"], { cwd: dir, allowFail: true });

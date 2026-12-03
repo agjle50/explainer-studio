@@ -8,6 +8,7 @@
 //   node tools/setup/setup.mjs --engine chatterbox   also install a TTS engine venv (chatterbox | qwen3tts | voxcpm)
 //   node tools/setup/setup.mjs --no-path            skip putting `es` on PATH (es install does it any time)
 //   node tools/setup/setup.mjs --motion-ad           also the motion-ad add-on venv (Pillow, numpy, scipy, OpenCV; locked)
+//   node tools/setup/setup.mjs --manim               also the Manim add-on (locked venv, ~103 MB) + TinyTeX for LaTeX (74 MB, pinned)
 //
 // Needs: Node ≥ 20, git, ffmpeg on PATH, Python (any) for uv, internet.
 import crypto from "node:crypto";
@@ -151,6 +152,11 @@ const BEDS = ["ocean-surface", "underwater", "city-night", "server-room", "wind"
 if (BEDS.every((b) => fs.existsSync(path.join(beds, `${b}.wav`)))) console.log("  ✓ all beds present");
 else run(venvPy(audioVenv), [path.join(ROOT, "audio", "ambience.py")]);
 
+step("motion sound pack (audio/sfxkit.py pack motion)");
+const motionPack = path.join(ROOT, "assets", "sfx", "lib", "motion-whoosh");
+if (fs.existsSync(motionPack) && fs.readdirSync(motionPack).length) console.log("  ✓ motion pack present");
+else run(venvPy(audioVenv), [path.join(ROOT, "audio", "sfxkit.py"), "pack", "motion"]);
+
 // --- vendor repos ---
 if (!a["no-vendor"]) {
   step("vendor toolkits (shallow clones, read-only references)");
@@ -183,6 +189,63 @@ if (a["motion-ad"]) {
   if (!fs.existsSync(venvPy(mvenv))) run(uv, ["venv", "--python", "3.12", mvenv]);
   run(uv, ["pip", "install", "--python", venvPy(mvenv), "-q", "--no-deps", "-r", path.join(ROOT, "addons", "motion-ad", "requirements.lock")]);
   console.log("  ✓ addons/motion-ad/.venv ready (needs Google Chrome; set CHROME=<path> if it isn't found)");
+}
+
+// --- Manim add-on: its own venv from the lock + TinyTeX (LaTeX for MathTex), pinned ---
+if (a.manim) {
+  step("Manim add-on (venv + TinyTeX)");
+  const mdir = path.join(ROOT, "addons", "manim");
+  const mvenv = path.join(mdir, ".venv");
+  if (!fs.existsSync(venvPy(mvenv))) run(uv, ["venv", "--python", "3.12", mvenv]);
+  run(uv, ["pip", "install", "--python", venvPy(mvenv), "-q", "--no-deps", "-r", path.join(mdir, "requirements.lock")]);
+  const tools = path.join(os.homedir(), ".explainer-studio", "tools");
+  const texBin = path.join(tools, "TinyTeX", "bin", win ? "windows" : "x86_64-linux");
+  if (!win) console.log("  ⚠ TinyTeX here is pinned for Windows; on other systems install TinyTeX yourself (https://yihui.org/tinytex/)");
+  else if (!fs.existsSync(path.join(texBin, "latex.exe"))) {
+    const [file, size, sum] = ["TinyTeX-1-windows-v2026.12.exe", 73721274, "2fe98de937fbc12b3a39094b19165dfa4f8b03aced4d2152ecc35ccb4a7e4656"];
+    const dl = path.join(os.homedir(), ".explainer-studio", "downloads", "tinytex-v2026.12");
+    fs.mkdirSync(dl, { recursive: true });
+    const f = path.join(dl, file);
+    if (!(fs.existsSync(f) && fs.statSync(f).size === size && sha256(f) === sum)) {
+      console.log(`  ↓ ${file} (${(size / 1e6).toFixed(0)} MB)`);
+      run("curl", [
+        "-sSL",
+        "--fail",
+        "--proto",
+        "=https",
+        "--tlsv1.2",
+        "-o",
+        f,
+        `https://github.com/rstudio/tinytex-releases/releases/download/v2026.12/${file}`,
+      ]);
+      if (fs.statSync(f).size !== size || sha256(f) !== sum) {
+        fs.rmSync(f, { force: true });
+        die(`${file}: size/sha256 mismatch — download refused`);
+      }
+    }
+    fs.mkdirSync(tools, { recursive: true });
+    run(f, [`-o${tools}`, "-y"]); // TinyTeX's own self-extractor (what its install script runs), checked above
+  }
+  if (win) {
+    // the LaTeX packages Manim's templates need, from CTAN (~5 MB); tlmgr skips the ones already there
+    const pkgs = [
+      "standalone",
+      "preview",
+      "doublestroke",
+      "dvisvgm",
+      "babel-english",
+      "relsize",
+      "rsfs",
+      "wasysym",
+      "wasy",
+      "everysel",
+      "ragged2e",
+      "setspace",
+      "physics",
+    ];
+    run(path.join(texBin, "tlmgr.bat"), ["install", ...pkgs], { allowFail: true });
+  }
+  console.log("  ✓ addons/manim ready: es manim scene.py Scene --out clip.mp4 (guide: addons/manim/GUIDE.md)");
 }
 
 // --- optional TTS engines (each in its own venv: torch versions clash) ---

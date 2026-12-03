@@ -2,11 +2,11 @@
 // Chrome frame by frame (window.renderAt(t) on canvas #c) and pipes the frames to ffmpeg.
 //
 //   node render.mjs stills <page.html> <outDir> <t1> <t2> ...  [--gpu] [--root <dir>]
-//   node render.mjs video  <page.html> <out.mp4> [--fps 24] [--scale 2] [--gpu] [--root <dir>] [--audio <file.wav>] [--alpha]
+//   node render.mjs video  <page.html> <out.mp4> [--fps 24] [--res 1080] [--gpu] [--root <dir>] [--audio <file.wav>] [--alpha]
 //   node render.mjs events <page.html> <out.json> [--gpu]   (writes the page's window.EVENTS: [{name, t}], for sound sync)
 //
 //   --gpu    real GPU (needed for WebGL / 3D pages; without it headless Chrome has no WebGL2)
-//   --scale  2 = 4K (3840x2160) from a 1920x1080 page that reads ?scale=
+//   --res    720 | 1080 (default) | 1440 | 4k; or --scale 2 = 4K (3840x2160) from a 1920x1080 page that reads ?scale=
 //   --root   folder to serve (default: the page's own folder; use the project root if the page loads ../ files)
 //   --alpha  ProRes 4444 .mov with transparency (the page must leave its background clear)
 //   --sheet <file.jpg>   (stills) also tile the stills into one labelled review sheet
@@ -21,6 +21,13 @@ import { resolve, dirname, relative, extname, join, sep } from "node:path";
 import { tmpdir, cpus } from "node:os";
 import { readdirSync, rmSync, mkdtempSync } from "node:fs";
 import { setTimeout as wait } from "node:timers/promises";
+// --res names come from the framework; outside it (the add-on copied alone) a small built-in table does the same
+let resScale = (r) => (r ? { 720: 2 / 3, 1080: 1, 1440: 4 / 3, 2160: 2, "4k": 2 }[String(r).toLowerCase().replace(/p$/, "")] : undefined);
+try {
+  ({ resScale } = await import(new URL("../../../tools/lib/res.mjs", import.meta.url)));
+} catch {
+  /* not inside Explainer Studio */
+}
 
 const argv = process.argv.slice(2),
   flag = (n) => {
@@ -36,12 +43,19 @@ const bool = (n) => {
   argv.splice(i, 1);
   return true;
 };
+let RES_SCALE;
+try {
+  RES_SCALE = resScale(flag("--res"));
+} catch (e) {
+  console.error(`✖ ${e.message}`);
+  process.exit(1);
+}
 const SHEET = flag("--sheet"),
   ENC = +(flag("--encoders") || 0);
 const GPU = bool("--gpu"),
   ALPHA = bool("--alpha"),
   FPS = +(flag("--fps") || 24),
-  SCALE = +(flag("--scale") || 2),
+  SCALE = +(flag("--scale") || RES_SCALE || 1), // 1080p unless --res / --scale says otherwise
   ROOT0 = flag("--root"),
   AUDIO = flag("--audio");
 const [mode, pageArg, out, ...rest] = argv;

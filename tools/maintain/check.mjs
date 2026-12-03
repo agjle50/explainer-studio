@@ -14,11 +14,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { die, parseArgs, run } from "../lib/lib.mjs";
 import { toolPath } from "../lib/paths.mjs";
+import { jobNote } from "../render/jobs.mjs";
 
 const a = parseArgs();
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const results = [];
+const note = jobNote(); // under es audit: which check is running, so the step never looks stalled
 const step = (name, fn) => {
+  note(`check: ${name}`);
   try {
     fn();
     results.push(["✔", name]);
@@ -154,6 +157,13 @@ if (a.project) {
       const ok = want.startsWith("^") ? g[0] === w[0] && (g[1] > w[1] || (g[1] === w[1] && g[2] >= w[2])) : got === want;
       if (!ok) bad.push(`${name} ${got} (kit: ${want})`);
     }
+    // non-commercial-only packages (lygia): optional, but when installed it must be the tested version
+    for (const [name, want] of Object.entries(kit.nonCommercialPeers ?? {})) {
+      const f = path.join(path.resolve(a.project), "node_modules", ...name.split("/"), "package.json");
+      if (!fs.existsSync(f)) continue;
+      const got = JSON.parse(fs.readFileSync(f, "utf8")).version;
+      if (got !== want) bad.push(`${name} ${got} (kit: ${want})`);
+    }
     // the kit's security pins must be in the project's package.json (npm applies them on install)
     const pkg = JSON.parse(fs.readFileSync(path.join(path.resolve(a.project), "package.json"), "utf8"));
     for (const [name, want] of Object.entries(kit.overrides ?? {}))
@@ -165,11 +175,13 @@ if (a.project) {
 
 // unit tests (TS via the project's esbuild + node:test, Python via unittest)
 if (!a["no-tests"])
-  step("unit tests (kit + audio)", () => run("node", [toolPath("test.mjs"), ...(a.project ? ["--project", path.resolve(a.project)] : [])], { capture: true }));
+  step("tests are real (no skips, no empty tests, none lost: test-guard)", () => run("node", [toolPath("test-guard.mjs")], { capture: true }));
+step("unit tests (kit + audio)", () => run("node", [toolPath("test.mjs"), ...(a.project ? ["--project", path.resolve(a.project)] : [])], { capture: true }));
 
-// formatting (Prettier from the project, config in .prettierrc)
-if (a.project) {
-  const prettier = path.join(path.resolve(a.project), "node_modules", ".bin", process.platform === "win32" ? "prettier.cmd" : "prettier");
+// formatting (Prettier from the project, else the showcase's pinned one, so a framework-only check formats too)
+{
+  const bin = (d) => path.join(d, "node_modules", ".bin", process.platform === "win32" ? "prettier.cmd" : "prettier");
+  const prettier = [a.project && bin(path.resolve(a.project)), bin(path.join(ROOT, "showcase", "studio"))].find((p) => p && fs.existsSync(p));
   if (fs.existsSync(prettier))
     step("formatting (prettier --check)", () =>
       run(

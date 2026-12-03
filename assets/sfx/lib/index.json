@@ -675,6 +675,1266 @@
   "seconds": 5.0
  },
  {
+  "name": "lib/motion-glitch/digital-whoosh-01",
+  "category": "motion-glitch",
+  "seconds": 0.686
+ },
+ {
+  "name": "lib/motion-glitch/digital-whoosh-02",
+  "category": "motion-glitch",
+  "seconds": 0.622
+ },
+ {
+  "name": "lib/motion-glitch/digital-whoosh-03",
+  "category": "motion-glitch",
+  "seconds": 0.629
+ },
+ {
+  "name": "lib/motion-glitch/digital-whoosh-04",
+  "category": "motion-glitch",
+  "seconds": 0.604
+ },
+ {
+  "name": "lib/motion-glitch/glitch-01",
+  "category": "motion-glitch",
+  "seconds": 0.548
+ },
+ {
+  "name": "lib/motion-glitch/glitch-02",
+  "category": "motion-glitch",
+  "seconds": 0.591
+ },
+ {
+  "name": "lib/motion-glitch/glitch-03",
+  "category": "motion-glitch",
+  "seconds": 0.602
+ },
+ {
+  "name": "lib/motion-glitch/glitch-04",
+  "category": "motion-glitch",
+  "seconds": 0.616
+ },
+ {
+  "name": "lib/motion-glitch/power-down-01",
+  "category": "motion-glitch",
+  "seconds": 0.995
+ },
+ {
+  "name": "lib/motion-glitch/power-down-02",
+  "category": "motion-glitch",
+  "seconds": 0.974
+ },
+ {
+  "name": "lib/motion-glitch/power-down-03",
+  "category": "motion-glitch",
+  "seconds": 1.007
+ },
+ {
+  "name": "lib/motion-glitch/power-down-04",
+  "category": "motion-glitch",
+  "seconds": 0.97
+ },
+ {
+  "name": "lib/motion-glitch/power-up-01",
+  "category": "motion-glitch",
+  "seconds": 1.406
+ },
+ {
+  "name": "lib/motion-glitch/power-up-02",
+  "category": "motion-glitch",
+  "seconds": 1.459
+ },
+ {
+  "name": "lib/motion-glitch/power-up-03",
+  "category": "motion-glitch",
+  "seconds": 1.418
+ },
+ {
+  "name": "lib/motion-glitch/power-up-04",
+  "category": "motion-glitch",
+  "seconds": 1.272
+ },
+ {
+  "name": "lib/motion-glitch/static-01",
+  "category": "motion-glitch",
+  "seconds": 0.461
+ },
+ {
+  "name": "lib/motion-glitch/static-02",
+  "category": "motion-glitch",
+  "seconds": 0.51
+ },
+ {
+  "name": "lib/motion-glitch/static-03",
+  "category": "motion-glitch",
+  "seconds": 0.516
+ },
+ {
+  "name": "lib/motion-glitch/static-04",
+  "category": "motion-glitch",
+  "seconds": 0.501
+ },
+ {
+  "name": "lib/motion-glitch/stutter-01",
+  "category": "motion-glitch",
+  "seconds": 0.639
+ },
+ {
+  "name": "lib/motion-glitch/stutter-02",
+  "category": "motion-glitch",
+  "seconds": 0.681
+ },
+ {
+  "name": "lib/motion-glitch/stutter-03",
+  "category": "motion-glitch",
+  "seconds": 0.699
+ },
+ {
+  "name": "lib/motion-glitch/stutter-04",
+  "category": "motion-glitch",
+  "seconds": 0.648
+ },
+ {
+  "name": "lib/motion-glitch/zap-01",
+  "category": "motion-glitch",
+  "seconds": 0.388
+ },
+ {
+  "name": "lib/motion-glitch/zap-02",
+  "category": "motion-glitch",
+  "seconds": 0.387
+ },
+ {
+  "name": "lib/motion-glitch/zap-03",
+  "category": "motion-glitch",
+  "seconds": 0.379
+ },
+ {
+  "name": "lib/motion-glitch/zap-04",
+  "category": "motion-glitch",
+  "seconds": 0.379
+ },
+ {
+  "name": "lib/motion-impact/boom-01",
+  "category": "motion-impact",
+  "seconds": 3.054
+ },
+ {
+  "name": "lib/motion-impact/boom-02",
+  "category": "motion-impact",
+  "seconds": 3.083
+ },
+ {
+  "name": "lib/motion-impact/boom-03",
+  "category": "motion-impact",
+  "seconds": 3.093
+ },
+ {
+  "name": "lib/motion-impact/boom-04",
+  "category": "motion-impact",
+  "seconds": 3.043
+ },
+ {
+  "name": "lib/motion-impact/hit-hard-01",
+  "category": "motion-impact",
+  "seconds": 1.064
+ },
+ {
+  "name": "lib/motion-impact/hit-hard-02",
+  "category": "motion-impact",
+  "seconds": 1.002
+ },
+ {
+  "name": "lib/motion-impact/hit-hard-03",
+  "category": "motion-impact",
+  "seconds": 1.11
+ },
+ {
+  "name": "lib/motion-impact/hit-hard-04",
+  "category": "motion-impact",
+  "seconds": 1.028
+ },
+ {
+  "name": "lib/motion-impact/hit-soft-01",
+  "category": "motion-impact",
+  "seconds": 0.503
+ },
+ {
+  "name": "lib/motion-impact/hit-soft-02",
+  "category": "motion-impact",
+  "seconds": 0.488
+ },
+ {
+  "name": "lib/motion-impact/hit-soft-03",
+  "category": "motion-impact",
+  "seconds": 0.493
+ },
+ {
+  "name": "lib/motion-impact/hit-soft-04",
+  "category": "motion-impact",
+  "seconds": 0.485
+ },
+ {
+  "name": "lib/motion-impact/land-01",
+  "category": "motion-impact",
+  "seconds": 0.323
+ },
+ {
+  "name": "lib/motion-impact/land-02",
+  "category": "motion-impact",
+  "seconds": 0.301
+ },
+ {
+  "name": "lib/motion-impact/land-03",
+  "category": "motion-impact",
+  "seconds": 0.303
+ },
+ {
+  "name": "lib/motion-impact/land-04",
+  "category": "motion-impact",
+  "seconds": 0.303
+ },
+ {
+  "name": "lib/motion-impact/punch-01",
+  "category": "motion-impact",
+  "seconds": 0.234
+ },
+ {
+  "name": "lib/motion-impact/punch-02",
+  "category": "motion-impact",
+  "seconds": 0.233
+ },
+ {
+  "name": "lib/motion-impact/punch-03",
+  "category": "motion-impact",
+  "seconds": 0.235
+ },
+ {
+  "name": "lib/motion-impact/punch-04",
+  "category": "motion-impact",
+  "seconds": 0.236
+ },
+ {
+  "name": "lib/motion-impact/slam-metal-01",
+  "category": "motion-impact",
+  "seconds": 1.036
+ },
+ {
+  "name": "lib/motion-impact/slam-metal-02",
+  "category": "motion-impact",
+  "seconds": 1.112
+ },
+ {
+  "name": "lib/motion-impact/slam-metal-03",
+  "category": "motion-impact",
+  "seconds": 1.06
+ },
+ {
+  "name": "lib/motion-impact/slam-metal-04",
+  "category": "motion-impact",
+  "seconds": 1.088
+ },
+ {
+  "name": "lib/motion-impact/thud-01",
+  "category": "motion-impact",
+  "seconds": 0.287
+ },
+ {
+  "name": "lib/motion-impact/thud-02",
+  "category": "motion-impact",
+  "seconds": 0.28
+ },
+ {
+  "name": "lib/motion-impact/thud-03",
+  "category": "motion-impact",
+  "seconds": 0.284
+ },
+ {
+  "name": "lib/motion-impact/thud-04",
+  "category": "motion-impact",
+  "seconds": 0.285
+ },
+ {
+  "name": "lib/motion-pop/boing-01",
+  "category": "motion-pop",
+  "seconds": 0.553
+ },
+ {
+  "name": "lib/motion-pop/boing-02",
+  "category": "motion-pop",
+  "seconds": 0.565
+ },
+ {
+  "name": "lib/motion-pop/boing-03",
+  "category": "motion-pop",
+  "seconds": 0.616
+ },
+ {
+  "name": "lib/motion-pop/boing-04",
+  "category": "motion-pop",
+  "seconds": 0.584
+ },
+ {
+  "name": "lib/motion-pop/bounce-01",
+  "category": "motion-pop",
+  "seconds": 0.252
+ },
+ {
+  "name": "lib/motion-pop/bounce-02",
+  "category": "motion-pop",
+  "seconds": 0.248
+ },
+ {
+  "name": "lib/motion-pop/bounce-03",
+  "category": "motion-pop",
+  "seconds": 0.238
+ },
+ {
+  "name": "lib/motion-pop/bounce-04",
+  "category": "motion-pop",
+  "seconds": 0.247
+ },
+ {
+  "name": "lib/motion-pop/bubble-01",
+  "category": "motion-pop",
+  "seconds": 0.275
+ },
+ {
+  "name": "lib/motion-pop/bubble-02",
+  "category": "motion-pop",
+  "seconds": 0.287
+ },
+ {
+  "name": "lib/motion-pop/bubble-03",
+  "category": "motion-pop",
+  "seconds": 0.28
+ },
+ {
+  "name": "lib/motion-pop/bubble-04",
+  "category": "motion-pop",
+  "seconds": 0.287
+ },
+ {
+  "name": "lib/motion-pop/flick-01",
+  "category": "motion-pop",
+  "seconds": 0.06
+ },
+ {
+  "name": "lib/motion-pop/flick-02",
+  "category": "motion-pop",
+  "seconds": 0.059
+ },
+ {
+  "name": "lib/motion-pop/flick-03",
+  "category": "motion-pop",
+  "seconds": 0.058
+ },
+ {
+  "name": "lib/motion-pop/flick-04",
+  "category": "motion-pop",
+  "seconds": 0.076
+ },
+ {
+  "name": "lib/motion-pop/plop-01",
+  "category": "motion-pop",
+  "seconds": 0.306
+ },
+ {
+  "name": "lib/motion-pop/plop-02",
+  "category": "motion-pop",
+  "seconds": 0.306
+ },
+ {
+  "name": "lib/motion-pop/plop-03",
+  "category": "motion-pop",
+  "seconds": 0.305
+ },
+ {
+  "name": "lib/motion-pop/plop-04",
+  "category": "motion-pop",
+  "seconds": 0.305
+ },
+ {
+  "name": "lib/motion-pop/pop-01",
+  "category": "motion-pop",
+  "seconds": 0.191
+ },
+ {
+  "name": "lib/motion-pop/pop-02",
+  "category": "motion-pop",
+  "seconds": 0.189
+ },
+ {
+  "name": "lib/motion-pop/pop-03",
+  "category": "motion-pop",
+  "seconds": 0.19
+ },
+ {
+  "name": "lib/motion-pop/pop-04",
+  "category": "motion-pop",
+  "seconds": 0.192
+ },
+ {
+  "name": "lib/motion-pop/snap-01",
+  "category": "motion-pop",
+  "seconds": 0.276
+ },
+ {
+  "name": "lib/motion-pop/snap-02",
+  "category": "motion-pop",
+  "seconds": 0.25
+ },
+ {
+  "name": "lib/motion-pop/snap-03",
+  "category": "motion-pop",
+  "seconds": 0.275
+ },
+ {
+  "name": "lib/motion-pop/snap-04",
+  "category": "motion-pop",
+  "seconds": 0.268
+ },
+ {
+  "name": "lib/motion-pop/stretch-01",
+  "category": "motion-pop",
+  "seconds": 0.601
+ },
+ {
+  "name": "lib/motion-pop/stretch-02",
+  "category": "motion-pop",
+  "seconds": 0.573
+ },
+ {
+  "name": "lib/motion-pop/stretch-03",
+  "category": "motion-pop",
+  "seconds": 0.626
+ },
+ {
+  "name": "lib/motion-pop/stretch-04",
+  "category": "motion-pop",
+  "seconds": 0.575
+ },
+ {
+  "name": "lib/motion-sparkle/chime-01",
+  "category": "motion-sparkle",
+  "seconds": 1.661
+ },
+ {
+  "name": "lib/motion-sparkle/chime-02",
+  "category": "motion-sparkle",
+  "seconds": 1.552
+ },
+ {
+  "name": "lib/motion-sparkle/chime-03",
+  "category": "motion-sparkle",
+  "seconds": 1.565
+ },
+ {
+  "name": "lib/motion-sparkle/chime-04",
+  "category": "motion-sparkle",
+  "seconds": 1.654
+ },
+ {
+  "name": "lib/motion-sparkle/ding-01",
+  "category": "motion-sparkle",
+  "seconds": 0.777
+ },
+ {
+  "name": "lib/motion-sparkle/ding-02",
+  "category": "motion-sparkle",
+  "seconds": 0.677
+ },
+ {
+  "name": "lib/motion-sparkle/ding-03",
+  "category": "motion-sparkle",
+  "seconds": 0.717
+ },
+ {
+  "name": "lib/motion-sparkle/ding-04",
+  "category": "motion-sparkle",
+  "seconds": 0.714
+ },
+ {
+  "name": "lib/motion-sparkle/glint-01",
+  "category": "motion-sparkle",
+  "seconds": 0.715
+ },
+ {
+  "name": "lib/motion-sparkle/glint-02",
+  "category": "motion-sparkle",
+  "seconds": 0.74
+ },
+ {
+  "name": "lib/motion-sparkle/glint-03",
+  "category": "motion-sparkle",
+  "seconds": 0.718
+ },
+ {
+  "name": "lib/motion-sparkle/glint-04",
+  "category": "motion-sparkle",
+  "seconds": 0.732
+ },
+ {
+  "name": "lib/motion-sparkle/magic-01",
+  "category": "motion-sparkle",
+  "seconds": 2.18
+ },
+ {
+  "name": "lib/motion-sparkle/magic-02",
+  "category": "motion-sparkle",
+  "seconds": 2.082
+ },
+ {
+  "name": "lib/motion-sparkle/magic-03",
+  "category": "motion-sparkle",
+  "seconds": 2.078
+ },
+ {
+  "name": "lib/motion-sparkle/magic-04",
+  "category": "motion-sparkle",
+  "seconds": 2.211
+ },
+ {
+  "name": "lib/motion-sparkle/shimmer-01",
+  "category": "motion-sparkle",
+  "seconds": 2.386
+ },
+ {
+  "name": "lib/motion-sparkle/shimmer-02",
+  "category": "motion-sparkle",
+  "seconds": 2.398
+ },
+ {
+  "name": "lib/motion-sparkle/shimmer-03",
+  "category": "motion-sparkle",
+  "seconds": 2.256
+ },
+ {
+  "name": "lib/motion-sparkle/shimmer-04",
+  "category": "motion-sparkle",
+  "seconds": 2.3
+ },
+ {
+  "name": "lib/motion-sparkle/sparkle-01",
+  "category": "motion-sparkle",
+  "seconds": 1.022
+ },
+ {
+  "name": "lib/motion-sparkle/sparkle-02",
+  "category": "motion-sparkle",
+  "seconds": 0.896
+ },
+ {
+  "name": "lib/motion-sparkle/sparkle-03",
+  "category": "motion-sparkle",
+  "seconds": 0.981
+ },
+ {
+  "name": "lib/motion-sparkle/sparkle-04",
+  "category": "motion-sparkle",
+  "seconds": 0.912
+ },
+ {
+  "name": "lib/motion-stinger/error-01",
+  "category": "motion-stinger",
+  "seconds": 0.582
+ },
+ {
+  "name": "lib/motion-stinger/error-02",
+  "category": "motion-stinger",
+  "seconds": 0.567
+ },
+ {
+  "name": "lib/motion-stinger/error-03",
+  "category": "motion-stinger",
+  "seconds": 0.59
+ },
+ {
+  "name": "lib/motion-stinger/error-04",
+  "category": "motion-stinger",
+  "seconds": 0.567
+ },
+ {
+  "name": "lib/motion-stinger/logo-sting-01",
+  "category": "motion-stinger",
+  "seconds": 2.695
+ },
+ {
+  "name": "lib/motion-stinger/logo-sting-02",
+  "category": "motion-stinger",
+  "seconds": 2.545
+ },
+ {
+  "name": "lib/motion-stinger/logo-sting-03",
+  "category": "motion-stinger",
+  "seconds": 2.567
+ },
+ {
+  "name": "lib/motion-stinger/logo-sting-04",
+  "category": "motion-stinger",
+  "seconds": 2.595
+ },
+ {
+  "name": "lib/motion-stinger/reveal-01",
+  "category": "motion-stinger",
+  "seconds": 2.166
+ },
+ {
+  "name": "lib/motion-stinger/reveal-02",
+  "category": "motion-stinger",
+  "seconds": 2.284
+ },
+ {
+  "name": "lib/motion-stinger/reveal-03",
+  "category": "motion-stinger",
+  "seconds": 2.313
+ },
+ {
+  "name": "lib/motion-stinger/reveal-04",
+  "category": "motion-stinger",
+  "seconds": 2.278
+ },
+ {
+  "name": "lib/motion-stinger/success-01",
+  "category": "motion-stinger",
+  "seconds": 1.15
+ },
+ {
+  "name": "lib/motion-stinger/success-02",
+  "category": "motion-stinger",
+  "seconds": 1.186
+ },
+ {
+  "name": "lib/motion-stinger/success-03",
+  "category": "motion-stinger",
+  "seconds": 1.151
+ },
+ {
+  "name": "lib/motion-stinger/success-04",
+  "category": "motion-stinger",
+  "seconds": 1.18
+ },
+ {
+  "name": "lib/motion-stinger/title-hit-01",
+  "category": "motion-stinger",
+  "seconds": 1.464
+ },
+ {
+  "name": "lib/motion-stinger/title-hit-02",
+  "category": "motion-stinger",
+  "seconds": 1.443
+ },
+ {
+  "name": "lib/motion-stinger/title-hit-03",
+  "category": "motion-stinger",
+  "seconds": 1.415
+ },
+ {
+  "name": "lib/motion-stinger/title-hit-04",
+  "category": "motion-stinger",
+  "seconds": 1.537
+ },
+ {
+  "name": "lib/motion-stinger/transition-hit-01",
+  "category": "motion-stinger",
+  "seconds": 1.005
+ },
+ {
+  "name": "lib/motion-stinger/transition-hit-02",
+  "category": "motion-stinger",
+  "seconds": 0.999
+ },
+ {
+  "name": "lib/motion-stinger/transition-hit-03",
+  "category": "motion-stinger",
+  "seconds": 1.069
+ },
+ {
+  "name": "lib/motion-stinger/transition-hit-04",
+  "category": "motion-stinger",
+  "seconds": 1.05
+ },
+ {
+  "name": "lib/motion-transition/downer-01",
+  "category": "motion-transition",
+  "seconds": 1.277
+ },
+ {
+  "name": "lib/motion-transition/downer-02",
+  "category": "motion-transition",
+  "seconds": 1.425
+ },
+ {
+  "name": "lib/motion-transition/downer-03",
+  "category": "motion-transition",
+  "seconds": 1.361
+ },
+ {
+  "name": "lib/motion-transition/downer-04",
+  "category": "motion-transition",
+  "seconds": 1.345
+ },
+ {
+  "name": "lib/motion-transition/morph-01",
+  "category": "motion-transition",
+  "seconds": 0.978
+ },
+ {
+  "name": "lib/motion-transition/morph-02",
+  "category": "motion-transition",
+  "seconds": 0.992
+ },
+ {
+  "name": "lib/motion-transition/morph-03",
+  "category": "motion-transition",
+  "seconds": 1.041
+ },
+ {
+  "name": "lib/motion-transition/morph-04",
+  "category": "motion-transition",
+  "seconds": 1.039
+ },
+ {
+  "name": "lib/motion-transition/riser-01",
+  "category": "motion-transition",
+  "seconds": 3.005
+ },
+ {
+  "name": "lib/motion-transition/riser-02",
+  "category": "motion-transition",
+  "seconds": 2.793
+ },
+ {
+  "name": "lib/motion-transition/riser-03",
+  "category": "motion-transition",
+  "seconds": 3.05
+ },
+ {
+  "name": "lib/motion-transition/riser-04",
+  "category": "motion-transition",
+  "seconds": 2.74
+ },
+ {
+  "name": "lib/motion-transition/slide-01",
+  "category": "motion-transition",
+  "seconds": 0.592
+ },
+ {
+  "name": "lib/motion-transition/slide-02",
+  "category": "motion-transition",
+  "seconds": 0.555
+ },
+ {
+  "name": "lib/motion-transition/slide-03",
+  "category": "motion-transition",
+  "seconds": 0.595
+ },
+ {
+  "name": "lib/motion-transition/slide-04",
+  "category": "motion-transition",
+  "seconds": 0.581
+ },
+ {
+  "name": "lib/motion-transition/sub-drop-01",
+  "category": "motion-transition",
+  "seconds": 1.442
+ },
+ {
+  "name": "lib/motion-transition/sub-drop-02",
+  "category": "motion-transition",
+  "seconds": 1.557
+ },
+ {
+  "name": "lib/motion-transition/sub-drop-03",
+  "category": "motion-transition",
+  "seconds": 1.447
+ },
+ {
+  "name": "lib/motion-transition/sub-drop-04",
+  "category": "motion-transition",
+  "seconds": 1.583
+ },
+ {
+  "name": "lib/motion-transition/swell-01",
+  "category": "motion-transition",
+  "seconds": 1.503
+ },
+ {
+  "name": "lib/motion-transition/swell-02",
+  "category": "motion-transition",
+  "seconds": 1.368
+ },
+ {
+  "name": "lib/motion-transition/swell-03",
+  "category": "motion-transition",
+  "seconds": 1.527
+ },
+ {
+  "name": "lib/motion-transition/swell-04",
+  "category": "motion-transition",
+  "seconds": 1.473
+ },
+ {
+  "name": "lib/motion-transition/tape-stop-01",
+  "category": "motion-transition",
+  "seconds": 1.174
+ },
+ {
+  "name": "lib/motion-transition/tape-stop-02",
+  "category": "motion-transition",
+  "seconds": 1.133
+ },
+ {
+  "name": "lib/motion-transition/tape-stop-03",
+  "category": "motion-transition",
+  "seconds": 1.179
+ },
+ {
+  "name": "lib/motion-transition/tape-stop-04",
+  "category": "motion-transition",
+  "seconds": 1.14
+ },
+ {
+  "name": "lib/motion-transition/transform-01",
+  "category": "motion-transition",
+  "seconds": 0.844
+ },
+ {
+  "name": "lib/motion-transition/transform-02",
+  "category": "motion-transition",
+  "seconds": 0.809
+ },
+ {
+  "name": "lib/motion-transition/transform-03",
+  "category": "motion-transition",
+  "seconds": 0.867
+ },
+ {
+  "name": "lib/motion-transition/transform-04",
+  "category": "motion-transition",
+  "seconds": 0.797
+ },
+ {
+  "name": "lib/motion-transition/warp-01",
+  "category": "motion-transition",
+  "seconds": 1.163
+ },
+ {
+  "name": "lib/motion-transition/warp-02",
+  "category": "motion-transition",
+  "seconds": 1.259
+ },
+ {
+  "name": "lib/motion-transition/warp-03",
+  "category": "motion-transition",
+  "seconds": 1.262
+ },
+ {
+  "name": "lib/motion-transition/warp-04",
+  "category": "motion-transition",
+  "seconds": 1.217
+ },
+ {
+  "name": "lib/motion-transition/zoom-in-01",
+  "category": "motion-transition",
+  "seconds": 0.79
+ },
+ {
+  "name": "lib/motion-transition/zoom-in-02",
+  "category": "motion-transition",
+  "seconds": 0.779
+ },
+ {
+  "name": "lib/motion-transition/zoom-in-03",
+  "category": "motion-transition",
+  "seconds": 0.75
+ },
+ {
+  "name": "lib/motion-transition/zoom-in-04",
+  "category": "motion-transition",
+  "seconds": 0.753
+ },
+ {
+  "name": "lib/motion-transition/zoom-out-01",
+  "category": "motion-transition",
+  "seconds": 1.033
+ },
+ {
+  "name": "lib/motion-transition/zoom-out-02",
+  "category": "motion-transition",
+  "seconds": 1.028
+ },
+ {
+  "name": "lib/motion-transition/zoom-out-03",
+  "category": "motion-transition",
+  "seconds": 1.062
+ },
+ {
+  "name": "lib/motion-transition/zoom-out-04",
+  "category": "motion-transition",
+  "seconds": 1.097
+ },
+ {
+  "name": "lib/motion-ui/blip-01",
+  "category": "motion-ui",
+  "seconds": 0.206
+ },
+ {
+  "name": "lib/motion-ui/blip-02",
+  "category": "motion-ui",
+  "seconds": 0.212
+ },
+ {
+  "name": "lib/motion-ui/blip-03",
+  "category": "motion-ui",
+  "seconds": 0.215
+ },
+ {
+  "name": "lib/motion-ui/blip-04",
+  "category": "motion-ui",
+  "seconds": 0.216
+ },
+ {
+  "name": "lib/motion-ui/click-ui-01",
+  "category": "motion-ui",
+  "seconds": 0.058
+ },
+ {
+  "name": "lib/motion-ui/click-ui-02",
+  "category": "motion-ui",
+  "seconds": 0.059
+ },
+ {
+  "name": "lib/motion-ui/click-ui-03",
+  "category": "motion-ui",
+  "seconds": 0.058
+ },
+ {
+  "name": "lib/motion-ui/click-ui-04",
+  "category": "motion-ui",
+  "seconds": 0.057
+ },
+ {
+  "name": "lib/motion-ui/counter-01",
+  "category": "motion-ui",
+  "seconds": 0.767
+ },
+ {
+  "name": "lib/motion-ui/counter-02",
+  "category": "motion-ui",
+  "seconds": 0.802
+ },
+ {
+  "name": "lib/motion-ui/counter-03",
+  "category": "motion-ui",
+  "seconds": 0.871
+ },
+ {
+  "name": "lib/motion-ui/counter-04",
+  "category": "motion-ui",
+  "seconds": 0.839
+ },
+ {
+  "name": "lib/motion-ui/data-01",
+  "category": "motion-ui",
+  "seconds": 1.037
+ },
+ {
+  "name": "lib/motion-ui/data-02",
+  "category": "motion-ui",
+  "seconds": 1.052
+ },
+ {
+  "name": "lib/motion-ui/data-03",
+  "category": "motion-ui",
+  "seconds": 0.99
+ },
+ {
+  "name": "lib/motion-ui/data-04",
+  "category": "motion-ui",
+  "seconds": 1.075
+ },
+ {
+  "name": "lib/motion-ui/key-01",
+  "category": "motion-ui",
+  "seconds": 0.128
+ },
+ {
+  "name": "lib/motion-ui/key-02",
+  "category": "motion-ui",
+  "seconds": 0.132
+ },
+ {
+  "name": "lib/motion-ui/key-03",
+  "category": "motion-ui",
+  "seconds": 0.155
+ },
+ {
+  "name": "lib/motion-ui/key-04",
+  "category": "motion-ui",
+  "seconds": 0.155
+ },
+ {
+  "name": "lib/motion-ui/notify-01",
+  "category": "motion-ui",
+  "seconds": 0.544
+ },
+ {
+  "name": "lib/motion-ui/notify-02",
+  "category": "motion-ui",
+  "seconds": 0.58
+ },
+ {
+  "name": "lib/motion-ui/notify-03",
+  "category": "motion-ui",
+  "seconds": 0.615
+ },
+ {
+  "name": "lib/motion-ui/notify-04",
+  "category": "motion-ui",
+  "seconds": 0.594
+ },
+ {
+  "name": "lib/motion-ui/scan-01",
+  "category": "motion-ui",
+  "seconds": 0.867
+ },
+ {
+  "name": "lib/motion-ui/scan-02",
+  "category": "motion-ui",
+  "seconds": 0.82
+ },
+ {
+  "name": "lib/motion-ui/scan-03",
+  "category": "motion-ui",
+  "seconds": 0.831
+ },
+ {
+  "name": "lib/motion-ui/scan-04",
+  "category": "motion-ui",
+  "seconds": 0.819
+ },
+ {
+  "name": "lib/motion-ui/tap-01",
+  "category": "motion-ui",
+  "seconds": 0.149
+ },
+ {
+  "name": "lib/motion-ui/tap-02",
+  "category": "motion-ui",
+  "seconds": 0.152
+ },
+ {
+  "name": "lib/motion-ui/tap-03",
+  "category": "motion-ui",
+  "seconds": 0.147
+ },
+ {
+  "name": "lib/motion-ui/tap-04",
+  "category": "motion-ui",
+  "seconds": 0.149
+ },
+ {
+  "name": "lib/motion-ui/tick-01",
+  "category": "motion-ui",
+  "seconds": 0.138
+ },
+ {
+  "name": "lib/motion-ui/tick-02",
+  "category": "motion-ui",
+  "seconds": 0.134
+ },
+ {
+  "name": "lib/motion-ui/tick-03",
+  "category": "motion-ui",
+  "seconds": 0.134
+ },
+ {
+  "name": "lib/motion-ui/tick-04",
+  "category": "motion-ui",
+  "seconds": 0.134
+ },
+ {
+  "name": "lib/motion-ui/toggle-01",
+  "category": "motion-ui",
+  "seconds": 0.202
+ },
+ {
+  "name": "lib/motion-ui/toggle-02",
+  "category": "motion-ui",
+  "seconds": 0.202
+ },
+ {
+  "name": "lib/motion-ui/toggle-03",
+  "category": "motion-ui",
+  "seconds": 0.199
+ },
+ {
+  "name": "lib/motion-ui/toggle-04",
+  "category": "motion-ui",
+  "seconds": 0.202
+ },
+ {
+  "name": "lib/motion-whoosh/fly-by-01",
+  "category": "motion-whoosh",
+  "seconds": 1.68
+ },
+ {
+  "name": "lib/motion-whoosh/fly-by-02",
+  "category": "motion-whoosh",
+  "seconds": 1.746
+ },
+ {
+  "name": "lib/motion-whoosh/fly-by-03",
+  "category": "motion-whoosh",
+  "seconds": 1.984
+ },
+ {
+  "name": "lib/motion-whoosh/fly-by-04",
+  "category": "motion-whoosh",
+  "seconds": 1.8
+ },
+ {
+  "name": "lib/motion-whoosh/swipe-01",
+  "category": "motion-whoosh",
+  "seconds": 0.407
+ },
+ {
+  "name": "lib/motion-whoosh/swipe-02",
+  "category": "motion-whoosh",
+  "seconds": 0.427
+ },
+ {
+  "name": "lib/motion-whoosh/swipe-03",
+  "category": "motion-whoosh",
+  "seconds": 0.436
+ },
+ {
+  "name": "lib/motion-whoosh/swipe-04",
+  "category": "motion-whoosh",
+  "seconds": 0.419
+ },
+ {
+  "name": "lib/motion-whoosh/swish-01",
+  "category": "motion-whoosh",
+  "seconds": 0.406
+ },
+ {
+  "name": "lib/motion-whoosh/swish-02",
+  "category": "motion-whoosh",
+  "seconds": 0.406
+ },
+ {
+  "name": "lib/motion-whoosh/swish-03",
+  "category": "motion-whoosh",
+  "seconds": 0.393
+ },
+ {
+  "name": "lib/motion-whoosh/swish-04",
+  "category": "motion-whoosh",
+  "seconds": 0.392
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-01",
+  "category": "motion-whoosh",
+  "seconds": 0.861
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-02",
+  "category": "motion-whoosh",
+  "seconds": 0.927
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-03",
+  "category": "motion-whoosh",
+  "seconds": 0.931
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-04",
+  "category": "motion-whoosh",
+  "seconds": 0.854
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-airy-01",
+  "category": "motion-whoosh",
+  "seconds": 1.547
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-airy-02",
+  "category": "motion-whoosh",
+  "seconds": 1.565
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-airy-03",
+  "category": "motion-whoosh",
+  "seconds": 1.503
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-airy-04",
+  "category": "motion-whoosh",
+  "seconds": 1.471
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-fast-01",
+  "category": "motion-whoosh",
+  "seconds": 0.533
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-fast-02",
+  "category": "motion-whoosh",
+  "seconds": 0.519
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-fast-03",
+  "category": "motion-whoosh",
+  "seconds": 0.522
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-fast-04",
+  "category": "motion-whoosh",
+  "seconds": 0.547
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-heavy-01",
+  "category": "motion-whoosh",
+  "seconds": 1.457
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-heavy-02",
+  "category": "motion-whoosh",
+  "seconds": 1.377
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-heavy-03",
+  "category": "motion-whoosh",
+  "seconds": 1.489
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-heavy-04",
+  "category": "motion-whoosh",
+  "seconds": 1.4
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-reverse-01",
+  "category": "motion-whoosh",
+  "seconds": 1.099
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-reverse-02",
+  "category": "motion-whoosh",
+  "seconds": 1.157
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-reverse-03",
+  "category": "motion-whoosh",
+  "seconds": 1.189
+ },
+ {
+  "name": "lib/motion-whoosh/whoosh-reverse-04",
+  "category": "motion-whoosh",
+  "seconds": 1.175
+ },
+ {
   "name": "lib/ui-click/click-01",
   "category": "ui-click",
   "seconds": 0.097

@@ -130,5 +130,8 @@ All pinned to the project's Remotion version (4.0.547) in both studios and liste
 - Remotion licence (free for individuals and small teams; check `remotion.dev/license` before any company use):
   transitions, light-leaks, lottie, starburst, effects, svg-3d-engine, gif.
 - Not installed: `@remotion/skia` (pulls in the large Skia/CanvasKit engine, nothing here needs it yet) and
-  `@remotion/rive` (needs the Rive runtime and .riv assets). Shader libraries looked at: lygia (licence does not allow
-  free use) and gl-transitions (MIT, but works on images only, covered by `@remotion/transitions`).
+  `@remotion/rive` (needs the Rive runtime and .riv assets). Shader libraries: lygia is installed for **non-commercial projects only**
+  (Prosperity License 3.0; `es new --non-commercial`, kit `ShaderPlane`, the loader refuses it elsewhere);
+  gl-transitions was not taken (MIT, but works on images only, covered by `@remotion/transitions`).
+- Also installed (2026-12-03): `@react-three/postprocessing` (MIT, kit `Effects`), `n8ao` (ISC, PostFX `ao`),
+  `@sparkjsdev/spark` (MIT, kit `Splats`). Which to use when: docs/guide/TOOLS.md.

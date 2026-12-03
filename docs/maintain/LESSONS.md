@@ -5,7 +5,7 @@ Machine: Ryzen 5 3500U, Vega 8 iGPU, ~7 GB RAM, Windows 10.
 ## Rendering
 - Always render three.js with `--gl=angle` (applyKit sets it). Concurrency 2 on this laptop.
 - Benchmark (packet test, 1080p24, bloom+SMAA): ~0.3–0.45 s/frame → ~2–3 h per 15-min video.
-- **`@react-three/postprocessing` `<EffectComposer>` renders an all-black frame under Remotion here** (with or without multisampling, with preserveDrawingBuffer). Fix: kit `PostFX` drives `postprocessing` directly in `useFrame(..., 1)`.
+- **`@react-three/postprocessing` `<EffectComposer>` renders an all-black frame under Remotion** when used directly: it builds its composer in an effect after the first draw, and Remotion draws once per frame. Fixed 2026-12-03 by kit `Effects` (`SettleFrame`: delayRender → one rAF → `advance` → continueRender); frames are byte-identical across renders. The house chain stays kit `PostFX` (drives `postprocessing` in `useFrame(..., 1)`).
 - `<ThreeCanvas>` sets frameloop "never" while rendering and calls `advance()` per frame; animate only from `useCurrentFrame()`, never `useFrame` state.
 - drei `Environment` / `ContactShadows`: pass `frames={1}` (static) — saves time, deterministic.
 - `<Sequence>` inside a canvas needs `layout="none"`.
@@ -167,3 +167,53 @@ Machine: Ryzen 5 3500U, Vega 8 iGPU, ~7 GB RAM, Windows 10.
 - **A ring around a sphere must pass behind it.** A flat ellipse over a globe reads as "see-through". Mask the
   ring's back half (the upper half in its own tilted frame) where it overlaps the globe disc (cold open shot B).
 - **Prettier version:** the check uses the pinned prettier (showcase/studio, 3.8.1). A bare `npx prettier` at the repo root may pick a newer global one that formats differently: format with the pinned binary: `showcase/studio/node_modules/.bin/prettier --write <files>`.
+
+## Sound toolkit, voice, motion checker (2026-12-03)
+- **Python text-mode writes on Windows turn `\n` into CRLF** (and git's autocrlf checks files out as CRLF), so a
+  multi-line search pattern silently stops matching (a test-guard mutation went "missing"). Read and write with
+  `newline=""` / `newline="\n"`, or bytes. Shell heredocs here can also eat backslashes: build `\r`, `\n` in a
+  patch from `chr(92)`, then `node --check` / `py_compile` the file.
+- **Loudness-match one-shots on max momentary (loudest 400 ms), not integrated LUFS.** Integrated LUFS undersells
+  hits with tails, and pushing them to it over-limits the transient. Cap the limiting (2 dB, 4 for impacts).
+- **A lone-sample click is all peak and no body:** grains of single impulses capped a sound's loudness at the
+  true-peak ceiling. Use a few-ms decaying burst.
+- **DC offset only means something on sustained sound.** A 60 ms click's mean isn't DC (a 25 Hz cycle is 40 ms).
+- **Judge stillness against the frame's edges.** A slow 2% push on a nearly black end card changes 0.05 of 255 per
+  pixel; a frozen frame changes 0. Pixel change ÷ edge contrast ≈ how far edges move per frame.
+- **A cut is one big step with quiet frames either side;** a fast grow-to-fill ramps over several frames
+  (5 → 26 → 113 → 57). A "6× the neighbours' median" rule called the 2D template's own transform a cut.
+- **Synthetic test clips must look like renders:** hard-edged shapes moving under a pixel per frame don't change at
+  all, and a sine drift stops and reverses (a real rule break). Anti-alias and drift steadily.
+- **test-guard's Python scan must read a test body by indentation,** not "until the next `def`": a nested helper
+  `def` hid the assertions after it.
+
+## Libraries under Remotion, and audio analysis (2026-12-03)
+- **Spark splats render before they are sorted** unless each frame waits: `await mesh.initialized`, then loop
+  `spark.update({scene, camera})` + `advance` until `!sorting && !sortDirty && !dirty` (kit `Splats`). One
+  SparkRenderer per WebGLRenderer, shared by every `<Splats>`.
+- **`advance()` gets a timestamp from the frame** (`frame * 1000 / fps`), never `performance.now()`: R3F's clock and
+  any effect reading it then match across chunked renders. `es lint-kit` flags wall-clock calls.
+- **N8AO**: keep `accumulate` off (it changes the image every frame it runs) and `gammaCorrection` off inside PostFX
+  (the tone-map pass does it; on, AO brightened the floor). Measured: floor unchanged (32.5), box bases 28.9 → 18.2.
+- **Manim's `--transparent` writes qtrle**, which Chrome can't decode: convert to ProRes 4444 (`es manim --alpha`
+  does) and play with `<OffthreadVideo transparent>`. Manim prints Unicode: reconfigure stdout to UTF-8 on Windows.
+- **TinyTeX's .tar.xz isn't readable by Windows tar**: use the release's self-extracting .exe (`-o -y`) after the
+  SHA-256 check.
+- **lygia includes are bare sibling names** (`#include "snoise.glsl"` inside `generative/`): the loader tries the
+  including file's folder first. Each file is inlined once.
+- **librosa's beat tracker locks onto half-beats on fast or busy beds** (152 BPM for a 76 BPM cue): above 140 BPM
+  `es beats` halves and keeps the stronger phase; with our own composer pass `--bpm`. It also **starts tracking on a
+  strong beat**, so a click track always puts the accent at beat 0: test downbeat phase choice directly
+  (`downbeat_phase`), not only through a track.
+- **Pauses read low with librosa's default RMS window** (2048 samples smear gaps shut): use `frame_length=2*hop`.
+- **A test file that doesn't parse makes every deliberate bug look caught.** A JS string broke across two lines and
+  `test-guard --mutate` reported "all caught". The guard now runs each test target on the real code first.
+- **Git Bash heredocs turn `\\` into `\`** on this machine: a Python patch written as a heredoc put real newlines and
+  carriage returns into JS strings and regexes. Write patch scripts to a file (the Write tool), then run them.
+- **es audit looked stalled** whenever one step ran over 2 minutes without an update (test-guard, smoke, pip-audit).
+  Every long step now reports what it is on (`jobNote()` in child tools, `sub()` in audit.mjs).
+- **A Manim clip must follow the video's own timeline**, not the manifest's raw seconds: the kit starts the first
+  scene at frame 0 (its sentences sit `lead` later) and runs the last one `outro` past the narration, and projects set
+  their own lead/outro (Networking V01: 2.6 / 2.5). `es manim` reads them from the video's `makeTimeline` call;
+  verified frame-exact against `es cues` (cold open 2831 frames, payoff 1302).
+

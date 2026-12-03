@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Check a video's scene files against its narration WITHOUT rendering: every cue phrase resolves the way the kit will
 // resolve it, and every scene of the narration has a component. Catches the typo that otherwise surfaces as a crash
-// (or a stills render) minutes later.
+// (or a stills render) minutes later. Also flags kit pitfalls (tools/lib/cues.mjs scenePitfalls): EffectComposer or
+// SplatMesh used directly instead of the kit's <Effects> / <Splats>.
 //
 //   es lint-scene                 every scene of the newest video (es fills in --project)
 //   es lint-scene <scene>         one scene
@@ -13,7 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { die, parseArgs } from "../lib/lib.mjs";
-import { cuesIn, findSentence, findWord, pickVideo, sceneTimeline } from "../lib/cues.mjs";
+import { cuesIn, findSentence, findWord, pickVideo, sceneTimeline, scenePitfalls } from "../lib/cues.mjs";
 
 const a = parseArgs();
 if (!a.project) die("usage: es lint-scene [<scene>] [--id V01] [--project <studio>]");
@@ -32,7 +33,9 @@ for (const id of ids) {
     problems.push({ file: path.basename(file ?? "?"), line: 0, msg: `scene "${id}" has no component file (scene map)` });
     continue;
   }
-  const { cues, dynamic: d } = cuesIn(fs.readFileSync(file, "utf8"));
+  const src = fs.readFileSync(file, "utf8");
+  for (const p of scenePitfalls(src)) problems.push({ file: path.basename(file), line: p.line, msg: p.msg });
+  const { cues, dynamic: d } = cuesIn(src);
   dynamic += d;
   for (const c of cues) {
     checked++;

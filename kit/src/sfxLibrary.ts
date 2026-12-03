@@ -136,6 +136,258 @@ export type LibSfxName =
   | "lib/machine/thruster-fire-03"
   | "lib/machine/thruster-fire-04"
   | "lib/machine/thruster-fire-05"
+  | "lib/motion-glitch/digital-whoosh-01"
+  | "lib/motion-glitch/digital-whoosh-02"
+  | "lib/motion-glitch/digital-whoosh-03"
+  | "lib/motion-glitch/digital-whoosh-04"
+  | "lib/motion-glitch/glitch-01"
+  | "lib/motion-glitch/glitch-02"
+  | "lib/motion-glitch/glitch-03"
+  | "lib/motion-glitch/glitch-04"
+  | "lib/motion-glitch/power-down-01"
+  | "lib/motion-glitch/power-down-02"
+  | "lib/motion-glitch/power-down-03"
+  | "lib/motion-glitch/power-down-04"
+  | "lib/motion-glitch/power-up-01"
+  | "lib/motion-glitch/power-up-02"
+  | "lib/motion-glitch/power-up-03"
+  | "lib/motion-glitch/power-up-04"
+  | "lib/motion-glitch/static-01"
+  | "lib/motion-glitch/static-02"
+  | "lib/motion-glitch/static-03"
+  | "lib/motion-glitch/static-04"
+  | "lib/motion-glitch/stutter-01"
+  | "lib/motion-glitch/stutter-02"
+  | "lib/motion-glitch/stutter-03"
+  | "lib/motion-glitch/stutter-04"
+  | "lib/motion-glitch/zap-01"
+  | "lib/motion-glitch/zap-02"
+  | "lib/motion-glitch/zap-03"
+  | "lib/motion-glitch/zap-04"
+  | "lib/motion-impact/boom-01"
+  | "lib/motion-impact/boom-02"
+  | "lib/motion-impact/boom-03"
+  | "lib/motion-impact/boom-04"
+  | "lib/motion-impact/hit-hard-01"
+  | "lib/motion-impact/hit-hard-02"
+  | "lib/motion-impact/hit-hard-03"
+  | "lib/motion-impact/hit-hard-04"
+  | "lib/motion-impact/hit-soft-01"
+  | "lib/motion-impact/hit-soft-02"
+  | "lib/motion-impact/hit-soft-03"
+  | "lib/motion-impact/hit-soft-04"
+  | "lib/motion-impact/land-01"
+  | "lib/motion-impact/land-02"
+  | "lib/motion-impact/land-03"
+  | "lib/motion-impact/land-04"
+  | "lib/motion-impact/punch-01"
+  | "lib/motion-impact/punch-02"
+  | "lib/motion-impact/punch-03"
+  | "lib/motion-impact/punch-04"
+  | "lib/motion-impact/slam-metal-01"
+  | "lib/motion-impact/slam-metal-02"
+  | "lib/motion-impact/slam-metal-03"
+  | "lib/motion-impact/slam-metal-04"
+  | "lib/motion-impact/thud-01"
+  | "lib/motion-impact/thud-02"
+  | "lib/motion-impact/thud-03"
+  | "lib/motion-impact/thud-04"
+  | "lib/motion-pop/boing-01"
+  | "lib/motion-pop/boing-02"
+  | "lib/motion-pop/boing-03"
+  | "lib/motion-pop/boing-04"
+  | "lib/motion-pop/bounce-01"
+  | "lib/motion-pop/bounce-02"
+  | "lib/motion-pop/bounce-03"
+  | "lib/motion-pop/bounce-04"
+  | "lib/motion-pop/bubble-01"
+  | "lib/motion-pop/bubble-02"
+  | "lib/motion-pop/bubble-03"
+  | "lib/motion-pop/bubble-04"
+  | "lib/motion-pop/flick-01"
+  | "lib/motion-pop/flick-02"
+  | "lib/motion-pop/flick-03"
+  | "lib/motion-pop/flick-04"
+  | "lib/motion-pop/plop-01"
+  | "lib/motion-pop/plop-02"
+  | "lib/motion-pop/plop-03"
+  | "lib/motion-pop/plop-04"
+  | "lib/motion-pop/pop-01"
+  | "lib/motion-pop/pop-02"
+  | "lib/motion-pop/pop-03"
+  | "lib/motion-pop/pop-04"
+  | "lib/motion-pop/snap-01"
+  | "lib/motion-pop/snap-02"
+  | "lib/motion-pop/snap-03"
+  | "lib/motion-pop/snap-04"
+  | "lib/motion-pop/stretch-01"
+  | "lib/motion-pop/stretch-02"
+  | "lib/motion-pop/stretch-03"
+  | "lib/motion-pop/stretch-04"
+  | "lib/motion-sparkle/chime-01"
+  | "lib/motion-sparkle/chime-02"
+  | "lib/motion-sparkle/chime-03"
+  | "lib/motion-sparkle/chime-04"
+  | "lib/motion-sparkle/ding-01"
+  | "lib/motion-sparkle/ding-02"
+  | "lib/motion-sparkle/ding-03"
+  | "lib/motion-sparkle/ding-04"
+  | "lib/motion-sparkle/glint-01"
+  | "lib/motion-sparkle/glint-02"
+  | "lib/motion-sparkle/glint-03"
+  | "lib/motion-sparkle/glint-04"
+  | "lib/motion-sparkle/magic-01"
+  | "lib/motion-sparkle/magic-02"
+  | "lib/motion-sparkle/magic-03"
+  | "lib/motion-sparkle/magic-04"
+  | "lib/motion-sparkle/shimmer-01"
+  | "lib/motion-sparkle/shimmer-02"
+  | "lib/motion-sparkle/shimmer-03"
+  | "lib/motion-sparkle/shimmer-04"
+  | "lib/motion-sparkle/sparkle-01"
+  | "lib/motion-sparkle/sparkle-02"
+  | "lib/motion-sparkle/sparkle-03"
+  | "lib/motion-sparkle/sparkle-04"
+  | "lib/motion-stinger/error-01"
+  | "lib/motion-stinger/error-02"
+  | "lib/motion-stinger/error-03"
+  | "lib/motion-stinger/error-04"
+  | "lib/motion-stinger/logo-sting-01"
+  | "lib/motion-stinger/logo-sting-02"
+  | "lib/motion-stinger/logo-sting-03"
+  | "lib/motion-stinger/logo-sting-04"
+  | "lib/motion-stinger/reveal-01"
+  | "lib/motion-stinger/reveal-02"
+  | "lib/motion-stinger/reveal-03"
+  | "lib/motion-stinger/reveal-04"
+  | "lib/motion-stinger/success-01"
+  | "lib/motion-stinger/success-02"
+  | "lib/motion-stinger/success-03"
+  | "lib/motion-stinger/success-04"
+  | "lib/motion-stinger/title-hit-01"
+  | "lib/motion-stinger/title-hit-02"
+  | "lib/motion-stinger/title-hit-03"
+  | "lib/motion-stinger/title-hit-04"
+  | "lib/motion-stinger/transition-hit-01"
+  | "lib/motion-stinger/transition-hit-02"
+  | "lib/motion-stinger/transition-hit-03"
+  | "lib/motion-stinger/transition-hit-04"
+  | "lib/motion-transition/downer-01"
+  | "lib/motion-transition/downer-02"
+  | "lib/motion-transition/downer-03"
+  | "lib/motion-transition/downer-04"
+  | "lib/motion-transition/morph-01"
+  | "lib/motion-transition/morph-02"
+  | "lib/motion-transition/morph-03"
+  | "lib/motion-transition/morph-04"
+  | "lib/motion-transition/riser-01"
+  | "lib/motion-transition/riser-02"
+  | "lib/motion-transition/riser-03"
+  | "lib/motion-transition/riser-04"
+  | "lib/motion-transition/slide-01"
+  | "lib/motion-transition/slide-02"
+  | "lib/motion-transition/slide-03"
+  | "lib/motion-transition/slide-04"
+  | "lib/motion-transition/sub-drop-01"
+  | "lib/motion-transition/sub-drop-02"
+  | "lib/motion-transition/sub-drop-03"
+  | "lib/motion-transition/sub-drop-04"
+  | "lib/motion-transition/swell-01"
+  | "lib/motion-transition/swell-02"
+  | "lib/motion-transition/swell-03"
+  | "lib/motion-transition/swell-04"
+  | "lib/motion-transition/tape-stop-01"
+  | "lib/motion-transition/tape-stop-02"
+  | "lib/motion-transition/tape-stop-03"
+  | "lib/motion-transition/tape-stop-04"
+  | "lib/motion-transition/transform-01"
+  | "lib/motion-transition/transform-02"
+  | "lib/motion-transition/transform-03"
+  | "lib/motion-transition/transform-04"
+  | "lib/motion-transition/warp-01"
+  | "lib/motion-transition/warp-02"
+  | "lib/motion-transition/warp-03"
+  | "lib/motion-transition/warp-04"
+  | "lib/motion-transition/zoom-in-01"
+  | "lib/motion-transition/zoom-in-02"
+  | "lib/motion-transition/zoom-in-03"
+  | "lib/motion-transition/zoom-in-04"
+  | "lib/motion-transition/zoom-out-01"
+  | "lib/motion-transition/zoom-out-02"
+  | "lib/motion-transition/zoom-out-03"
+  | "lib/motion-transition/zoom-out-04"
+  | "lib/motion-ui/blip-01"
+  | "lib/motion-ui/blip-02"
+  | "lib/motion-ui/blip-03"
+  | "lib/motion-ui/blip-04"
+  | "lib/motion-ui/click-ui-01"
+  | "lib/motion-ui/click-ui-02"
+  | "lib/motion-ui/click-ui-03"
+  | "lib/motion-ui/click-ui-04"
+  | "lib/motion-ui/counter-01"
+  | "lib/motion-ui/counter-02"
+  | "lib/motion-ui/counter-03"
+  | "lib/motion-ui/counter-04"
+  | "lib/motion-ui/data-01"
+  | "lib/motion-ui/data-02"
+  | "lib/motion-ui/data-03"
+  | "lib/motion-ui/data-04"
+  | "lib/motion-ui/key-01"
+  | "lib/motion-ui/key-02"
+  | "lib/motion-ui/key-03"
+  | "lib/motion-ui/key-04"
+  | "lib/motion-ui/notify-01"
+  | "lib/motion-ui/notify-02"
+  | "lib/motion-ui/notify-03"
+  | "lib/motion-ui/notify-04"
+  | "lib/motion-ui/scan-01"
+  | "lib/motion-ui/scan-02"
+  | "lib/motion-ui/scan-03"
+  | "lib/motion-ui/scan-04"
+  | "lib/motion-ui/tap-01"
+  | "lib/motion-ui/tap-02"
+  | "lib/motion-ui/tap-03"
+  | "lib/motion-ui/tap-04"
+  | "lib/motion-ui/tick-01"
+  | "lib/motion-ui/tick-02"
+  | "lib/motion-ui/tick-03"
+  | "lib/motion-ui/tick-04"
+  | "lib/motion-ui/toggle-01"
+  | "lib/motion-ui/toggle-02"
+  | "lib/motion-ui/toggle-03"
+  | "lib/motion-ui/toggle-04"
+  | "lib/motion-whoosh/fly-by-01"
+  | "lib/motion-whoosh/fly-by-02"
+  | "lib/motion-whoosh/fly-by-03"
+  | "lib/motion-whoosh/fly-by-04"
+  | "lib/motion-whoosh/swipe-01"
+  | "lib/motion-whoosh/swipe-02"
+  | "lib/motion-whoosh/swipe-03"
+  | "lib/motion-whoosh/swipe-04"
+  | "lib/motion-whoosh/swish-01"
+  | "lib/motion-whoosh/swish-02"
+  | "lib/motion-whoosh/swish-03"
+  | "lib/motion-whoosh/swish-04"
+  | "lib/motion-whoosh/whoosh-01"
+  | "lib/motion-whoosh/whoosh-02"
+  | "lib/motion-whoosh/whoosh-03"
+  | "lib/motion-whoosh/whoosh-04"
+  | "lib/motion-whoosh/whoosh-airy-01"
+  | "lib/motion-whoosh/whoosh-airy-02"
+  | "lib/motion-whoosh/whoosh-airy-03"
+  | "lib/motion-whoosh/whoosh-airy-04"
+  | "lib/motion-whoosh/whoosh-fast-01"
+  | "lib/motion-whoosh/whoosh-fast-02"
+  | "lib/motion-whoosh/whoosh-fast-03"
+  | "lib/motion-whoosh/whoosh-fast-04"
+  | "lib/motion-whoosh/whoosh-heavy-01"
+  | "lib/motion-whoosh/whoosh-heavy-02"
+  | "lib/motion-whoosh/whoosh-heavy-03"
+  | "lib/motion-whoosh/whoosh-heavy-04"
+  | "lib/motion-whoosh/whoosh-reverse-01"
+  | "lib/motion-whoosh/whoosh-reverse-02"
+  | "lib/motion-whoosh/whoosh-reverse-03"
+  | "lib/motion-whoosh/whoosh-reverse-04"
   | "lib/ui-click/click-01"
   | "lib/ui-click/click-02"
   | "lib/ui-click/click-03"
@@ -432,6 +684,274 @@ export const SFX_POOLS = {
     "lib/machine/thruster-fire-03",
     "lib/machine/thruster-fire-04",
     "lib/machine/thruster-fire-05",
+  ],
+  "motion-glitch": [
+    "lib/motion-glitch/digital-whoosh-01",
+    "lib/motion-glitch/digital-whoosh-02",
+    "lib/motion-glitch/digital-whoosh-03",
+    "lib/motion-glitch/digital-whoosh-04",
+    "lib/motion-glitch/glitch-01",
+    "lib/motion-glitch/glitch-02",
+    "lib/motion-glitch/glitch-03",
+    "lib/motion-glitch/glitch-04",
+    "lib/motion-glitch/power-down-01",
+    "lib/motion-glitch/power-down-02",
+    "lib/motion-glitch/power-down-03",
+    "lib/motion-glitch/power-down-04",
+    "lib/motion-glitch/power-up-01",
+    "lib/motion-glitch/power-up-02",
+    "lib/motion-glitch/power-up-03",
+    "lib/motion-glitch/power-up-04",
+    "lib/motion-glitch/static-01",
+    "lib/motion-glitch/static-02",
+    "lib/motion-glitch/static-03",
+    "lib/motion-glitch/static-04",
+    "lib/motion-glitch/stutter-01",
+    "lib/motion-glitch/stutter-02",
+    "lib/motion-glitch/stutter-03",
+    "lib/motion-glitch/stutter-04",
+    "lib/motion-glitch/zap-01",
+    "lib/motion-glitch/zap-02",
+    "lib/motion-glitch/zap-03",
+    "lib/motion-glitch/zap-04",
+  ],
+  "motion-impact": [
+    "lib/motion-impact/boom-01",
+    "lib/motion-impact/boom-02",
+    "lib/motion-impact/boom-03",
+    "lib/motion-impact/boom-04",
+    "lib/motion-impact/hit-hard-01",
+    "lib/motion-impact/hit-hard-02",
+    "lib/motion-impact/hit-hard-03",
+    "lib/motion-impact/hit-hard-04",
+    "lib/motion-impact/hit-soft-01",
+    "lib/motion-impact/hit-soft-02",
+    "lib/motion-impact/hit-soft-03",
+    "lib/motion-impact/hit-soft-04",
+    "lib/motion-impact/land-01",
+    "lib/motion-impact/land-02",
+    "lib/motion-impact/land-03",
+    "lib/motion-impact/land-04",
+    "lib/motion-impact/punch-01",
+    "lib/motion-impact/punch-02",
+    "lib/motion-impact/punch-03",
+    "lib/motion-impact/punch-04",
+    "lib/motion-impact/slam-metal-01",
+    "lib/motion-impact/slam-metal-02",
+    "lib/motion-impact/slam-metal-03",
+    "lib/motion-impact/slam-metal-04",
+    "lib/motion-impact/thud-01",
+    "lib/motion-impact/thud-02",
+    "lib/motion-impact/thud-03",
+    "lib/motion-impact/thud-04",
+  ],
+  "motion-pop": [
+    "lib/motion-pop/boing-01",
+    "lib/motion-pop/boing-02",
+    "lib/motion-pop/boing-03",
+    "lib/motion-pop/boing-04",
+    "lib/motion-pop/bounce-01",
+    "lib/motion-pop/bounce-02",
+    "lib/motion-pop/bounce-03",
+    "lib/motion-pop/bounce-04",
+    "lib/motion-pop/bubble-01",
+    "lib/motion-pop/bubble-02",
+    "lib/motion-pop/bubble-03",
+    "lib/motion-pop/bubble-04",
+    "lib/motion-pop/flick-01",
+    "lib/motion-pop/flick-02",
+    "lib/motion-pop/flick-03",
+    "lib/motion-pop/flick-04",
+    "lib/motion-pop/plop-01",
+    "lib/motion-pop/plop-02",
+    "lib/motion-pop/plop-03",
+    "lib/motion-pop/plop-04",
+    "lib/motion-pop/pop-01",
+    "lib/motion-pop/pop-02",
+    "lib/motion-pop/pop-03",
+    "lib/motion-pop/pop-04",
+    "lib/motion-pop/snap-01",
+    "lib/motion-pop/snap-02",
+    "lib/motion-pop/snap-03",
+    "lib/motion-pop/snap-04",
+    "lib/motion-pop/stretch-01",
+    "lib/motion-pop/stretch-02",
+    "lib/motion-pop/stretch-03",
+    "lib/motion-pop/stretch-04",
+  ],
+  "motion-sparkle": [
+    "lib/motion-sparkle/chime-01",
+    "lib/motion-sparkle/chime-02",
+    "lib/motion-sparkle/chime-03",
+    "lib/motion-sparkle/chime-04",
+    "lib/motion-sparkle/ding-01",
+    "lib/motion-sparkle/ding-02",
+    "lib/motion-sparkle/ding-03",
+    "lib/motion-sparkle/ding-04",
+    "lib/motion-sparkle/glint-01",
+    "lib/motion-sparkle/glint-02",
+    "lib/motion-sparkle/glint-03",
+    "lib/motion-sparkle/glint-04",
+    "lib/motion-sparkle/magic-01",
+    "lib/motion-sparkle/magic-02",
+    "lib/motion-sparkle/magic-03",
+    "lib/motion-sparkle/magic-04",
+    "lib/motion-sparkle/shimmer-01",
+    "lib/motion-sparkle/shimmer-02",
+    "lib/motion-sparkle/shimmer-03",
+    "lib/motion-sparkle/shimmer-04",
+    "lib/motion-sparkle/sparkle-01",
+    "lib/motion-sparkle/sparkle-02",
+    "lib/motion-sparkle/sparkle-03",
+    "lib/motion-sparkle/sparkle-04",
+  ],
+  "motion-stinger": [
+    "lib/motion-stinger/error-01",
+    "lib/motion-stinger/error-02",
+    "lib/motion-stinger/error-03",
+    "lib/motion-stinger/error-04",
+    "lib/motion-stinger/logo-sting-01",
+    "lib/motion-stinger/logo-sting-02",
+    "lib/motion-stinger/logo-sting-03",
+    "lib/motion-stinger/logo-sting-04",
+    "lib/motion-stinger/reveal-01",
+    "lib/motion-stinger/reveal-02",
+    "lib/motion-stinger/reveal-03",
+    "lib/motion-stinger/reveal-04",
+    "lib/motion-stinger/success-01",
+    "lib/motion-stinger/success-02",
+    "lib/motion-stinger/success-03",
+    "lib/motion-stinger/success-04",
+    "lib/motion-stinger/title-hit-01",
+    "lib/motion-stinger/title-hit-02",
+    "lib/motion-stinger/title-hit-03",
+    "lib/motion-stinger/title-hit-04",
+    "lib/motion-stinger/transition-hit-01",
+    "lib/motion-stinger/transition-hit-02",
+    "lib/motion-stinger/transition-hit-03",
+    "lib/motion-stinger/transition-hit-04",
+  ],
+  "motion-transition": [
+    "lib/motion-transition/downer-01",
+    "lib/motion-transition/downer-02",
+    "lib/motion-transition/downer-03",
+    "lib/motion-transition/downer-04",
+    "lib/motion-transition/morph-01",
+    "lib/motion-transition/morph-02",
+    "lib/motion-transition/morph-03",
+    "lib/motion-transition/morph-04",
+    "lib/motion-transition/riser-01",
+    "lib/motion-transition/riser-02",
+    "lib/motion-transition/riser-03",
+    "lib/motion-transition/riser-04",
+    "lib/motion-transition/slide-01",
+    "lib/motion-transition/slide-02",
+    "lib/motion-transition/slide-03",
+    "lib/motion-transition/slide-04",
+    "lib/motion-transition/sub-drop-01",
+    "lib/motion-transition/sub-drop-02",
+    "lib/motion-transition/sub-drop-03",
+    "lib/motion-transition/sub-drop-04",
+    "lib/motion-transition/swell-01",
+    "lib/motion-transition/swell-02",
+    "lib/motion-transition/swell-03",
+    "lib/motion-transition/swell-04",
+    "lib/motion-transition/tape-stop-01",
+    "lib/motion-transition/tape-stop-02",
+    "lib/motion-transition/tape-stop-03",
+    "lib/motion-transition/tape-stop-04",
+    "lib/motion-transition/transform-01",
+    "lib/motion-transition/transform-02",
+    "lib/motion-transition/transform-03",
+    "lib/motion-transition/transform-04",
+    "lib/motion-transition/warp-01",
+    "lib/motion-transition/warp-02",
+    "lib/motion-transition/warp-03",
+    "lib/motion-transition/warp-04",
+    "lib/motion-transition/zoom-in-01",
+    "lib/motion-transition/zoom-in-02",
+    "lib/motion-transition/zoom-in-03",
+    "lib/motion-transition/zoom-in-04",
+    "lib/motion-transition/zoom-out-01",
+    "lib/motion-transition/zoom-out-02",
+    "lib/motion-transition/zoom-out-03",
+    "lib/motion-transition/zoom-out-04",
+  ],
+  "motion-ui": [
+    "lib/motion-ui/blip-01",
+    "lib/motion-ui/blip-02",
+    "lib/motion-ui/blip-03",
+    "lib/motion-ui/blip-04",
+    "lib/motion-ui/click-ui-01",
+    "lib/motion-ui/click-ui-02",
+    "lib/motion-ui/click-ui-03",
+    "lib/motion-ui/click-ui-04",
+    "lib/motion-ui/counter-01",
+    "lib/motion-ui/counter-02",
+    "lib/motion-ui/counter-03",
+    "lib/motion-ui/counter-04",
+    "lib/motion-ui/data-01",
+    "lib/motion-ui/data-02",
+    "lib/motion-ui/data-03",
+    "lib/motion-ui/data-04",
+    "lib/motion-ui/key-01",
+    "lib/motion-ui/key-02",
+    "lib/motion-ui/key-03",
+    "lib/motion-ui/key-04",
+    "lib/motion-ui/notify-01",
+    "lib/motion-ui/notify-02",
+    "lib/motion-ui/notify-03",
+    "lib/motion-ui/notify-04",
+    "lib/motion-ui/scan-01",
+    "lib/motion-ui/scan-02",
+    "lib/motion-ui/scan-03",
+    "lib/motion-ui/scan-04",
+    "lib/motion-ui/tap-01",
+    "lib/motion-ui/tap-02",
+    "lib/motion-ui/tap-03",
+    "lib/motion-ui/tap-04",
+    "lib/motion-ui/tick-01",
+    "lib/motion-ui/tick-02",
+    "lib/motion-ui/tick-03",
+    "lib/motion-ui/tick-04",
+    "lib/motion-ui/toggle-01",
+    "lib/motion-ui/toggle-02",
+    "lib/motion-ui/toggle-03",
+    "lib/motion-ui/toggle-04",
+  ],
+  "motion-whoosh": [
+    "lib/motion-whoosh/fly-by-01",
+    "lib/motion-whoosh/fly-by-02",
+    "lib/motion-whoosh/fly-by-03",
+    "lib/motion-whoosh/fly-by-04",
+    "lib/motion-whoosh/swipe-01",
+    "lib/motion-whoosh/swipe-02",
+    "lib/motion-whoosh/swipe-03",
+    "lib/motion-whoosh/swipe-04",
+    "lib/motion-whoosh/swish-01",
+    "lib/motion-whoosh/swish-02",
+    "lib/motion-whoosh/swish-03",
+    "lib/motion-whoosh/swish-04",
+    "lib/motion-whoosh/whoosh-01",
+    "lib/motion-whoosh/whoosh-02",
+    "lib/motion-whoosh/whoosh-03",
+    "lib/motion-whoosh/whoosh-04",
+    "lib/motion-whoosh/whoosh-airy-01",
+    "lib/motion-whoosh/whoosh-airy-02",
+    "lib/motion-whoosh/whoosh-airy-03",
+    "lib/motion-whoosh/whoosh-airy-04",
+    "lib/motion-whoosh/whoosh-fast-01",
+    "lib/motion-whoosh/whoosh-fast-02",
+    "lib/motion-whoosh/whoosh-fast-03",
+    "lib/motion-whoosh/whoosh-fast-04",
+    "lib/motion-whoosh/whoosh-heavy-01",
+    "lib/motion-whoosh/whoosh-heavy-02",
+    "lib/motion-whoosh/whoosh-heavy-03",
+    "lib/motion-whoosh/whoosh-heavy-04",
+    "lib/motion-whoosh/whoosh-reverse-01",
+    "lib/motion-whoosh/whoosh-reverse-02",
+    "lib/motion-whoosh/whoosh-reverse-03",
+    "lib/motion-whoosh/whoosh-reverse-04",
   ],
   "ui-click": [
     "lib/ui-click/click-01",

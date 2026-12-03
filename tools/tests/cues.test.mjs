@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { cuesIn, findSentence, findWord, sceneTimeline } from "../lib/cues.mjs";
+import { cuesIn, findSentence, findWord, sceneTimeline, scenePitfalls } from "../lib/cues.mjs";
 import { ROOT, TOOL_STAGE, toolPath } from "../lib/paths.mjs";
 import { COMMANDS, helpMarkdown, keepLine, suggest } from "../../es.mjs";
 
@@ -104,5 +104,25 @@ describe("es command table", () => {
     assert.ok(suggest("ad-chek").includes("ad-check"));
     assert.ok(suggest("lint-scen").includes("lint-scene"));
     assert.deepEqual(suggest("qqqqqqqq"), []);
+  });
+});
+
+describe("scene pitfalls", () => {
+  it("flags EffectComposer and SplatMesh used directly, not the kit wrappers", () => {
+    const bad = 'import React from "react";\nimport { Bloom, EffectComposer } from "@react-three/postprocessing";\nconst m = new SplatMesh({ url });\n';
+    const p = scenePitfalls(bad);
+    assert.equal(p.length, 2);
+    assert.equal(p[0].line, 2);
+    assert.match(p[0].msg, /<Effects>/);
+    assert.match(p[1].msg, /<Splats>/);
+  });
+  it("flags splats built inline (rebuilt every frame), not ones built once", () => {
+    assert.equal(scenePitfalls("<Splats splats={galaxySplats({ count: 9000 })} />").length, 1);
+    assert.deepEqual(scenePitfalls("const g = useMemo(() => galaxySplats({ count: 9000 }), []);\n<Splats splats={g} />"), []);
+  });
+  it("passes scenes that use the kit wrappers", () => {
+    const ok =
+      'import { Bloom } from "@react-three/postprocessing";\nimport { Effects } from "@kit/three/Effects";\nimport { Splats } from "@kit/three/Splats";\n';
+    assert.deepEqual(scenePitfalls(ok), []);
   });
 });

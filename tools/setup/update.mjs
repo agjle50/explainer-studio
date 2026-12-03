@@ -12,12 +12,14 @@
 // Safety: refuses when the framework has uncommitted changes (commit or stash first, nothing is overwritten); never
 // merges or rebases unless you pass --rebase. Every step it runs is printed.
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { die, parseArgs, projectRegistry, run } from "../lib/lib.mjs";
 import { ROOT } from "../lib/remotion.mjs";
 import { toolPath } from "../lib/paths.mjs";
 
 const a = parseArgs();
+export const UPDATE_CACHE = path.join(os.homedir(), ".explainer-studio", "update-check.json");
 const git = (...args) => run("git", args, { capture: true, allowFail: true, cwd: ROOT });
 const out = (r) => (r.stdout ?? "").trim();
 if (git("rev-parse", "--is-inside-work-tree").status !== 0) die("this framework folder is not a git clone");
@@ -36,11 +38,23 @@ const behind = Number(out(git("rev-list", "--count", "HEAD..@{u}")) || 0);
 const ahead = Number(out(git("rev-list", "--count", "@{u}..HEAD")) || 0);
 const version = fs.readFileSync(path.join(ROOT, "VERSION"), "utf8").trim();
 if (a.check) {
-  console.log(JSON.stringify({ version, behind, ahead, offline: fetched.status !== 0 }));
+  const res = { version, behind, ahead, offline: fetched.status !== 0, checked: new Date().toISOString() };
+  // es reads this cache to print its once-a-day "update available" line without waiting on the network
+  try {
+    if (!res.offline) fs.writeFileSync(UPDATE_CACHE, JSON.stringify(res));
+  } catch {
+    /* best effort */
+  }
+  console.log(JSON.stringify(res));
   process.exit(0);
 }
 if (fetched.status !== 0) die("couldn't reach the remote (offline?)");
 if (behind === 0) {
+  try {
+    fs.writeFileSync(UPDATE_CACHE, JSON.stringify({ version, behind: 0, ahead, offline: false, checked: new Date().toISOString() }));
+  } catch {
+    /* best effort */
+  }
   console.log(`✔ up to date (v${version})${ahead ? ` · ${ahead} local commit(s) not pushed yet` : ""}`);
   process.exit(0);
 }
@@ -78,7 +92,24 @@ const steps = [];
 if (touched(/^audio\/requirements|^tools\/setup\.mjs$|^audio\/ambience\.py$/))
   steps.push(["setup (audio env, models, ambience)", ["node", [toolPath("setup.mjs"), "--no-vendor"]]]);
 else if (touched(/^skill\//)) steps.push(["skill", ["node", [toolPath("setup.mjs"), "--skill"]]]);
+// the motion sound pack is generated, not stored: regenerate it when its synthesiser or presets changed
+if (touched(/^audio\/sfxkit\.py$|^audio\/sfx_presets\.py$/))
+  steps.push([
+    "motion sound pack",
+    [
+      path.join(ROOT, "audio", ".venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python"),
+      [path.join(ROOT, "audio", "sfxkit.py"), "pack", "motion"],
+    ],
+  ]);
 if (touched(/^showcase\/studio\/package(-lock)?\.json$/)) steps.push(["showcase packages", ["npm", ["ci", "--prefix", path.join(ROOT, "showcase", "studio")]]]);
+// the jobs pane: Claude Code runs an installed copy, so refresh it when its folder changed (and Claude Code is here)
+if (touched(/^addons\/claude-jobs-panel\/|^\.claude-plugin\//)) {
+  const has = run("claude", ["plugin", "list"], { capture: true, allowFail: true, timeout: 30000 });
+  if (has.status === 0 && /explainer-jobs@explainer-studio/.test(has.stdout ?? "")) {
+    steps.push(["jobs pane source", ["claude", ["plugin", "marketplace", "update", "explainer-studio"]]]);
+    steps.push(["jobs pane (Claude Code plugin; restart Claude Code to load it)", ["claude", ["plugin", "update", "explainer-jobs@explainer-studio"]]]);
+  }
+}
 if (touched(/^vendor\.json$/)) steps.push(["vendor toolkits", ["node", [toolPath("setup.mjs")]]]);
 for (const [label, [cmd, args]] of steps) {
   console.log(`▶ ${label}`);
@@ -105,6 +136,12 @@ const log = out(git("diff", "--unified=0", before, after, "--", "docs/maintain/C
   .map((l) => l.slice(1))
   .join("\n");
 const newVersion = fs.readFileSync(path.join(ROOT, "VERSION"), "utf8").trim();
+// up to date now: clear the waiting count so es stops showing its "update available" line
+try {
+  fs.writeFileSync(UPDATE_CACHE, JSON.stringify({ version: newVersion, behind: 0, ahead: 0, offline: false, checked: new Date().toISOString() }));
+} catch {
+  /* best effort */
+}
 console.log(`\n${ok ? "✔" : "✖"} updated v${version} → v${newVersion} (${changed.length} files)${ok ? "" : ": framework check failed, see above"}`);
 if (log) console.log(`\nWhat's new:\n${log}`);
 process.exit(ok ? 0 : 1);

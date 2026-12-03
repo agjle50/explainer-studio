@@ -17,7 +17,8 @@ Run `node tools/setup/doctor.mjs --json` (small output). If anything **required*
 in one line each, and ask once: "Want me to install these now? It takes about N minutes." On yes, run
 `node tools/setup/doctor.mjs --install` in the background (it uses winget / brew / apt for system tools, then
 `tools/setup/setup.mjs`: audio environment, voice models with checksums, ambience beds, the skill). Carry on with step 2
-while it runs; report when it's done. Optional pieces (the natural Chatterbox voice, ~4 GB) are offered, never forced.
+while it runs; report when it's done. Optional pieces (the natural Chatterbox voice, ~4 GB; Manim with LaTeX for
+maths explainers, ~180 MB, `es setup --manim`) are offered when a project needs them, never forced.
 
 ## 2. Say what this is (short)
 - "I can make narrated, animated explainer videos and full courses with you, from a topic or your notes:
@@ -37,12 +38,17 @@ while it runs; report when it's done. Optional pieces (the natural Chatterbox vo
   Everything carries over in the project's STATUS file."
 
 ## 4. What I need from you
-Ask these together, with defaults so they can just say "defaults":
+Ask these together, with defaults so they can just say "defaults". They set up the machine and the first project;
+the full questionnaire for each project follows in step 5 (`docs/reference/templates/project-brief.md`):
 1. Topic, or the notes / course material to turn into videos (a folder path is fine).
 2. Who it's for and how deep: maximum (every concept explained fully, default for courses) or focused.
 3. Length: one video, or a series (we'll plan the series map first). Typical: 10–30 min each, Shorts optional.
 4. Style: flat space, detailed (default, recommended), or another from the menu (`docs/guide/STYLES.md`).
-5. Voice: the natural voice (Chatterbox) or the fast one (Kokoro). We'll audition both.
+5. Voice: **no default**. Which engines may we try: the local ones (free) and/or ElevenLabs (paid voices,
+   [SOUND](SOUND.md#elevenlabs-voices))? For ElevenLabs ask: is the ElevenLabs connector installed in your Claude (or
+   other agent app)? If not, add it from the app's connectors settings. Do you have an API key, and are you on the free
+   or a paid plan? (Free: non-commercial, credit ElevenLabs; check their terms.) The voice itself is designed together,
+   by ear, in the voice interview ([VOICE-DESIGN](VOICE-DESIGN.md)) before anything is voiced.
 6. **Where your projects should live** (each video series is a folder with its scripts, voice, renders):
    - **Inside the framework** (`<framework>/projects/`): one folder for everything, simplest to find and back up.
      Git-ignored, so it's never pushed with the framework and updates never touch it.
@@ -50,10 +56,12 @@ Ask these together, with defaults so they can just say "defaults":
      its own git repo, and you can move or share projects separately. Recommended if you'll version or share
      projects.
 
-   Record the answer: `node tools/setup/config.mjs --projects inside` or `node tools/setup/config.mjs --projects "<folder>"`.
+   Record the answer: `es config --projects inside` or `es config --projects "<folder>"`.
    (Same rules as step 0 for the folder: short, not cloud-synced.)
 
 ## 5. Finish
-Run `node tools/setup/doctor.mjs --onboarded` (so this doesn't repeat), then start: `tools/setup/new-project.mjs "<Name>"` (goes
-into the projects folder), the project's `STATUS.md`, and the WORKFLOW checkpoint 1 (plan). If the machine is slow
-(doctor flags RAM / cores), run `tools/setup/benchmark.mjs` once so renders use the right concurrency.
+Run `es doctor --onboarded` (so this doesn't repeat), then the **project brief** (`docs/reference/templates/project-brief.md`:
+every unclear answer gets a follow-up, never a guess), then `es new "<Name>"` (into the projects folder;
+`--non-commercial` only if the brief says so), the project's `STATUS.md`, the tool plan (`docs/guide/TOOLS.md`) and
+the WORKFLOW checkpoint 1 (plan). If the machine is slow (doctor flags RAM / cores), run
+`es benchmark --project showcase/studio --comp Style-Breakdown --frames 40-87` once so renders use the right concurrency.

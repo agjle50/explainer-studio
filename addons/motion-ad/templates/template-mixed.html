@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ad (2D + 3D)</title>
+    <style>
+      @font-face {
+        font-family: UI;
+        src: url("fonts/Inter-Variable.ttf");
+        font-weight: 100 900;
+      }
+      html,
+      body {
+        margin: 0;
+        background: #000;
+        height: 100%;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      canvas {
+        width: min(100vw, calc(100vh * 16 / 9));
+        aspect-ratio: 16/9;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script src="gl3d.js"></script>
+    <script>
+      // 2D + 3D in one shot (gl3d.js + a flat 2D layer). A flat 2D dot at dead centre morphs into a card; at SWAP the
+      // 2D card is pixel-matched to the 3D card's projection and hands over to it (match on shape: no dissolve, no
+      // cut), then one continuous camera pushes in and orbits one way while the artwork extrudes out of the card. A flat
+      // 2D badge then lands on top of the moving 3D: both looks in one frame. Render with --gpu.
+      // Page contract: renderAt(t), TOTAL, ready, EVENTS, ?t=, ?scale=. Beat times live in BEATS (one line to re-time).
+      const BEATS = { dot: 0.15, morph: 1.1, swap: 2.2, art: 2.6, badge: 5.4 },
+        END = 8,
+        W = 1920,
+        H = 1080,
+        q = new URLSearchParams(location.search),
+        SCALE = parseFloat(q.get("scale") || "1");
+      window.EVENTS = Object.entries(BEATS).map(([name, t]) => ({ name, t }));
+      const cv = document.getElementById("c");
+      cv.width = W * SCALE;
+      cv.height = H * SCALE;
+      const MAIN = cv.getContext("2d");
+      let ctx = MAIN;
+      const mk = () => {
+        const c = document.createElement("canvas");
+        c.width = cv.width;
+        c.height = cv.height;
+        return c;
+      };
+      const BG = mk(),
+        TMP = mk(),
+        ACC = mk(),
+        S3 = GL3D.create(W * SCALE, H * SCALE);
+      const clamp01 = (v) => Math.max(0, Math.min(1, v)),
+        lerp = (a, b, k) => a + (b - a) * k,
+        prog = (t, a, b) => clamp01((t - a) / (b - a));
+      const outExpo = (k) => ((k = clamp01(k)) >= 1 ? 1 : 1 - Math.pow(2, -10 * k)),
+        inOutCubic = (k) => {
+          k = clamp01(k);
+          return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        },
+        backOut = (k) => {
+          k = clamp01(k);
+          const c = 1.4;
+          return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2);
+        };
+      const sine = (k) => 0.5 - 0.5 * Math.cos(Math.PI * clamp01(k));
+      const TS = 2; // texture supersampling
+      function panel(w, h, pad, draw) {
+        // a 2D-canvas texture; call .redraw(args) whenever its content changes (identical args are skipped)
+        const c = document.createElement("canvas");
+        c.width = (w + pad * 2) * TS;
+        c.height = (h + pad * 2) * TS;
+        const p = { c, w: w + pad * 2, h: h + pad * 2, tex: null, key: null };
+        p.redraw = (...a) => {
+          const key = JSON.stringify(a);
+          if (key === p.key && p.tex) return p;
+          p.key = key;
+          const g = c.getContext("2d");
+          g.setTransform(1, 0, 0, 1, 0, 0);
+          g.clearRect(0, 0, c.width, c.height);
+          g.setTransform(TS, 0, 0, TS, pad * TS, pad * TS);
+          const keep = ctx;
+          ctx = g;
+          draw(...a);
+          ctx = keep;
+          if (p.tex) p.tex.update();
+          else p.tex = S3.texture(c);
+          return p;
+        };
+        return p;
+      }
+      const CARD = { w: 540, h: 760, r: 30, fill: "#121212" },
+        BGCOL = "#060709",
+        BRAND = "#1FE39A",
+        FOV = 34;
+      const T = {};
+      function cardShape(g, x, y, w, h, r, fill, k = 1) {
+        // the same card in 2D and 3D: identical shadow and fill, so the handover is invisible
+        g.save();
+        g.shadowColor = `rgba(0,0,0,${0.55 * k})`;
+        g.shadowBlur = 60 * k;
+        g.shadowOffsetY = 24 * k;
+        g.beginPath();
+        g.roundRect(x, y, w, h, r);
+        g.fillStyle = fill;
+        g.fill();
+        g.restore();
+      }
+      function build() {
+        T.card = panel(CARD.w, CARD.h, 60, (textA) => {
+          cardShape(ctx, 0, 0, CARD.w, CARD.h, CARD.r, CARD.fill);
+          ctx.globalAlpha = textA;
+          ctx.font = "800 54px UI, system-ui, sans-serif";
+          ctx.fillStyle = "#fff";
+          ctx.textAlign = "center";
+          ctx.fillText("Your product", CARD.w / 2, 640);
+          ctx.globalAlpha = 1;
+        }).redraw(0);
+        T.art = panel(460, 460, 0, () => {
+          const g = ctx.createLinearGradient(0, 0, 460, 460);
+          g.addColorStop(0, BRAND);
+          g.addColorStop(1, "#4E3BFF");
+          ctx.beginPath();
+          ctx.roundRect(0, 0, 460, 460, 20);
+          ctx.fillStyle = g;
+          ctx.fill();
+        }).redraw();
+      }
+      // ---- camera: at SWAP it looks straight at the card from D0, so the card's projection is a known rectangle ----
+      const D0 = 2200,
+        pxPerUnit = (D) => H / 2 / (D * Math.tan(((FOV / 2) * Math.PI) / 180)); // output px per world unit at distance D
+      function camera(t) {
+        // one continuous camera: a slow push that never stops, plus an orbit that eases in after the swap and only turns one way
+        const k = prog(t, BEATS.swap, END),
+          D = D0 * Math.exp(-0.35 * k - 0.03 * prog(t, 0, BEATS.swap)),
+          th = 0.42 * sine(k) * k;
+        return {
+          eye: [D * Math.sin(th), 90 * Math.sin(th), D * Math.cos(th)],
+          target: [0, 0, 0],
+          fov: FOV,
+          focus: D,
+          aperture: 0.3,
+          fog: { near: 2600, far: 7000, color: [0.024, 0.03, 0.035] },
+        };
+      }
+      function scene(t) {
+        const a = inOutCubic(prog(t, BEATS.art, BEATS.art + 1.4)); // the artwork extrudes out of the card's face
+        return [
+          { tex: T.card.tex, w: T.card.w, h: T.card.h, pos: [0, 0, 0] },
+          { tex: T.art.tex, w: T.art.w, h: T.art.h, pos: [0, lerp(60, 80, a), lerp(-12, 46, a)], bias: 8 },
+        ];
+      }
+      // ---- the flat 2D layer: before SWAP it IS the picture; after it, flat graphics drawn over the 3D ----
+      function flat(g, t) {
+        const s = SCALE,
+          cx = (W / 2) * s,
+          cy = (H / 2) * s;
+        if (t < BEATS.swap) {
+          // a dot pops in at the crosshair, keeps growing, then morphs into the card exactly as the 3D camera will see it
+          const camD = D0 * Math.exp(-0.03 * prog(t, 0, BEATS.swap)),
+            u = pxPerUnit(camD) * s;
+          const pop = backOut(prog(t, BEATS.dot, BEATS.dot + 0.45)),
+            m = inOutCubic(prog(t, BEATS.morph, BEATS.swap)),
+            dot = (70 + 40 * prog(t, BEATS.dot, BEATS.morph)) * s * pop;
+          const w = lerp(dot, CARD.w * u, m),
+            h = lerp(dot, CARD.h * u, m),
+            r = lerp(dot / 2, CARD.r * u, m);
+          const col = m < 1 ? mix(BRAND, CARD.fill, m) : CARD.fill;
+          cardShape(g, cx - w / 2, cy - h / 2, w, h, Math.min(r, w / 2, h / 2), col, m * u);
+          return;
+        }
+        // after the swap: a flat 2D badge lands on the moving 3D card (both looks in one shot)
+        const b = backOut(prog(t, BEATS.badge, BEATS.badge + 0.5)),
+          R = 54 * s * b,
+          bx = cx,
+          by = cy - 150 * s;
+        if (R <= 0) return;
+        g.beginPath();
+        g.arc(bx, by, R, 0, Math.PI * 2);
+        g.fillStyle = BRAND;
+        g.fill();
+        g.lineWidth = 9 * s * b;
+        g.lineCap = g.lineJoin = "round";
+        g.strokeStyle = "#06120c";
+        g.beginPath();
+        g.moveTo(bx - 22 * s * b, by + 2 * s * b);
+        g.lineTo(bx - 6 * s * b, by + 18 * s * b);
+        g.lineTo(bx + 24 * s * b, by - 16 * s * b);
+        g.stroke();
+      }
+      function mix(a, b, k) {
+        const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+        const [x, y] = [p(a), p(b)];
+        return `rgb(${x.map((v, i) => Math.round(lerp(v, y[i], k))).join(",")})`;
+      }
+      const SUB = 12,
+        SHUTTER = 0.5 / 60; // 12 sub-frames over a 180-degree shutter (5 shows ghost copies on fast moves)
+      let built = false;
+      function render(t) {
+        if (!built) {
+          build();
+          built = true;
+        }
+        ctx = BG.getContext("2d");
+        ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+        ctx.fillStyle = BGCOL;
+        ctx.fillRect(0, 0, W, H);
+        const A = ACC.getContext("2d");
+        A.setTransform(1, 0, 0, 1, 0, 0);
+        A.globalAlpha = 1;
+        A.clearRect(0, 0, ACC.width, ACC.height);
+        T.card.redraw(Math.round(20 * inOutCubic(prog(t, BEATS.swap + 0.2, BEATS.swap + 0.9))) / 20); // the title writes on after the handover
+        for (let i = 0; i < SUB; i++) {
+          const ts = Math.max(0, Math.min(END, t + (i / (SUB - 1) - 0.5) * SHUTTER)),
+            cam = camera(ts);
+          ctx = TMP.getContext("2d");
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.globalAlpha = 1;
+          ctx.drawImage(BG, 0, 0);
+          if (ts >= BEATS.swap) ctx.drawImage(S3.render(scene(ts, cam), cam), 0, 0);
+          A.globalAlpha = 1 / (i + 1);
+          A.drawImage(TMP, 0, 0);
+        }
+        ctx = MAIN;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalAlpha = 1;
+        ctx.drawImage(ACC, 0, 0);
+        flat(MAIN, t);
+      }
+      window.TOTAL = END;
+      window.renderAt = (t) => render(t);
+      window.ready = document.fonts
+        .load("800 54px UI, system-ui, sans-serif")
+        .catch(() => {})
+        .then(() => {
+          if (q.has("t")) render(parseFloat(q.get("t")));
+          else
+            (function tick(n) {
+              render((n / 1000) % END);
+              requestAnimationFrame(tick);
+            })(0);
+          return true;
+        });
+    </script>
+  </body>
+</html>

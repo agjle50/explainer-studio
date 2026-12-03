@@ -29,7 +29,7 @@ export const COMMANDS = {
   doctor: ["setup", T("setup", "doctor"), "is this machine ready? (toolchain, disk, projects, updates)", null, "full"],
   setup: ["setup", T("setup", "setup"), "install / repair everything (audio venv, models, assets, skill); safe to re-run", null, "brief"],
   config: ["setup", T("setup", "config"), "where projects live; --register a project; --forget-missing", null, "full"],
-  new: ["setup", T("setup", "new-project"), 'make a project: es new "Name" --packs networking', null, "brief"],
+  new: ["setup", T("setup", "new-project"), 'make a project: es new "Name" --packs networking [--non-commercial]', null, "brief"],
   update: ["setup", T("setup", "update"), "pull framework updates and redo only the setup they need", null, "brief"],
   resolve: ["setup", T("setup", "resolve"), "finish a merge/rebase: settles generated files, shows real conflicts", null, "full"],
   benchmark: ["setup", T("setup", "benchmark"), "measure render speed per concurrency, save machine.json", "studio", "brief"],
@@ -38,11 +38,21 @@ export const COMMANDS = {
   "course-size": ["write", T("write", "course-size"), "size a text course: minutes per section at full depth", null, "full"],
   stubs: ["write", T("write", "scene-stubs"), "script → scene files with every cue wired", "studio", "brief"],
   "lint-scene": ["write", T("write", "lint-scene"), "check every cue phrase, scene id and bed against the narration (no render)", "studio", "full"],
+  "voice-lab": [
+    "voice",
+    "audio/voice_lab.py",
+    "design the voice with the user: es voice-lab knobs | phrases | engines | try | add | list | save",
+    null,
+    "full",
+  ],
   voice: ["voice", "audio/tts.py", "voice a script: es voice scripts/V01.md --out audio/V01 --profile voice.json", null, "brief"],
   words: ["voice", "audio/words.py", "word timings + word-exact subtitles + voice check for a voiced folder", null, "brief"],
   revoice: ["voice", "audio/revoice.py", "re-voice only the sentences the recogniser misheard", null, "brief"],
   music: ["voice", "audio/music.py", "compose a music bed: --cue curiosity --seconds 1046 --out <dir>", null, "brief"],
   "sync-narration": ["voice", T("voice", "sync-narration"), "bring narration.wav + manifest into the project", "studio", "brief"],
+  analyze: ["voice", "audio/analyze.py", "audio in numbers (librosa): es analyze beats|voice|sfx <file> [--fps 24]", null, "brief"],
+  beats: ["voice", "audio/analyze.py", "a music bed's tempo, beats, downbeats and onsets as video frames: es beats music.wav [--fps 24]", null, "brief"],
+  sfx: ["build", "audio/sfxkit.py", "make studio-grade sound effects: es sfx list | make <preset> | recipe | measure | look | pack", null, "brief"],
   "sync-assets": ["build", T("build", "sync-assets"), "copy shared SFX / textures / fonts into the project", "studio", "brief"],
   cues: ["build", T("build", "cues"), "a scene's sentences and frames, compactly (--words for word frames)", "studio", "full"],
   find: ["build", T("build", "find"), "a kit / pack component: file, props, one-line purpose", null, "full"],
@@ -58,24 +68,46 @@ export const COMMANDS = {
   preview: ["render", T("render", "preview"), "voice-ready → phone-ready preview (+ sheet, QA, phone copy)", "studio", "brief"],
   render: ["render", T("render", "render"), "chunked, resumable render (--preview | --final, --scenes)", "studio", "brief"],
   queue: ["render", T("render", "queue"), "overnight queue that survives crashes and reboots", null, "full"],
-  jobs: ["render", T("render", "jobs"), "progress of running / recent long jobs", null, "full"],
+  jobs: ["render", T("render", "jobs-watch"), "live progress bars of every running job (es jobs list: a snapshot)", null, "full"],
   publish: ["publish", T("publish", "publish"), "upload kit: description, chapters, credits, checklist", "dir", "brief"],
   chapters: ["publish", T("publish", "chapters"), "YouTube chapters from the manifest + script", null, "full"],
   next: ["maintain", T("maintain", "next"), "where the project stands and the exact next command", "dir", "full"],
-  audit: ["maintain", T("maintain", "audit"), "the whole health audit in one command (--smoke: + renders)", null, "full"],
+  audit: [
+    "maintain",
+    T("maintain", "audit"),
+    "the full health audit, every time: security, software, tests real, renders, performance, usage, updates",
+    null,
+    "full",
+  ],
   check: ["maintain", T("maintain", "check"), "framework self-check (types, lint, tests, docs, format, pins)", "studio", "brief"],
   smoke: ["maintain", T("maintain", "smoke"), "render first/middle/last frame of every composition", "studio", "brief"],
   test: ["maintain", T("maintain", "test"), "unit tests (kit, tools, audio)", null, "brief"],
+  "test-guard": ["maintain", T("maintain", "test-guard"), "are the tests real? (--mutate: break code on purpose, tests must fail)", null, "full"],
   "lint-docs": ["maintain", T("maintain", "lint-docs"), "every doc link and file reference resolves", null, "brief"],
   "lint-kit": ["maintain", T("maintain", "lint-kit"), "kit checks tsc can't do (hook deps, non-determinism)", null, "brief"],
   changes: ["maintain", T("maintain", "changes"), 'record a change: es changes add "Title" "what and why"', null, "full"],
   context: ["maintain", T("maintain", "context-pack"), "regenerate the project's CONTEXT.md (one-page start)", "dir", "brief"],
+  // Manim (addons/manim: math and diagram animation in Python, LaTeX from TinyTeX; read its GUIDE.md)
+  manim: [
+    "build",
+    "addons/manim/scripts/render.py",
+    "render a Manim scene to a clip for the video: es manim scene.py Scene --out clip.mp4 [--alpha] [--cues manifest.json --scene id]",
+    null,
+    "brief",
+  ],
   // motion ads (addons/motion-ad: short 8–20 s brand / app / product ads on their own HTML-canvas engine; read its GUIDE.md)
   "ad-check": ["motion-ad", AD("check.mjs"), "check an ad page without rendering: page contract, missing files, pinned libraries", null, "full"],
-  "ad-new": ["motion-ad", AD("new.mjs"), 'start an ad folder: es ad-new "<folder>" --type 3d|2d (template + engine + storyboard)', null, "full"],
+  "ad-new": ["motion-ad", AD("new.mjs"), 'start an ad folder: es ad-new "<folder>" --type 3d|2d|mixed (template + engine + storyboard)', null, "full"],
   "ad-stills": ["motion-ad", AD("render.mjs"), "stills from an ad page: es ad-stills index.html out 0.5 1.2 [--gpu]", null, "full"],
-  "ad-render": ["motion-ad", AD("render.mjs"), 'render an ad: es ad-render index.html "Ad - 4K.mp4" --fps 25 --scale 2 [--gpu]', null, "brief"],
+  "ad-render": ["motion-ad", AD("render.mjs"), 'render an ad: es ad-render index.html "Ad.mp4" [--res 1080|4k] [--fps 25] [--gpu]', null, "brief"],
   "ad-sheet": ["motion-ad", AD("contact_sheet.py"), "tile an ad's stills into one labelled review sheet: es ad-sheet out sheet.jpg", null, "full"],
+  "ad-lint": [
+    "motion-ad",
+    AD("lint_motion.py"),
+    "check an ad's motion: stillness, centre, cross dissolves, cuts, fades: es ad-lint index.html [--gpu]",
+    null,
+    "brief",
+  ],
   "ad-mix": ["motion-ad", AD("mix.py"), "place sound effects on the ad's beats and check the sync", null, "brief"],
   "ad-sfx": ["motion-ad", AD("synth_sfx.py"), "build a small free sound kit: es ad-sfx sounds/", null, "brief"],
   "ad-key": ["motion-ad", AD("key.py"), "cut an illustration out of its background", null, "full"],
@@ -183,7 +215,66 @@ function python(file = "") {
   return fs.existsSync(venv) ? venv : process.platform === "win32" ? "python" : "python3";
 }
 
+// Every command that runs longer than BAR_AFTER_MS gets a progress bar (es jobs, the Claude pane). The command's tool
+// joins the same job through EXPLAINER_JOB: tools that report progress (render, preview, voice, ad render, audit)
+// fill it with real numbers; for the rest es shows "working" and the time so far. Quick commands never show up.
+const BAR_AFTER_MS = 1500;
+const NO_BAR = new Set(["jobs"]); // the live view itself
+const since = (ms) => {
+  const s = Math.round(ms / 1000);
+  return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`;
+};
+function trackCommand(name) {
+  if (NO_BAR.has(name) || process.env.EXPLAINER_JOB) return { env: process.env, end: async () => {} }; // nested: the outer job shows it
+  const id = `es-${name}-${Date.now().toString(36)}`;
+  const t0 = Date.now();
+  let mod = null;
+  let handle = null;
+  let ticker = null;
+  const load = async () => (mod ??= await import("./tools/render/jobs.mjs"));
+  const timer = setTimeout(async () => {
+    try {
+      const m = await load();
+      if (m.jobExists(id)) return; // the tool made its own entry and reports real progress
+      const p = findProject();
+      handle = m.startJob({ id, name: `es ${name}`, project: p ? path.basename(p.dir) : undefined });
+      handle.update({ step: name, detail: `working · ${since(Date.now() - t0)}` });
+      ticker = setInterval(() => {
+        const e = m.readJob(id);
+        // once the tool reports its own progress, leave the entry to it
+        if (!e || e.percent != null || e.step !== name) return clearInterval(ticker);
+        handle.update({ detail: `working · ${since(Date.now() - t0)}` });
+      }, 1000);
+      ticker.unref();
+    } catch {
+      /* progress is best effort */
+    }
+  }, BAR_AFTER_MS);
+  timer.unref();
+  return {
+    env: { ...process.env, EXPLAINER_JOB: id, EXPLAINER_JOB_PID: String(process.pid) },
+    end: async (code) => {
+      clearTimeout(timer);
+      clearInterval(ticker);
+      try {
+        const m = await load();
+        if (handle) code === 0 ? handle.done(`took ${since(Date.now() - t0)}`) : handle.fail(`exited with ${code}`);
+        else m.finishJob(id, code === 0, code === 0 ? undefined : `exited with ${code}`);
+      } catch {
+        /* best effort */
+      }
+    },
+  };
+}
+
 async function runCommand(name, args) {
+  const track = trackCommand(name);
+  const code = await runTool(name, args, track.env);
+  await track.end(code);
+  return code;
+}
+
+async function runTool(name, args, env) {
   const c = COMMANDS[name];
   const verbose = args.includes("--verbose") || process.env.ES_VERBOSE === "1";
   args = args.filter((x) => x !== "--verbose");
@@ -193,11 +284,13 @@ async function runCommand(name, args) {
   }
   if (name === "ad-stills" && args[0] !== "stills") args = ["stills", ...args];
   if (name === "ad-render" && args[0] !== "video") args = ["video", ...args];
-  const file = path.join(ROOT, c[1]);
+  if (name === "beats") args = ["beats", ...args];
+  // es jobs = the live view; es jobs list | clear | --json = the snapshot tool
+  const file = path.join(ROOT, name === "jobs" && (["list", "clear"].includes(args[0]) || args.includes("--json")) ? T("render", "jobs") : c[1]);
   const [cmd, argv] = file.endsWith(".py") ? [python(file), ["-I", file, ...args]] : [process.execPath, [file, ...args]];
   const brief = c[4] === "brief" && !verbose && !args.includes("--json");
   if (!brief) {
-    const p = spawn(cmd, argv, { stdio: "inherit" });
+    const p = spawn(cmd, argv, { stdio: "inherit", env });
     return new Promise((res) => p.on("exit", (code) => res(code ?? 1)));
   }
   const logDir = path.join(os.homedir(), ".explainer-studio", "logs");
@@ -206,7 +299,7 @@ async function runCommand(name, args) {
   pruneOldest(logDir, 50);
   const log = fs.createWriteStream(logFile);
   const tail = [];
-  const p = spawn(cmd, argv, { stdio: ["inherit", "pipe", "pipe"] });
+  const p = spawn(cmd, argv, { stdio: ["inherit", "pipe", "pipe"], env });
   let buf = "";
   const onData = (d) => {
     log.write(d);
@@ -292,8 +385,52 @@ export function suggest(cmd) {
     .map((x) => x.n);
 }
 
+/**
+ * Once a day: say when the framework has updates waiting. Reads the cache tools/setup/update.mjs --check writes, so
+ * no command ever waits on the network; a stale cache (>24 h) is refreshed by a detached background check for the
+ * next run. The notice prints at most once a day. ES_NO_UPDATE_CHECK=1 turns it off (CI, scripts).
+ */
+export function updateNotice(now = Date.now()) {
+  if (process.env.ES_NO_UPDATE_CHECK === "1" || process.env.CI) return null;
+  const dir = path.join(os.homedir(), ".explainer-studio");
+  const cacheFile = path.join(dir, "update-check.json");
+  const shownFile = path.join(dir, "update-notified");
+  const DAY = 24 * 60 * 60 * 1000;
+  let cache = null;
+  try {
+    cache = JSON.parse(fs.readFileSync(cacheFile, "utf8"));
+  } catch {
+    /* never checked */
+  }
+  if (!cache || now - Date.parse(cache.checked) > DAY) {
+    try {
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(cacheFile, JSON.stringify({ ...(cache ?? {}), checked: new Date(now).toISOString() })); // one check a day, even offline
+      spawn(process.execPath, [path.join(ROOT, T("setup", "update")), "--check"], { detached: true, stdio: "ignore", windowsHide: true }).unref();
+    } catch {
+      /* best effort */
+    }
+  }
+  if (!cache?.behind) return null;
+  try {
+    if (now - fs.statSync(shownFile).mtimeMs < DAY) return null;
+  } catch {
+    /* not shown yet */
+  }
+  try {
+    fs.writeFileSync(shownFile, "");
+  } catch {
+    /* best effort */
+  }
+  return `↑ Explainer Studio has ${cache.behind} update(s) waiting (you have v${cache.version}): run  es update  (agents: tell the user, don't update on your own)`;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [cmd = "help", ...rest] = process.argv.slice(2);
+  if (!["update", "--version", "-v", "version"].includes(cmd) && !rest.includes("--json")) {
+    const note = updateNotice();
+    if (note) console.log(note);
+  }
   if (cmd === "help" || cmd === "--help" || cmd === "-h") help(rest[0]);
   else if (cmd === "--version" || cmd === "-v" || cmd === "version")
     console.log(`Explainer Studio ${fs.readFileSync(path.join(ROOT, "VERSION"), "utf8").trim()} · ${ROOT}`);

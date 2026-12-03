@@ -41,6 +41,25 @@ CHATTERBOX = {
 }
 
 
+QWEN3TTS = {
+    "repo": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",  # 2026-01-29; the two weights match the hub's published LFS sha256
+    "sha256": {
+        "config.json": "81aca2b6fac304944d8acf345272d8a9a727d5fc2e2e66b222ab4729340c7455",
+        "generation_config.json": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model.safetensors": "bc3c7e785eb961179c25450d1acff03f839e0002f2f3a5aeb67b5735c0fa2adb",
+        "preprocessor_config.json": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119",
+        "speech_tokenizer/config.json": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+        "speech_tokenizer/configuration.json": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd",
+        "speech_tokenizer/model.safetensors": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+        "speech_tokenizer/preprocessor_config.json": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb",
+        "tokenizer_config.json": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    },
+}
+
+
 def _sha256(f: Path) -> str:
     h = hashlib.sha256()
     with open(f, "rb") as fh:
@@ -106,15 +125,16 @@ def load(engine: str, voice: str | None, opt: dict):
             return m.generate(text, **kw).squeeze(0).cpu().numpy(), m.sr
 
         return gen
-    if engine in ("qwen3tts", "voxcpm") and os.environ.get("EXPLAINER_ALLOW_UNPINNED_MODELS") != "1":
+    if engine == "voxcpm" and os.environ.get("EXPLAINER_ALLOW_UNPINNED_MODELS") != "1":
         raise SystemExit(
-            f"{engine}: its model files are not revision/SHA-256 pinned yet (only chatterbox is, see SECURITY.md). "
+            f"{engine}: its model files are not revision/SHA-256 pinned yet (only chatterbox and qwen3tts are, see SECURITY.md). "
             "Pin them like CHATTERBOX, or set EXPLAINER_ALLOW_UNPINNED_MODELS=1 to accept loading unverified files."
         )
     if engine == "qwen3tts":
         from qwen_tts import Qwen3TTSModel
 
-        m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice", device_map="cpu", dtype=torch.float32)
+        # a local, hash-checked folder: qwen_tts then loads the speech tokenizer from it too and fetches nothing
+        m = Qwen3TTSModel.from_pretrained(str(verified_snapshot(QWEN3TTS)), device_map="cpu", dtype=torch.float32)
         style = opt.get("instruct", "Calm, warm, unhurried documentary narrator. Clear and engaging, natural rhythm.")
 
         def gen(text: str):

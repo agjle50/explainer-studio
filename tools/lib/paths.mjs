@@ -46,6 +46,7 @@ export const TOOL_STAGE = {
   "sync-assets": "build",
   "sync-narration": "voice",
   test: "maintain",
+  "test-guard": "maintain",
   update: "setup",
   "visual-qa": "look",
 };

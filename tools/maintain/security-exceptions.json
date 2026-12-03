@@ -1,0 +1,23 @@
+{
+  "_note": "Known advisories the user agreed to accept, each with the reason it can't reach us. es audit warns about them and fails again when the locked version changes, a watched package changes or has a newer release, or the review is over maxDays (default 90) old. Add one only with the user's agreement; never to make an audit pass. See SECURITY.md.",
+  "exceptions": [
+    {
+      "lock": "audio/engines/qwen3tts/requirements.lock",
+      "package": "transformers",
+      "version": "4.57.3",
+      "ids": ["PYSEC-2025-217", "PYSEC-2026-2288", "PYSEC-2026-2289", "PYSEC-2026-2290", "PYSEC-2026-3929", "PYSEC-2026-4174"],
+      "why": {
+        "PYSEC-2025-217": "X-CLIP checkpoint conversion script: never run",
+        "PYSEC-2026-2288": "Trainer._load_rng_state torch.load: no training, Trainer never imported by the worker",
+        "PYSEC-2026-2289": "malicious config.json (_attn_implementation_internal): the only config loaded is the SHA-256-pinned Qwen one",
+        "PYSEC-2026-2290": "LightGlue model loading / trust_remote_code: not that model, no remote code",
+        "PYSEC-2026-3929": "save_pretrained path traversal: the worker never saves a tokenizer or processor",
+        "PYSEC-2026-4174": "load_custom_generate fetches remote code: no custom_generate, hub offline during synthesis"
+      },
+      "reason": "qwen-tts 0.1.1 (the latest) pins transformers==4.57.3 and fails to load on transformers 5 (tested 2026-12-03: check_model_inputs, then missing config attributes). The worker loads only hash-checked Qwen files with the hub offline; every advisory needs a malicious model/config/checkpoint or a code path it never runs.",
+      "watch": [{ "package": "qwen-tts", "version": "0.1.1" }],
+      "reviewed": "2026-12-03",
+      "agreed": "the user, 2026-12-03"
+    }
+  ]
+}

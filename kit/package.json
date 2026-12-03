@@ -1,7 +1,7 @@
 {
   "name": "@explainer-studio/kit",
   "private": true,
-  "description": "Explainer Studio core kit. Not installed: projects import it through the @kit alias (kit/remotion-kit.cjs). These are the versions the kit is TESTED with — tools/setup/new-project.mjs installs exactly these, tools/maintain/check.mjs verifies a project matches.",
+  "description": "Explainer Studio core kit. Not installed: projects import it through the @kit alias (kit/remotion-kit.cjs). These are the versions the kit is TESTED with \u2014 tools/setup/new-project.mjs installs exactly these, tools/maintain/check.mjs verifies a project matches.",
   "license": "MIT",
   "peerDependencies": {
     "remotion": "4.0.547",
@@ -31,12 +31,19 @@
     "@remotion/gif": "4.0.547",
     "lucide-react": "1.82.0",
     "katex": "0.19.1",
-    "shiki": "4.6.0"
+    "shiki": "4.6.0",
+    "@react-three/postprocessing": "3.2.2",
+    "n8ao": "2.1.0",
+    "@sparkjsdev/spark": "2.4.0"
   },
   "devPeerDependencies": {
     "@types/three": "^0.187.0",
     "typescript": "^5.9.3"
   },
+  "nonCommercialPeers": {
+    "lygia": "1.4.1"
+  },
+  "nonCommercialWhy": "lygia (shader library) is Prosperity License 3.0: free for non-commercial use only. new-project.mjs installs it only with --non-commercial (the brief's commercial-status answer), and the shader loader refuses lygia includes unless remotion.config.ts passes nonCommercial: true.",
   "overrides": {
     "ws": "^8.23.1",
     "cross-spawn": "^7.1.2"

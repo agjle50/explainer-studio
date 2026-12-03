@@ -32,6 +32,14 @@ def eta_from(elapsed_s: float, fraction: float) -> float | None:
     return elapsed_s * (1 - fraction) / fraction if 0.01 <= fraction < 1 else None
 
 
+def _owner_pid() -> int:
+    """The process that owns a joined job (EXPLAINER_JOB_PID); a child that ends early must not look like the job dying."""
+    try:
+        return int(os.environ.get("EXPLAINER_JOB_PID", "")) or os.getpid()
+    except ValueError:
+        return os.getpid()
+
+
 class Job:
     def __init__(self, name: str, project: str | None = None):
         joined = os.environ.get("EXPLAINER_JOB")
@@ -47,12 +55,13 @@ class Job:
         if not self.entry:
             self.entry = {"id": self.id, "name": name, "project": project, "step": None, "stepIndex": None, "steps": None,
                           "percent": None, "detail": None, "etaSec": None, "started": _now(), "updated": _now(),
-                          "state": "running", "pid": os.getpid()}
+                          "state": "running", "pid": _owner_pid() if joined else os.getpid()}
         self.entry["state"] = "running"
         self._last = 0.0
         self._put(True)
         if self.owner:
             os.environ["EXPLAINER_JOB"] = self.id
+            os.environ["EXPLAINER_JOB_PID"] = str(os.getpid())
             atexit.register(lambda: self.entry["state"] == "running" and self.fail("ended early"))
 
     def _put(self, force: bool = False) -> None:

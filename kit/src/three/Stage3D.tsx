@@ -103,6 +103,8 @@ export type Stage3DProps = {
   msaa?: number;
   /** real shadow maps (for lights with castShadow, e.g. MapLights, SkyStudio) */
   shadows?: boolean;
+  /** ambient occlusion, see PostFX (scene units: the studio is ~1 unit = 1 cm, so radius ≈ 8–20) */
+  ao?: React.ComponentProps<typeof PostFX>["ao"];
 };
 
 /** Full-frame 3D stage: canvas + shot camera + studio lighting + post FX + overlay layer. */
@@ -119,6 +121,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({
   dof = false,
   tone = "agx",
   msaa = 4,
+  ao = false,
 }) => {
   const { width, height } = useVideoConfig();
   return (
@@ -134,7 +137,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({
         <ShotCamera shot={shot} />
         {lighting && <StudioLighting {...lighting} />}
         {children}
-        {fx && <PostFX width={width} height={height} bloom={bloom} vignette={vignette} grain={grain} dof={dof} tone={tone} msaa={msaa} />}
+        {fx && <PostFX width={width} height={height} bloom={bloom} vignette={vignette} grain={grain} dof={dof} tone={tone} msaa={msaa} ao={ao} />}
       </ThreeCanvas>
       {overlay}
     </AbsoluteFill>

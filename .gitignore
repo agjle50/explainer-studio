@@ -38,6 +38,9 @@ audio/engines/*/.venv/
 # Ambience beds are generated deterministically by audio/ambience.py (tools/setup.mjs runs it)
 assets/sfx/ambience/*.wav
 
+# The motion sound pack is generated deterministically by audio/sfxkit.py pack motion (setup runs it)
+assets/sfx/lib/motion-*/
+
 # Personal layer: your own rules and preferences, read by the skill, never pushed (template: local.example/)
 local/
 

@@ -43,6 +43,15 @@ a clear call to action) and a storyboard the user approves before anything is bu
 voiceover and music are optional. Start: [addons/motion-ad/README.md](../../addons/motion-ad/README.md) and its
 [GUIDE](../../addons/motion-ad/GUIDE.md); commands `es ad-new`, `es ad-stills`, `es ad-render`, `es ad-sheet`, `es ad-mix`.
 
+## 0c. Maths explainers (Manim add-on, `addons/manim`)
+For maths that moves: derivations that transform term by term, proofs drawn step by step, functions plotted, a
+matrix acting on a grid, vector fields. Manim (the community edition, MIT) renders each such shot to a transparent
+clip timed to the narration (`es_manim.cue("phrase")`), and the Remotion scene places it over the style's world, so
+voice, captions, music and SFX work as usual. Use it as a whole style (dark board, chalk-bright colours, LaTeX) or as
+inserts inside any other style. Static formulas stay in Remotion (`Formula`, KaTeX). Setup once: `es setup --manim`.
+Start: [addons/manim/GUIDE.md](../../addons/manim/GUIDE.md); command `es manim`. Which tool for which shot:
+[TOOLS](TOOLS.md).
+
 ## 1. Former house style: "Branch Dark" (built, approved 2026-11-26)
 Semi-realistic 3D hardware (Branch Education) in a slightly dark cinematic studio. Spec: `docs/guide/styles/branch-dark.md`. Code: `kit/` + packs. Reference render: Networking Animated `output/test/packet-test.mp4`.
 
@@ -72,7 +81,7 @@ Full index: `vendor/lemo-opuscar/styles/README.md`.
 - `pixelfx` — 244 pixel-art effects as small pieces of code (fire, explosions, water, ice, lightning, sci-fi, impacts, projectiles…, many 'acted' by a character) + a skill for making more. Gallery: https://patch-gg.github.io/pixelfx/ . MIT.
 - `ClaudeAnimationBase` — hand-painted cartoon animation kit (p5.js + p5.brush): painting/timing/camera/light helpers, storyboard → shots → contact sheets → MP4. Watercolour fills are slow without a GPU. MIT; its Clawd character belongs to Anthropic (not licensed for reuse).
 - `mcp-for-blender` — lets an agent drive Blender (modelling/rendering higher-detail assets). A tool, not a style. MIT.
-- `librosa` — audio/music analysis (beats, onsets, tempo, loudness). A tool, not a style. ISC.
+- `librosa` — audio analysis, installed in the audio venv and used by `es analyze` / `es beats` (tempo, beats, onsets, pitch, pauses). A tool, not a style: every audio measurement goes through it or the sfx meters (docs/guide/TOOLS.md). ISC.
 - `humanizer` — the humanizer skill (26 AI-writing patterns). Not a style: it's the narration humanizer pass (docs/guide/NARRATION.md §3a). MIT.
 - `three.js` — the 3D library itself (we already use it via npm); the repo adds examples, shaders, addons and sample assets as reference. MIT.
 

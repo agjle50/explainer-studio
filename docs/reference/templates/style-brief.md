@@ -76,6 +76,19 @@ elements against the chosen level.
 - Motion blur on fast moves: yes or no?
 - Repeated things (rocks, plants, crowds): fine with a few shapes reused, or every one generated and different?
 
+## 10. Advanced visuals (only the ones the tool plan uses; docs/guide/TOOLS.md)
+- Ambient occlusion (soft contact shadows where things meet the floor and each other): off, subtle, or strong?
+  Hero shots only, or every 3D shot (it costs render time)?
+- Extra post effects beyond the studio look: glitch on errors, chromatic aberration, outlines on selected objects,
+  god rays, pixelation, a colour grade (LUT)? Which moments, how strong?
+- Splats (soft volumes or photoreal scans): how dense and how soft? Should a scan be colour-graded into the style,
+  or stay photographic?
+- Procedural backdrops (shader noise, plasma, patterns): which worlds, how much movement, which colours?
+- Manim maths: colours from the style's palette or classic chalk-on-board? Formulas in LaTeX type or the style's
+  font? How fast should terms move (write-on speed)? Where on screen does the maths sit?
+- Music sync: should cuts land on beats, should lights or titles pulse on beats, or none? Only the intro and chapter
+  changes, or throughout?
+
 ---
 
 **Process:** these answers become the style's execution spec (a short section in `docs/guide/styles/<style>.md`), and the

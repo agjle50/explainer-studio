@@ -49,6 +49,12 @@ ABOUT = {
     "impact": "metal impacts, crunches, low explosions: breaks, cuts, heavy hits (anchors, cable breaks)",
     "misc": "not yet categorised",
 }
+try:  # the generated motion pack's categories (audio/sfx_presets.py)
+    from sfx_presets import ABOUT as _MOTION
+
+    ABOUT.update(_MOTION)
+except ImportError:
+    pass
 
 
 def words(base: str) -> str:
@@ -77,6 +83,10 @@ def ffmpeg_peak(path: Path) -> float:
 
 
 def duration(path: Path) -> float:
+    if path.suffix.lower() == ".wav":  # fast path: read the header, no process per file
+        import soundfile as sf
+
+        return sf.info(str(path)).duration
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], capture_output=True, text=True)
     try:
         return float(r.stdout.strip())
@@ -112,7 +122,7 @@ def import_pack(pack: Path, source: str) -> None:
         sources[f"{cat}/{dst.stem}"] = {"source": source, "file": src.name}
         if cat == "misc":
             misc.append(src.name)
-    (LIB / "sources.json").write_text(json.dumps(sources, indent=1, sort_keys=True), "utf8")
+    (LIB / "sources.json").write_text(json.dumps(sources, indent=1, sort_keys=True), "utf8", newline="\n")
     print(f"✔ {len(files)} sound(s) from {pack.name} → assets/sfx/lib" + (f" · uncategorised: {misc}" if misc else ""))
 
 
@@ -121,7 +131,7 @@ def build_index() -> None:
     for f in sorted(LIB.rglob("*.wav")):
         rel = f.relative_to(LIB).with_suffix("").as_posix()
         entries.append({"name": f"lib/{rel}", "category": rel.split("/")[0], "seconds": round(duration(f), 3)})
-    (LIB / "index.json").write_text(json.dumps(entries, indent=1), "utf8")
+    (LIB / "index.json").write_text(json.dumps(entries, indent=1), "utf8", newline="\n")
     cats: dict[str, list[dict]] = {}
     for e in entries:
         cats.setdefault(e["category"], []).append(e)
@@ -135,7 +145,11 @@ def build_index() -> None:
         f"export const SFX_POOLS = {{\n{pools},\n}} as const satisfies Record<string, readonly LibSfxName[]>;\n"
         "export type SfxCategory = keyof typeof SFX_POOLS;\n"
     )
-    (ROOT / "kit" / "src" / "sfxLibrary.ts").write_text(ts, "utf8")
+    (ROOT / "kit" / "src" / "sfxLibrary.ts").write_text(ts, "utf8", newline="\n")
+    # match the repo's formatting (es check runs prettier --check on kit/): the pinned prettier, when installed
+    pr = ROOT / "showcase" / "studio" / "node_modules" / ".bin" / ("prettier.cmd" if sys.platform == "win32" else "prettier")
+    if pr.exists():
+        subprocess.run([str(pr), "--write", "--log-level", "warn", str(ROOT / "kit" / "src" / "sfxLibrary.ts")], cwd=ROOT)
     sources = json.loads((LIB / "sources.json").read_text("utf8")) if (LIB / "sources.json").exists() else {}
     md = [
         "# Sound library catalog (generated)",
@@ -149,7 +163,7 @@ def build_index() -> None:
     ]
     for c, es in cats.items():
         md += [f"## `{c}` ({len(es)})", ABOUT.get(c, ""), "", ", ".join(f"`{e['name'].split('/', 1)[1]}` {e['seconds']}s" for e in es), ""]
-    (ROOT / "docs" / "reference" / "SFX-CATALOG.md").write_text("\n".join(md), "utf8")
+    (ROOT / "docs" / "reference" / "SFX-CATALOG.md").write_text("\n".join(md), "utf8", newline="\n")
     print(f"✔ index: {len(entries)} sounds in {len(cats)} categories → kit/src/sfxLibrary.ts, docs/reference/SFX-CATALOG.md")
 
 

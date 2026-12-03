@@ -12,12 +12,13 @@ above board). Storyboard first, every time: nothing is built before the user app
 | step | command |
 |---|---|
 | one-time setup | `es setup --motion-ad` (its own locked Python venv; needs Google Chrome, or `CHROME=<path>`) |
-| start an ad folder | `es ad-new "<folder>" --type 3d` (app UI in 3D space) or `--type 2d` (illustrations, puppet animation) |
+| start an ad folder | ask first: 3D, 2D or both? `es ad-new "<folder>" --type 3d` (app UI in 3D space), `--type 2d` (illustrations, puppet animation) or `--type mixed` (2D shapes and 3D objects in one shot) |
 | storyboard | fill `<folder>/storyboard.html`, screenshot it, get it approved |
 | check (no render) | `es ad-check` in the ad folder: page contract, missing files, unpinned libraries (seconds, not a 4K render) |
 | look at it | `es ad-stills index.html out 0.5 1.2 2 --gpu --sheet sheet.jpg` (stills + labelled review sheet in one step) |
+| check the motion | `es ad-lint index.html --gpu`: still moments, off-centre action, cross dissolves, hard cuts, fades (a fast low-res pass) |
 | render | `es ad-render index.html "Brand ad - 4K.mp4" --fps 25 --scale 2 --gpu` (one render at a time; progress in `es jobs`) |
-| sound | `es ad-sfx sounds/` (free kit), `es ad-mix …` (effects on the beats); [references/sound-and-music.md](references/sound-and-music.md) |
+| sound | the motion library `assets/sfx/lib/motion-*` and `es sfx make <preset>` (Explainer Studio), or `es ad-sfx sounds/` (small free kit); `es ad-mix …` (effects on the beats); [references/sound-and-music.md](references/sound-and-music.md) |
 | illustrations | `es ad-key`, `es ad-split`, `es ad-grid` ([references/engine-2d-puppet.md](references/engine-2d-puppet.md)) |
 | into real footage | `es ad-compose …` ([references/into-footage.md](references/into-footage.md)) |
 | photoreal (level 3) | `scripts/blender/` with Blender ([references/blender.md](references/blender.md)) |

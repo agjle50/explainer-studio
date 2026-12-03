@@ -125,3 +125,28 @@ export function cuesIn(src) {
   for (const m of src.matchAll(new RegExp(String.raw`\b(?:${v})\.(?:at|span|word)\(\s*\x60[^\x60]*\$\{`, "g"))) (dynamic++, void m);
   return { cues: out, dynamic };
 }
+
+// Kit pitfalls a scene can fall into without rendering (es lint-scene). Each is a library used around the kit
+// wrapper that makes it work under Remotion's one-draw-per-frame rendering.
+const PITFALLS = [
+  [
+    /import\s*\{[^}]*\bEffectComposer\b[^}]*\}\s*from\s*["']@react-three\/postprocessing["']/,
+    "EffectComposer imported directly: it renders black frames under Remotion. Use <Effects> from @kit/three/Effects",
+  ],
+  [
+    /\bnew\s+SplatMesh\s*\(|import\s*\{[^}]*\bSplatMesh\b[^}]*\}\s*from\s*["']@sparkjsdev\/spark["']/,
+    "SplatMesh used directly: frames render before the sort. Use <Splats> from @kit/three/Splats",
+  ],
+  [
+    /\bsplats=\{\s*(?:galaxySplats|cloudSplats)\s*\(/,
+    "splats built inline: a new list every frame rebuilds the whole splat mesh every frame. Build it once: useMemo(() => galaxySplats(…), [])",
+  ],
+];
+export function scenePitfalls(src) {
+  const out = [];
+  for (const [re, msg] of PITFALLS) {
+    const m = re.exec(src);
+    if (m) out.push({ line: src.slice(0, m.index).split("\n").length, msg });
+  }
+  return out;
+}

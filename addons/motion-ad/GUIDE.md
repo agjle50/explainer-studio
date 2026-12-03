@@ -18,7 +18,7 @@ Match the brief. Each level uses the same workflow and adds one thing.
 
 | Level | Adds | Use it for | Tools |
 |---|---|---|---|
-| 1. Assets only | Real logo, font, colours, screenshots | Apps and software. Clean UI flying through 3D space, or a game world | `templates/template-3d.html`, three.js for real models. See `references/engine-3d.md` |
+| 1. Assets only | Real logo, font, colours, screenshots | Apps and software. Clean UI flying through 3D space, or a game world | `templates/template-3d.html` (or `template-mixed.html` for 2D and 3D in one shot), three.js for real models. See `references/engine-3d.md` |
 | 2. Brand art and voice | Existing illustrations, puppet animation, voiceover, music | Brands with illustrations or characters | `templates/template-2d.html`. See `references/engine-2d-puppet.md` and `references/sound-and-music.md` |
 | 3. Blender | Realistic light and a cinematic look. It's free and the user never has to open it, but it renders more slowly | Physical products, or anything that should look shot in a studio | `scripts/blender/`. See `references/blender.md` |
 
@@ -33,10 +33,15 @@ If the ad has to run into real footage, also read `references/into-footage.md`.
      as vector shapes, then compare the rebuild with the original. Don't crop logos out of screenshots, and don't draw a
      logo from memory unless the user agrees and checks it.
    - For physical products, get reference that shows every angle: a 3D viewer turning it, wireframes, or several photos.
+   - **Ask the look: 3D, 2D, or both?** 3D: UI and objects in a three.js space (`--type 3d`). 2D: flat vector shapes,
+     illustrations, puppets (`--type 2d`). Both: flat 2D shapes and 3D objects in the same shot, a flat shape folding
+     out into a 3D object and back (`--type mixed`). Ask before the storyboard; each shot on it shows its look.
 2. **Decide the ending.** What should the viewer do next (App Store, website, sign up), or what footage does it cut
    into? The end of the animation is designed backwards from that.
 3. **Numbered storyboard, then stop and wait for approval.** 5–10 numbered shots, each with a time range, a frame made
-   with real assets, any on-screen line, what moves, and how it turns into the next shot. Fill
+   with real assets, any on-screen line, what moves (the camera too), how it **transforms** into the next shot (which
+   technique from the toolbox below, never a dissolve), its look (3D / 2D / both) and its sound. The subject of every
+   frame sits on the centre crosshair the template draws. Fill
    `templates/storyboard.html`, screenshot it and show it. Then ask the user to approve it or give notes, and stop.
    - Don't build, render, run Blender or make sound until the user clearly approves ("yes", "go ahead",
      "approved"). Notes are not approval: update the storyboard, show it again and wait again.
@@ -51,10 +56,28 @@ If the ad has to run into real footage, also read `references/into-footage.md`.
    3D), then `python3 scripts/contact_sheet.py out/ sheet.jpg`, and look at it. Check each transition at 3–4 points, not
    just the holds. Compare against real life: the agent won't notice a wrong shape, the wrong left and right, or parts passing
    through each other unless it looks for them. Fix what the rules below would flag before showing anyone.
+   - **`es ad-lint page.html`** (or `python scripts/lint_motion.py page.html`) renders a fast low-res pass and
+     measures the motion: it flags any still moment (0.4 s with nothing moving), action away from the centre,
+     cross dissolves (a frame that is just a blend of its neighbours), hard cuts and fades through black. Fix every ✖.
 6. **Render.** `node scripts/render.mjs video page.html "Brand ad - 4K.mp4" --fps 25 --scale 2 [--gpu]`. Use 24 fps for
    posterised animation. Run one or two 4K renders at a time, as more can freeze the computer. Then look at a key-frame sheet:
    `ffmpeg -i ad.mp4 -vf "fps=2,scale=640:-1,tile=4x10" -frames:v 1 sheet.jpg`.
 7. **Sound, once the picture is approved.** A changed animation moves every beat. See `references/sound-and-music.md`.
+   - **Every beat gets a sound:** every transform, landing, pop-in, text reveal, UI move and the logo. In Explainer
+     Studio the motion library has 252 matched sounds (`assets/sfx/lib/motion-*`: whoosh, transition, impact, pop, ui,
+     sparkle, glitch, stinger) and `es sfx` makes any sound you need in seconds, for free
+     (`docs/guide/SFX-TOOLKIT.md` in the framework). Typical map (it follows the rules in
+     `references/sound-and-music.md`): a shape transforming → `morph`, or a `pop`, `tick` or `hit-soft` on the moment
+     it becomes the next shape (not a whoosh); whooshes only for real movement (a camera move, a slide: `whoosh`,
+     `swish`, `swipe`); lands → `hit-soft`, `land`, `thud`; appears → `pop`, `bubble`; mechanical changes →
+     `transform`; data → `data`, `counter`; the final reveal → `riser` ending on it plus `sub-drop` or `logo-sting`.
+     No dings, bells, typing or hums in a product ad.
+   - Line each sound's **hit** (from `es sfx measure`) up with its beat in `window.EVENTS`, not the file's start.
+     80 % subtle, 20 % punchy; vary repeats (takes `-01…-04`). Without the framework: `scripts/synth_sfx.py`.
+   - **Voiceover:** ask which voice: a free local voice, or ElevenLabs. For ElevenLabs, check the ElevenLabs connector
+     is installed in the user's Claude (or other agent app); if not, tell them to add it from the app's connectors
+     settings. Ask if they have an API key and whether they're on the free or a paid plan (the free plan is
+     non-commercial and needs credit to ElevenLabs: check their current terms). Price every generation first.
 8. **Notes rounds.** Back up the page before each round, apply every note, re-check stills, and report what changed
    in plain words. Save a new version unless the user asks you to replace one, and never delete their files. Be honest
    about what you checked: stills aren't playback, and you can't hear a mix.
@@ -65,11 +88,23 @@ If the ad has to run into real footage, also read `references/into-footage.md`.
 
 These came from many rounds of a designer's notes. `references/style-rules.md` has the full list and the reasons.
 
-- **Every shot transforms into the next.** No cross dissolves between shots. A shape or object in this shot becomes the
-  next one, which keeps the eye in the same place and keeps people engaged. Look at the storyboard and ask how
-  this shape can turn into that shape.
-- **Keep what matters dead centre,** so the eye never has to go looking for it. Imagine an invisible crosshair.
-- **Something is always moving.** It doesn't have to be big: a slow camera push or drift is enough. A still frame feels stale.
+- **Every shot transforms into the next. Never a cross dissolve,** and no hard cuts or fades through black either. A
+  shape or object in this shot becomes the next one, which keeps the eye in the same place and keeps people engaged.
+  Look at the storyboard and ask how this shape can turn into that shape. The toolbox (vary it across the ad):
+  - **Shape morph:** circle ↔ rounded square ↔ card ↔ phone screen; morph the outline, keep corners continuous.
+  - **Grow to fill:** the key object grows from the centre until its colour fills the frame and *is* the next background.
+  - **Match on shape:** the next shot's object sits exactly where the last one was, same size and colour, then moves on.
+  - **Fly through:** the camera pushes into an object (a lens, a dot, a window) and comes out inside the next scene.
+  - **Flip or fold:** a card turns edge-on and its other face is the next shot; a flat 2D shape folds out into 3D.
+  - **Break and regroup:** the object splits into tiles or particles that gather into the next object.
+  - **Line draw:** a stroke traces the next shape out of the old one.
+  - **Carried across:** a moving object crosses the frame and the next shot is behind it (never a plain wipe).
+  Every transform gets an anticipation (a small squash first), runs on one continuous eased curve, and overlaps the
+  next shot's motion, so nothing stops at the join.
+- **Keep what matters dead centre,** so the eye never has to go looking for it. Imagine an invisible crosshair (the
+  storyboard draws it; `es ad-lint` measures it).
+- **Something is always moving.** It doesn't have to be big: a slow camera push or drift is enough, even on a hold. A
+  still frame feels stale (`es ad-lint` flags 0.4 s of stillness).
 - **Direction never suddenly changes.** No zoom in then out, no scale up then down, no orbit that stops and turns back.
   Drive each move with one continuous curve, as a join between two paths shows up as a kink.
 - **Fast, then slow for longer.** First drafts are nearly always too quick.
@@ -122,5 +157,6 @@ it before starting.
 - `key.py`, `split.py`, `grid.py`: cut illustrations out, split them into layers, read off coordinates.
 - `gl3d.js`: the WebGL panel engine. `puppet.js`: the puppet-pin mesh warp.
 - `mix.py`: places sound effects on the animation's beats and checks the sync. `synth_sfx.py`: builds a free sound kit.
+- `lint_motion.py`: the motion checker (`es ad-lint`): stillness, centre, dissolves, cuts, fades.
 - `blender/`: `kit.py`, `tracks.py`, `mesh_from_sdf.py`, `example_scene.py`.
 - `compose_into_clip.py`: runs a transparent render on into real footage.

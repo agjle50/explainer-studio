@@ -539,6 +539,1014 @@
   "file": "thrusterFire_004.ogg",
   "source": "Kenney Sci-Fi Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"
  },
+ "motion-glitch/digital-whoosh-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/digital-whoosh-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/digital-whoosh-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/digital-whoosh-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/glitch-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/glitch-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/glitch-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/glitch-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/power-down-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/power-down-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/power-down-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/power-down-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/power-up-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/power-up-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/power-up-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/power-up-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/static-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/static-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/static-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/static-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/stutter-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/stutter-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/stutter-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/stutter-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/zap-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/zap-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/zap-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-glitch/zap-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/boom-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/boom-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/boom-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/boom-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/hit-hard-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/hit-hard-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/hit-hard-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/hit-hard-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/hit-soft-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/hit-soft-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/hit-soft-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/hit-soft-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/land-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/land-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/land-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/land-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/punch-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/punch-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/punch-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/punch-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/slam-metal-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/slam-metal-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/slam-metal-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/slam-metal-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/thud-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/thud-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/thud-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-impact/thud-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/boing-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/boing-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/boing-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/boing-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/bounce-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/bounce-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/bounce-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/bounce-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/bubble-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/bubble-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/bubble-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/bubble-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/flick-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/flick-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/flick-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/flick-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/plop-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/plop-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/plop-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/plop-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/pop-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/pop-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/pop-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/pop-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/snap-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/snap-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/snap-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/snap-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/stretch-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/stretch-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/stretch-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-pop/stretch-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/chime-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/chime-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/chime-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/chime-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/ding-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/ding-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/ding-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/ding-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/glint-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/glint-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/glint-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/glint-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/magic-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/magic-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/magic-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/magic-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/shimmer-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/shimmer-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/shimmer-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/shimmer-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/sparkle-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/sparkle-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/sparkle-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-sparkle/sparkle-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/error-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/error-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/error-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/error-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/logo-sting-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/logo-sting-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/logo-sting-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/logo-sting-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/reveal-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/reveal-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/reveal-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/reveal-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/success-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/success-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/success-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/success-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/title-hit-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/title-hit-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/title-hit-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/title-hit-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/transition-hit-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/transition-hit-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/transition-hit-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-stinger/transition-hit-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/downer-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/downer-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/downer-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/downer-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/morph-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/morph-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/morph-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/morph-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/riser-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/riser-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/riser-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/riser-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/slide-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/slide-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/slide-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/slide-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/sub-drop-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/sub-drop-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/sub-drop-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/sub-drop-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/swell-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/swell-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/swell-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/swell-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/tape-stop-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/tape-stop-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/tape-stop-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/tape-stop-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/transform-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/transform-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/transform-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/transform-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/warp-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/warp-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/warp-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/warp-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/zoom-in-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/zoom-in-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/zoom-in-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/zoom-in-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/zoom-out-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/zoom-out-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/zoom-out-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-transition/zoom-out-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/blip-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/blip-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/blip-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/blip-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/click-ui-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/click-ui-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/click-ui-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/click-ui-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/counter-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/counter-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/counter-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/counter-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/data-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/data-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/data-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/data-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/key-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/key-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/key-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/key-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/notify-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/notify-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/notify-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/notify-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/scan-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/scan-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/scan-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/scan-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/tap-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/tap-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/tap-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/tap-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/tick-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/tick-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/tick-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/tick-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/toggle-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/toggle-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/toggle-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-ui/toggle-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/fly-by-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/fly-by-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/fly-by-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/fly-by-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/swipe-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/swipe-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/swipe-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/swipe-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/swish-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/swish-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/swish-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/swish-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-airy-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-airy-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-airy-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-airy-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-fast-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-fast-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-fast-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-fast-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-heavy-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-heavy-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-heavy-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-heavy-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-reverse-01": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-reverse-02": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-reverse-03": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
+ "motion-whoosh/whoosh-reverse-04": {
+  "file": "audio/sfx_presets.py",
+  "source": "Explainer Studio es sfx (procedural, own work, free for any use)"
+ },
  "ui-click/click-01": {
   "file": "click_001.ogg",
   "source": "Kenney Interface Sounds 1.0 (CC0, kenney.nl, via opengameart.org)"

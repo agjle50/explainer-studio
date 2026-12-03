@@ -14,6 +14,14 @@ const jobs = atom({ plugin: "explainer-jobs", key: "jobs" } as const, [], { shap
 
 const eta = (sec: number | null) =>
   sec == null || !Number.isFinite(sec) || sec < 0 ? "" : sec < 60 ? `~${Math.max(1, Math.round(sec))} s left` : sec < 5940 ? `~${Math.round(sec / 60)} min left` : `~${(sec / 3600).toFixed(1)} h left`;
+/** A bar for a job with no percent yet: a block sliding back and forth, one step per tick (like es jobs). */
+const slide = (width: number, t: number) => {
+  const seg = Math.max(3, Math.round(width / 6));
+  const span = width - seg;
+  const k = t % (2 * span || 1);
+  const at = k <= span ? k : 2 * span - k;
+  return `${"░".repeat(at)}${"█".repeat(seg)}${"░".repeat(width - seg - at)}`;
+};
 const bar = (pct: number, width: number) => {
   const n = Math.round((Math.max(0, Math.min(100, pct)) / 100) * width);
   return `${"█".repeat(n)}${"░".repeat(width - n)}`;
@@ -30,7 +38,7 @@ let tick = 0;
 let showRecent = false; // the Recent list starts folded
 let wasRunning = false;
 
-/** Read every job file; keep running ones and those finished recently, newest first. */
+/** Read every job file; keep running ones (in start order) and those finished recently (newest first). */
 
 async function poll($: Engine): Promise<void> {
   if (!dir) return;
@@ -51,7 +59,16 @@ async function poll($: Engine): Promise<void> {
       /* half-written or just removed */
     }
   }
-  list.sort((a, b) => (a.state === "running") !== (b.state === "running") ? (a.state === "running" ? -1 : 1) : Date.parse(b.updated) - Date.parse(a.updated));
+  // running first in the order they started, so a progress update never moves a row (sorting by `updated` made
+  // running jobs swap places on every update); then finished, newest first. Same order as tools/render/jobs.mjs.
+  const t = (x: string | undefined) => Date.parse(x ?? "") || 0;
+  list.sort((a, b) => {
+    const ra = a.state === "running";
+    const rb = b.state === "running";
+    if (ra !== rb) return ra ? -1 : 1;
+    const d = ra ? t(a.started) - t(b.started) : t(b.updated) - t(a.updated);
+    return d || String(a.id).localeCompare(String(b.id));
+  });
   await update($, jobs, () => list);
   const running = list.filter((j) => view(j, now) === "running");
   // status line: the first running job, compact
@@ -84,11 +101,47 @@ export const register: Register = (on) => {
     return { text: "Explainer jobs pane opened." };
   });
 
+  // a slim row above the message box while a job runs, visible with the pane closed; pressing it opens the pane
+  on("ui.render", { component: "AbovePrompt" }, async ($, e, next) => {
+    const now = Date.now();
+    const running = (await read($, jobs)).filter((j) => j.state === "running");
+    if (!running.length) return next(e);
+    const { Box, Text, Button } = $.ui.resolve(e);
+    const j = running[0]!;
+    const v = view(j, now);
+    const c = v === "stalled" ? "yellow" : "cyan";
+    const cols = e.viewport?.columns ?? 80;
+    const tail = `${j.percent != null ? ` ${Math.round(j.percent)}%` : ""}${v === "stalled" ? "  stalled" : eta(j.etaSec) ? `  ${eta(j.etaSec)}` : ""}${running.length > 1 ? `  (+${running.length - 1})` : ""}`;
+    const bw = Math.max(6, Math.min(20, cols - 4 - Math.min(j.name.length, 24) - tail.length));
+    return (
+      <Box>
+        <Button key="open-jobs" onPress={() => $.ui.open({ id: PANE, title: "Explainer jobs" })}>
+          <Text bold color={c}>
+            {v === "stalled" ? "⏸" : SPIN[tick % SPIN.length]}{" "}
+          </Text>
+          <Text bold wrap="truncate-end">
+            {j.name.length > 24 ? `${j.name.slice(0, 23)}…` : j.name}{" "}
+          </Text>
+          <Text mono wrap="clip" color={c}>
+            {j.percent != null ? bar(j.percent, bw) : slide(bw, tick)}
+          </Text>
+          <Text bold color={c}>
+            {j.percent != null ? ` ${Math.round(j.percent)}%` : ""}
+          </Text>
+          <Text dimColor wrap="truncate-end">
+            {v === "stalled" ? "  stalled" : eta(j.etaSec) ? `  ${eta(j.etaSec)}` : ""}
+            {running.length > 1 ? `  (+${running.length - 1})` : ""}
+          </Text>
+        </Button>
+      </Box>
+    );
+  });
+
   on("ui.render", { component: "Pane", requestId: PANE }, async ($, e) => {
     const { Box, Text, Button, Progress } = $.ui.resolve(e) as ReturnType<typeof $.ui.resolve> & { Progress?: any };
     const list = await read($, jobs);
     const now = Date.now();
-    const width = Math.max(10, Math.min(40, (e.viewport?.columns ?? 50) - 12));
+    const width = Math.max(6, Math.min(40, (e.viewport?.columns ?? 30) - 8)); // leaves room for " 100%"
     const active = list.filter((j) => j.state === "running");
     const finished = list.filter((j) => j.state !== "running");
     return (
@@ -97,20 +150,24 @@ export const register: Register = (on) => {
         {active.map((j) => {
           const v = view(j, now);
           return (
-            <Box flexDirection="column" marginBottom={1}>
-              <Text bold color={v === "stalled" ? "yellow" : undefined}>
+            <Box key={j.id} flexDirection="column" marginBottom={1}>
+              <Text bold wrap="truncate-end" color={v === "stalled" ? "yellow" : undefined}>
                 <Text bold color={v === "stalled" ? "yellow" : "cyan"}>{v === "stalled" ? "⏸" : SPIN[tick % SPIN.length]}  </Text>
                 {j.name}
                 {j.project ? `  · ${j.project}` : ""}
               </Text>
+              {/* the app's own bar always fits the pane; with no percent it shows its "working" animation */}
               {Progress ? (
                 <Progress label={j.name} value={j.percent ?? undefined} max={100} color={v === "stalled" ? "yellow" : undefined} />
               ) : (
-                <Text color={v === "stalled" ? "yellow" : "cyan"}>
-                  {bar(j.percent ?? 0, width)} {j.percent != null ? `${Math.round(j.percent)} %` : ""}
-                </Text>
+                <Box flexDirection="row">
+                  <Text mono wrap="clip" color={v === "stalled" ? "yellow" : "cyan"}>
+                    {j.percent != null ? bar(j.percent, width) : slide(width, tick)}
+                  </Text>
+                  <Text>{j.percent != null ? ` ${Math.round(j.percent)}%` : ""}</Text>
+                </Box>
               )}
-              <Text dimColor>
+              <Text dimColor wrap="truncate-end">
                 {[j.step, j.detail, v === "stalled" ? `stalled since ${hhmm(j.updated)} (asleep or stuck)` : eta(j.etaSec)].filter(Boolean).join(" · ")}
               </Text>
             </Box>
@@ -131,7 +188,7 @@ export const register: Register = (on) => {
         )}
         {showRecent &&
           finished.slice(0, 8).map((j) => (
-            <Text color={j.state === "failed" ? "red" : "green"}>
+            <Text key={j.id} color={j.state === "failed" ? "red" : "green"}>
               {j.state === "failed" ? "✖" : "✔"} {j.name} · {j.state} {hhmm(j.updated)}
               {j.state === "failed" && j.detail ? ` · ${j.detail}` : ""}
             </Text>

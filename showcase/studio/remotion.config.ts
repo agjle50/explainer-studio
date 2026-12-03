@@ -11,4 +11,5 @@ const { applyKit } = require(`${process.env.EXPLAINER_STUDIO ?? require("path").
 Config.setRspack(true);
 Config.setDefaultPremountInSeconds(2);
 Config.setConcurrency(2); // tune per machine (7 GB RAM → 2)
-applyKit(Config, { packs: ["networking", "common", "characters"] });
+// the showcase is the framework's own non-commercial demo: it may use lygia shaders (kit/glsl-loader.cjs)
+applyKit(Config, { packs: ["networking", "common", "characters"], nonCommercial: true });

@@ -10,6 +10,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { abs, die, parseArgs } from "../lib/lib.mjs";
+import { allBlack } from "../lib/frames.mjs";
+import { jobNote } from "../render/jobs.mjs";
 import { bundleProject, loadMachine, loadRenderer, withBrowser } from "../lib/remotion.mjs";
 
 const a = parseArgs();
@@ -23,6 +25,7 @@ const R = await loadRenderer(project);
 const bundleDir = path.join(project, "..", "output", ".smoke-bundle");
 bundleProject(project, bundleDir);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "smoke-"));
+const note = jobNote(); // under es audit: "smoke: <composition>", so the long step never looks stalled
 
 const results = await withBrowser(R, machine, async (browser) => {
   const comps = await R.getCompositions(bundleDir, { puppeteerInstance: browser, chromiumOptions: { gl: machine.gl }, logLevel: "error" });
@@ -30,6 +33,7 @@ const results = await withBrowser(R, machine, async (browser) => {
   for (const c of comps.filter((x) => !a.only || x.id.includes(String(a.only)))) {
     const frames = [...new Set(which.map((w) => (w === "first" ? 0 : w === "mid" ? Math.floor(c.durationInFrames / 2) : c.durationInFrames - 1)))];
     const errors = [];
+    note(`smoke: ${c.id}`);
     const s0 = Date.now();
     for (const frame of frames) {
       try {
@@ -55,6 +59,10 @@ const results = await withBrowser(R, machine, async (browser) => {
             .slice(0, 200)}`,
         );
       }
+    }
+    if (!errors.length) {
+      // a composition whose every sampled frame is black drew nothing (render errors never show that)
+      if (allBlack(frames.map((f) => path.join(tmp, `${c.id}-${f}.png`)))) errors.push(`every sampled frame is black (frames ${frames.join(", ")})`);
     }
     const ms = Date.now() - s0;
     out.push({ id: c.id, frames, ms, errors });
