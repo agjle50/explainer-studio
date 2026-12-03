@@ -1,0 +1,1 @@
+- **CI runs the real audio environment and ffmpeg**: GitHub's check installs audio/requirements.lock (the exact versions users get, pip-cached) instead of four loose packages, and a pinned ffmpeg (Chocolatey 9.1.0) for the still-frame checks, so the librosa and black-frame tests run there too.
