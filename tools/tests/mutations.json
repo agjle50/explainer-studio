@@ -699,6 +699,46 @@
       "tests": [
         "tools/tests/jobs-pane.test.mjs"
       ]
+    },
+    {
+      "name": "jobs folder grows without a cap",
+      "file": "tools/render/jobs.mjs",
+      "from": "for (const e of finished.slice(MAX_FINISHED)) {",
+      "to": "for (const e of finished.slice(1e9)) {",
+      "run": "tools",
+      "tests": [
+        "tools/tests/jobs.test.mjs"
+      ]
+    },
+    {
+      "name": "judgement steps sent to a small model",
+      "file": "tools/lib/models.mjs",
+      "from": "if (JUDGEMENT.test(s)) return",
+      "to": "if (false) return",
+      "run": "tools",
+      "tests": [
+        "tools/tests/models.test.mjs"
+      ]
+    },
+    {
+      "name": "unknown steps under-powered",
+      "file": "tools/lib/models.mjs",
+      "from": "return { tier: \"top\", model: TIERS.top, helper: null }; // unknown",
+      "to": "return { tier: \"small\", model: TIERS.small, helper: null }; // unknown",
+      "run": "tools",
+      "tests": [
+        "tools/tests/models.test.mjs"
+      ]
+    },
+    {
+      "name": "es new leaves the template's latest Remotion",
+      "file": "tools/lib/pins.mjs",
+      "from": "&& deps[n] !== rv",
+      "to": "&& false",
+      "run": "tools",
+      "tests": [
+        "tools/tests/pins.test.mjs"
+      ]
     }
   ]
 }

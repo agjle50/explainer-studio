@@ -12,6 +12,7 @@ import { die, parseArgs } from "../lib/lib.mjs";
 import { videosOf } from "../lib/cues.mjs";
 import { list as jobList, line as jobLine, viewState } from "../render/jobs.mjs";
 import { toolPath } from "../lib/paths.mjs";
+import { modelLine } from "../lib/models.mjs";
 
 const a = parseArgs();
 if (!a.project) die('usage: es next [--project "<project dir>"]  (run it inside a project folder)');
@@ -29,6 +30,7 @@ const dated = [...bullets].reverse().find((b) => /\b20\d\d-\d\d-\d\d\b/.test(b) 
 const clip = (s, n = 260) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 out.push(`${name}`);
 if (nextB) out.push(`  next: ${clip(nextB.replace(/^- \*\*Next:?\*\*:?\s*/, ""))}`);
+if (nextB) out.push(modelLine(nextB));
 if (dated) out.push(`  latest: ${clip(dated.replace(/^- /, ""), 220)}`);
 
 // 2. jobs for this project

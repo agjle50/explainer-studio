@@ -1,6 +1,6 @@
 # First-run onboarding (the agent runs this the first time someone uses the framework)
 
-Trigger: `node tools/setup/doctor.mjs --json` says `"onboarded": false`, or the user asks "what can you do?", or the user
+Trigger: `node es.mjs doctor --json` says `"onboarded": false`, or the user asks "what can you do?", or the user
 asks their agent to install the framework (step 0). Keep it friendly and short: one message per step, plain words, no
 jargon the user didn't use. Don't start a video until step 4 is done. Never pick a folder for the user: ask.
 
@@ -13,10 +13,10 @@ breaks headless Chrome), and folder names with `%`, `!` or quotes. Then, with th
 `git clone <url> "<folder>"` → `cd` there → step 1 (the doctor installs the rest and the skill).
 
 ## 1. Check the machine (while you talk)
-Run `node tools/setup/doctor.mjs --json` (small output). If anything **required** is missing, tell the user what and why
+Run `node es.mjs doctor --json` (small output). If anything **required** is missing, tell the user what and why
 in one line each, and ask once: "Want me to install these now? It takes about N minutes." On yes, run
-`node tools/setup/doctor.mjs --install` in the background (it uses winget / brew / apt for system tools, then
-`tools/setup/setup.mjs`: audio environment, voice models with checksums, ambience beds, the skill, and in Claude Code
+`node es.mjs doctor --install` in the background (it uses winget / brew / apt for system tools, then
+`es setup`: audio environment, voice models with checksums, ambience beds, the skill, and in Claude Code
 the **jobs pane**: live progress bars beside the chat for every render, voicing and audit). Carry on with step 2
 while it runs; report when it's done, and tell the user to restart Claude Code (or `/reload-plugins`) so the pane
 loads: it opens by itself when a job starts, and `/jobs` opens it any time. Other agents and terminals: `es jobs`. Optional pieces (the natural Chatterbox voice, ~4 GB; Manim with LaTeX for

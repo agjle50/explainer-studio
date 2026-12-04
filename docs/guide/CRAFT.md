@@ -40,7 +40,7 @@ Pattern: every 20–40 s something visibly *changes* (new shot, new object, a re
 
 ## 4. Pre-production: storyboard → animatic (the step we were missing)
 Professional animation goes research → script → storyboard → **animatic** (the storyboard frames timed to the voiceover) → animation [6][8]. The animatic catches pacing and clarity problems before the expensive animation.
-**Framework:** after voicing, build each scene first as *held key frames* (static stills cut on the narration cues), render a 360p animatic with the real voice, and get approval, *then* animate. Proposed tool: `tools/look/animatic.mjs` (AUDIT plan).
+**Framework:** after voicing, build each scene first as *held key frames* (static stills cut on the narration cues), render a 360p animatic with the real voice, and get approval, *then* animate. Proposed tool: `es animatic` (AUDIT plan).
 
 ## 5. Editing
 - **Murch's priorities for a cut**: emotion > story > rhythm > eye-trace > 2D plane > 3D space [9]. For explainers, read "emotion" as *clarity at that moment*: cut when the viewer has understood the shot, not when the animation ends.
@@ -153,7 +153,7 @@ Thomas & Johnston's principles (*The Illusion of Life*, 1981), as they apply to 
 | Appeal | Clean, readable shapes; one hero per shot | style specs |
 
 ## 17. Pre-flight checklists
-**Script approval** (`tools/write/script-lint.mjs` checks the starred items): hook in ≤ 30 s that matches the title ★ · promise + chapter map · every chapter has a "but" ★ and a real value · at least one misconception confronted ★ · chapters 2–4 min ★ · sentences ≤ 25 words ★ · no one-word sentences for the TTS ★ · on-screen text = labels, not narration ★ · sources for every claim ★ · recap + three questions ★ · cold-open loop closed in the payoff.
+**Script approval** (`es script-lint` checks the starred items): hook in ≤ 30 s that matches the title ★ · promise + chapter map · every chapter has a "but" ★ and a real value · at least one misconception confronted ★ · chapters 2–4 min ★ · sentences ≤ 25 words ★ · no one-word sentences for the TTS ★ · on-screen text = labels, not narration ★ · sources for every claim ★ · recap + three questions ★ · cold-open loop closed in the payoff.
 **Animatic approval**: every sentence has a picture that shows *that* sentence; shot ladder on every new place; nothing static > ~4 s (QA's frozen-frame check measured 23 such stretches in V01).
 **Final render**: `qa.mjs` passes (BT.709, −14 LUFS / −1 dBTP, ≤ 3 flashes/s); subtitles lint clean; chapters generated; thumbnail ≤ 3 words.
 

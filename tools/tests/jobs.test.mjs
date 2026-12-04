@@ -10,7 +10,8 @@ import { after, describe, it } from "node:test";
 process.env.EXPLAINER_JOBS_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "es-jobs-"));
 after(() => fs.rmSync(process.env.EXPLAINER_JOBS_DIR, { recursive: true, force: true }));
 delete process.env.EXPLAINER_JOB;
-const { STALL_MS, KEEP_MS, etaFrom, fmtEta, jobNote, line, list, readJob, startJob, sweepEntries, viewState } = await import("../render/jobs.mjs");
+const { STALL_MS, KEEP_MS, MAX_FINISHED, etaFrom, fmtEta, jobNote, line, list, readJob, startJob, sweepEntries, viewState } =
+  await import("../render/jobs.mjs");
 
 const T = Date.parse("2026-12-02T12:00:00Z");
 const entry = (o = {}) => ({
@@ -58,6 +59,14 @@ describe("line + viewState", () => {
 });
 
 describe("sweepEntries", () => {
+  it("keeps at most MAX_FINISHED finished entries (the newest), and every running one", () => {
+    const rows = Array.from({ length: MAX_FINISHED + 5 }, (_, i) => entry({ id: `f${i}`, state: "done", updated: new Date(T - i * 1000).toISOString() }));
+    const { keep, remove } = sweepEntries([...rows, entry({ id: "run" })], T, () => true);
+    assert.equal(keep.filter((e) => e.state === "done").length, MAX_FINISHED);
+    assert.ok(keep.some((e) => e.id === "run"));
+    assert.deepEqual(remove.map((e) => e.id).sort(), ["f20", "f21", "f22", "f23", "f24"].sort());
+  });
+
   it("marks a running job whose process is gone as failed", () => {
     const { keep, changed } = sweepEntries([entry()], T, () => false);
     assert.equal(keep[0].state, "failed");

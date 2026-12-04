@@ -3,7 +3,7 @@
 - **Depth:** maximum | focused (asked up front; concept inventory: `plan/Vxx-concepts.md`)
 - **Sources:** <primary sources for every factual claim: RFCs, vendor docs, exam objectives, course notes>
 - **Not in this video:** <what is deliberately left for later episodes>
-- **Target:** about <N> min. Narration ≈ <words> words. Check with `node tools/write/script-lint.mjs <this file> --wpm <measured>`.
+- **Target:** about <N> min. Narration ≈ <words> words. Check with `es script-lint <this file> --wpm <measured>`.
 - **Voice / music / style:** <voice.json profile> · <music cue> · <style>.
 - **Story spine (ABT):** <topic> AND <what the viewer already knows>, BUT <the surprise / problem / misconception>, THEREFORE <what this video shows>.
 - **Cold-open loop:** <question planted at 0:00> → closed in Scene <n>.

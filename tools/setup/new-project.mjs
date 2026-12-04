@@ -13,6 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readConfig } from "./config.mjs";
 import { die, ensureDir, parseArgs, projectRegistry, run } from "../lib/lib.mjs";
+import { unpinnedRemotion } from "../lib/pins.mjs";
 
 const a = parseArgs();
 // a bare name ("Wi-Fi Explained") goes into the user's projects folder (tools/setup/config.mjs); a path is used as given
@@ -46,6 +47,14 @@ console.log("▶ scaffolding Remotion project");
 const KIT = JSON.parse(fs.readFileSync(path.join(STUDIO_ROOT, "kit", "package.json"), "utf8"));
 const rv = KIT.peerDependencies.remotion;
 run("npx", ["--yes", `create-video@${rv}`, "--yes", "--blank", "--no-tailwind", "studio"], { cwd: dir });
+// the template installs remotion, @remotion/cli and its eslint config at their LATEST version, not create-video's
+// (Integrals Reel got 4.0.548 under a 4.0.547 kit: two Remotions, and the kit's tests refused to run). Pin them.
+const tpl = JSON.parse(fs.readFileSync(path.join(studio, "package.json"), "utf8"));
+const unpinned = (deps) => unpinnedRemotion(deps, rv);
+const fix = unpinned(tpl.dependencies);
+const fixDev = unpinned(tpl.devDependencies);
+if (fix.length) run("npm", ["i", "--save-exact", ...fix.map((n) => `${n}@${rv}`)], { cwd: studio });
+if (fixDev.length) run("npm", ["i", "-D", "--save-exact", ...fixDev.map((n) => `${n}@${rv}`)], { cwd: studio });
 
 console.log("▶ installing the kit's tested 3D + media stack (kit/package.json)");
 const peers = Object.entries(KIT.peerDependencies).filter(([n]) => !["remotion", "@remotion/cli", "react", "react-dom"].includes(n));

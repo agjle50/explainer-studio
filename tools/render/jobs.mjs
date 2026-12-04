@@ -18,7 +18,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const STALL_MS = 2 * 60 * 1000;
-export const KEEP_MS = 24 * 60 * 60 * 1000;
+// finished entries: kept as long as the pane shows them (6 h) and never more than MAX_FINISHED, because the pane reads
+// every file 4 times a second while a job runs (73 files had piled up: every es command is a job)
+export const KEEP_MS = 6 * 60 * 60 * 1000;
+export const MAX_FINISHED = 20;
+export const LIST_FINISHED = 5; // es jobs list (agents read it): running + the 5 latest finished; --all for the rest
 export const WRITE_MS = 250; // progress writes: ~300 bytes, 4 a second, too small to slow a render
 export const jobsDir = () => process.env.EXPLAINER_JOBS_DIR || path.join(os.homedir(), ".explainer-studio", "jobs");
 const safeId = (id) =>
@@ -96,6 +100,12 @@ export function sweepEntries(entries, now = Date.now(), isAlive = alive) {
       keep.push(f);
       changed.push(f);
     } else keep.push(e);
+  }
+  // past MAX_FINISHED, the oldest finished entries go too
+  const finished = keep.filter((e) => e.state !== "running").sort((a, b) => Date.parse(b.updated) - Date.parse(a.updated));
+  for (const e of finished.slice(MAX_FINISHED)) {
+    keep.splice(keep.indexOf(e), 1);
+    remove.push(e);
   }
   // running first, in the order they started (a progress update never moves a row: sorting running jobs by `updated`
   // made two of them swap places on every update), then finished, newest first. Ties fall back to the id.
@@ -256,12 +266,19 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (rest.includes("--json"))
       console.log(JSON.stringify({ now: new Date().toISOString(), jobs: jobs.map((e) => ({ ...e, view: viewState(e), line: line(e) })) }));
     else if (!jobs.length) console.log("no jobs");
-    else for (const e of jobs) console.log(`${viewState(e).padEnd(8)} ${line(e)}`);
+    else {
+      // short on purpose (agents read this): every running job, the latest finished ones, a count of the rest
+      const running = jobs.filter((e) => e.state === "running");
+      const finished = jobs.filter((e) => e.state !== "running");
+      const shown = rest.includes("--all") ? finished : finished.slice(0, LIST_FINISHED);
+      for (const e of [...running, ...shown]) console.log(`${viewState(e).padEnd(8)} ${line(e)}`);
+      if (shown.length < finished.length) console.log(`… ${finished.length - shown.length} older finished (es jobs list --all)`);
+    }
   } else if (cmd === "clear") {
     for (const e of list()) if (e.state !== "running") fs.rmSync(fileOf(e.id), { force: true });
     console.log("✔ removed finished and failed jobs");
   } else {
-    console.error("usage: jobs.mjs [list [--json] | clear]");
+    console.error("usage: jobs.mjs [list [--all] [--json] | clear]");
     process.exit(1);
   }
 }

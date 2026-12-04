@@ -2,7 +2,7 @@
 
 Everything the studio can use to light, texture, grade and transition a shot, what each piece is for, which suit the
 flat style, and what they cost to render. The full parameter list of every GPU effect is generated:
-`docs/reference/EFFECTS-CATALOG.md` (`node tools/build/fx-catalog.mjs`). Code signatures: `docs/reference/API.md`.
+`docs/reference/EFFECTS-CATALOG.md` (`es fx-catalog`). Code signatures: `docs/reference/API.md`.
 
 There are three layers, cheapest first. Reach for the lowest layer that gives the look.
 

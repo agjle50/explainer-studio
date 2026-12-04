@@ -26,7 +26,7 @@ Reference still: `docs/guide/styles/branch-dark.jpg` (from the approved packet t
 - Labels follow their object with a dot + leader line (Label3D).
 
 ## Sound (projects decide specifics)
-- Music: Kurzgesagt / Branch Education-like calm electronic underscore — NOT cinematic/orchestral/dramatic. Default: `audio/music.py --cue curiosity` (chosen for Networking Animated); ducked under the voice.
+- Music: Kurzgesagt / Branch Education-like calm electronic underscore — NOT cinematic/orchestral/dramatic. Default: `es music --cue curiosity` (chosen for Networking Animated); ducked under the voice.
 - SFX: 80% subtle (whooshes, ticks, hums), 20% punchy (only key moments).
 - Final mix −14 LUFS integrated.
 

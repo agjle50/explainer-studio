@@ -1,7 +1,7 @@
 # Narration that sounds human
 
 How to write and pace narration so it sounds like a person explaining something they love, not a machine reading a
-summary. Read this before writing any script; `tools/write/script-lint.mjs` checks the mechanical parts (§3, §4).
+summary. Read this before writing any script; `es script-lint` checks the mechanical parts (§3, §4).
 CRAFT.md covers structure (hook, ABT, beat sheet); this file covers **voice**: the words and the rhythm.
 
 Written 2026-11-26 after the user rejected Networking V1 for its look, pacing and script ("should be more human like").
@@ -102,7 +102,7 @@ A concept is understood when the viewer could explain it to a friend *and* answe
 
 ## 3a. The humanizer pass (all 26 patterns, adapted for narration)
 Source: **humanizer v4.0.0** by Siqi Chen (MIT), pinned in `vendor.json`, cloned to `vendor/humanizer/` by
-`tools/setup/setup.mjs`. The full text with before/after examples is `vendor/humanizer/SKILL.md`; read it once.
+`es setup`. The full text with before/after examples is `vendor/humanizer/SKILL.md`; read it once.
 In Claude Code it's also installed as the `humanizer` skill.
 
 **The two rules behind all 26.** Every sentence has to add something the viewer didn't already have, and a tell counts
@@ -220,7 +220,7 @@ Whatever the choice, the narrator should sound like they *care* about the subjec
 3. **Beat outline**: per scene, the example → the idea → the consequence, and the visual that carries it → approval.
 4. Draft the narration *out loud* in your head: would a person say this sentence?
 4b. **Humanizer pass** on every narration block (§3a).
-5. `node tools/write/script-lint.mjs <script>`: fix every AI-phrase / staccato / beat-density warning (or justify it).
+5. `es script-lint <script>`: fix every AI-phrase / staccato / beat-density warning (or justify it).
 6. Voice a 1–2 minute sample with the project's voice and let the user listen before voicing the whole thing.
 7. Revise after hearing it. Writing is rewriting.
 

@@ -62,7 +62,10 @@ def timeline_opts(manifest: Path) -> dict:
 
 def build_cmd(py: str, scene_file: Path, scene: str, media: Path, w: int, h: int, fps: int, alpha: bool, draft: bool) -> list[str]:
     cmd = [py, "-m", "manim", "render", str(scene_file), scene, "--media_dir", str(media), "--disable_caching", "--progress_bar", "none"]
-    cmd += ["-ql"] if draft else ["-r", f"{w},{h}", "--fps", str(fps)]
+    if draft:  # 480p15 in the clip's own aspect (-ql alone is always 854x480 landscape)
+        k = 480 / min(w, h)
+        w, h, fps = round(w * k / 2) * 2, round(h * k / 2) * 2, 15
+    cmd += ["-r", f"{w},{h}", "--fps", str(fps)]
     if alpha:
         cmd += ["--transparent", "--format", "mov"]
     return cmd

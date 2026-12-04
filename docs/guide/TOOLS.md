@@ -37,7 +37,7 @@ guess").
 | a short business ad (8–20 s) | **motion-ad add-on** (`es ad-new`) | its own engine and rules for ads | a narrated explainer (the main pipeline) |
 | a high-detail 3D asset to model | **Blender** through the Blender MCP (`es setup --blender`) | modelling tools three.js lacks | the kit or a pack already has it |
 | voice | the user's choice per video: a local engine (Kokoro, Chatterbox, Qwen3, VoxCPM) or ElevenLabs (priced first) | ask every video ([SOUND](SOUND.md#which-voice-for-this-video)) | — |
-| music | the composer (`audio/music.py`) or a library bed | original, licence-free | — |
+| music | the composer (`es music`) or a library bed | original, licence-free | — |
 | sound effects | the library (`assets/sfx`) or `es sfx make` | — | — |
 | **any audio measurement** | **librosa** (`es analyze beats\|voice\|sfx`, `es beats`) and the meters in `es sfx measure` (loudness, peak, brightness) | the agent can't hear: one way to turn sound into numbers | never by ear-guessing, never a second home-made analysis |
 | music sync (cuts and accents on the beat) | `es beats music.wav` → `beatPulse` / `snapToBeat` (kit `beats.ts`) | frame-exact, deterministic | — |

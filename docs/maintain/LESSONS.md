@@ -35,6 +35,9 @@ Machine: Ryzen 5 3500U, Vega 8 iGPU, ~7 GB RAM, Windows 10.
 - Kit/pack files live outside the project. `applyKit` adds bundler aliases (`@kit`, `@pack/<name>`) AND `resolve.modules = [<project>/node_modules, "node_modules"]` so kit imports use the project's single React/three copy.
 - TypeScript: tsconfig `paths` must map `"*": ["./node_modules/@types/*", "./node_modules/*"]` (@types first) and `@remotion/google-fonts/*` → `dist/cjs/*.d.ts`; include the kit/pack src dirs. `new-project.mjs` writes all of this.
 - Node render APIs don't read remotion.config.ts → tools call the CLI instead.
+- **create-video's template installs `remotion`, `@remotion/cli` and its eslint config at their LATEST version**, not
+  the create-video version asked for: a new project got Remotion 4.0.548 under a 4.0.547 kit, and the kit's tests failed
+  with "Multiple versions of Remotion detected". `es new` pins every Remotion package to the kit's version after it.
 - **Lock files: write them with npm 10** (`npx -y npm@10.9.11 install --package-lock-only` in the project). npm 11 leaves
   optional `@emnapi/*` entries out that npm 10 (Node 22, CI, many users) requires, so `npm ci` fails with EUSAGE "Missing:
   @emnapi/core"; an npm 10 lock works with both (hit twice: c4303a6, and after the 2026-12-03 libraries).

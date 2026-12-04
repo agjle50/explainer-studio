@@ -28,8 +28,12 @@ class Render(unittest.TestCase):
         self.assertIn("--transparent", cmd)
         self.assertEqual(cmd[cmd.index("--format") + 1], "mov")
         draft = render.build_cmd("py", Path("s.py"), "S", Path("m"), 1920, 1080, 24, False, True)
-        self.assertIn("-ql", draft)
+        self.assertIn("854,480", draft)  # draft: 480p at 15 fps
+        self.assertEqual(draft[draft.index("--fps") + 1], "15")
         self.assertNotIn("--transparent", draft)
+        # a vertical clip's draft stays vertical (-ql alone was always 854x480 landscape)
+        tall = render.build_cmd("py", Path("s.py"), "S", Path("m"), 1080, 1920, 24, False, True)
+        self.assertIn("480,854", tall)
 
     def test_alpha_needs_a_mov_name(self):
         with tempfile.TemporaryDirectory() as d:

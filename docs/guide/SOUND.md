@@ -1,6 +1,6 @@
 # Sound kit
 
-Everything a video can sound like, apart from the narration (`docs/guide/NARRATION.md`) and the music (`audio/music.py`).
+Everything a video can sound like, apart from the narration (`docs/guide/NARRATION.md`) and the music (`es music`).
 The agent can't hear: every new sound choice goes to the user as an audition (`audio/sound_reel.py`) before it's final.
 
 ## The pieces
@@ -39,7 +39,7 @@ Library categories: `ui-click` (clicks, switches, ticks, selects), `ui-window` (
 - Every place has a bed: a scene change cross-fades beds (overlap their ranges by the fade length).
 - 80 % subtle, 20 % punchy (house rule from the first style). Punchy sounds mark story beats, not decoration.
 - Same sound twice in a row sounds cheap: use pools (foley does) or `rate` to vary.
-- Final mix is mastered to −14 LUFS by `render.mjs --final`; `tools/look/qa.mjs` checks loudness and true peak.
+- Final mix is mastered to −14 LUFS by `render.mjs --final`; `es qa` checks loudness and true peak.
 
 ## Which voice for this video
 A project with no `voice.json` has no voice yet: design one with the user first ([VOICE-DESIGN](VOICE-DESIGN.md)).

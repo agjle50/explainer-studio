@@ -34,6 +34,15 @@ const installSkill = () => {
   const src = fs.readFileSync(path.join(ROOT, "skill", "SKILL.md"), "utf8");
   fs.writeFileSync(path.join(dst, "SKILL.md"), src.replaceAll("{{STUDIO}}", ROOT.split(path.sep).join("/")));
   console.log(`  ✓ ${dst}${path.sep}SKILL.md`);
+  // helper agents on cheaper models (docs/guide/MODELS.md): Claude Code finds them in ~/.claude/agents
+  const agentsDir = path.join(os.homedir(), ".claude", "agents");
+  fs.mkdirSync(agentsDir, { recursive: true });
+  const agentFiles = fs.readdirSync(path.join(ROOT, "skill", "agents")).filter((f) => f.endsWith(".md"));
+  for (const f of agentFiles) {
+    const a = fs.readFileSync(path.join(ROOT, "skill", "agents", f), "utf8");
+    fs.writeFileSync(path.join(agentsDir, f), a.replaceAll("{{STUDIO}}", ROOT.split(path.sep).join("/")));
+  }
+  console.log(`  ✓ ${agentFiles.length} helper agents in ${agentsDir} (${agentFiles.map((f) => f.replace(/\.md$/, "")).join(", ")})`);
 };
 
 if (a.skill) {

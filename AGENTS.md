@@ -97,6 +97,11 @@ in `--project` itself. Output is brief by default (✔ ✖ ⚠ ▶ lines; the fu
 - Personal taste goes in `local/RULES.md`, never the repo. End of a round: `es audit` (always full), then propose ONE commit.
 
 ## Spend tokens where they matter (quality stays the same)
+- **The right model per step** ([docs/guide/MODELS.md](docs/guide/MODELS.md)): taste and judgement (brief, plan, script,
+  scene design, visual review, the user's notes) in the main conversation on the top tier; hand long or noisy
+  commands to `es-runner`, batches of checks to `es-checker`, listed fixes to `es-fixer`, fact checks to `es-researcher` (Claude
+  Code helper agents on Haiku / Sonnet, installed by `es setup`). They return a few lines instead of a log.
+  `es next` names the tier the next step needs. Don't delegate a command that prints a line or two.
 - **Let scripts do the reading.** `es next` instead of STATUS + logs; `es cues` instead of the manifest; `es find`
   instead of the catalogs; `es lint-scene` instead of rendering to find a typo; `es audit` instead of a dozen tools.
 - **Look cheaply.** Contact sheets at `--width 960`, `--scene` for one scene, `es review` for the user's timestamps.

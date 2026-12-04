@@ -11,6 +11,7 @@ section you need. Humans: start at [README.md](../README.md).
 | [NARRATION](guide/NARRATION.md) | writing a script that sounds human (read it whole) |
 | [STYLES](guide/STYLES.md), [styles/](guide/styles/) | choosing and executing a look (flat space is the standard) |
 | [TOOLS](guide/TOOLS.md) | **the tool plan**: which tool makes which part of a video (three.js, Remotion, Manim, Spark, shaders, librosa) and the licence gates |
+| [MODELS](guide/MODELS.md) | **which model for which step** (top / mid / small tiers, Claude models, the helper agents) |
 | [EFFECTS](guide/EFFECTS.md) | light, GPU effects, transitions, motion blur |
 | [SOUND](guide/SOUND.md) | sound library, ambience beds, automatic foley, mixing |
 | [VOICE-DESIGN](guide/VOICE-DESIGN.md) | design the narration voice with the user: `es voice-lab` interview, every knob, previews with settings cards |
