@@ -276,7 +276,9 @@ try {
     t0 = Date.now();
   const venc = ALPHA
     ? ["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", "-vendor", "apl0"]
-    : ["-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart"];
+    : // yuv420p needs even sides: --res 480 gives a 853.3 px wide canvas (853 px), which libx264 refuses; drop the odd
+      // last column/row, as Remotion does (an even size passes through untouched)
+      ["-vf", "crop=trunc(iw/2)*2:trunc(ih/2)*2", "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart"];
   const aud = AUDIO ? ["-i", AUDIO, "-map", "0:v", "-map", "1:a", ...(ALPHA ? ["-c:a", "pcm_s16le"] : ["-c:a", "aac", "-b:a", "320k"])] : [];
   mkdirSync(dirname(resolve(out)), { recursive: true });
   const ff = spawn(

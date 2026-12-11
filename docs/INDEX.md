@@ -35,6 +35,7 @@ section you need. Humans: start at [README.md](../README.md).
 | [PHILOSOPHY](maintain/PHILOSOPHY.md) | **read before changing the framework**: never worse on quality, speed, security or usage; scripts over context; real tests (`es test-guard`) |
 | [ENGINEERING](maintain/ENGINEERING.md) | how framework code must be written (determinism, performance, media, tools) |
 | [MAINTAINING](maintain/MAINTAINING.md) | versions, updates, releases, conflicts, the end-of-round routine |
+| [INVARIANTS](maintain/INVARIANTS.md) | what must always hold (chunks, timeline, jobs, audio, captions), each proved or with its counterexample; the property tests |
 | [LESSONS](maintain/LESSONS.md) | what went wrong before and why (grep the symptom first) |
 | [CHANGELOG](maintain/CHANGELOG.md), [changes/](maintain/changes/) | what changed, per version; unreleased fragments |
 | [audits/](maintain/audits/) | the full audits, with what was measured |

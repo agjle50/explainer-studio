@@ -147,10 +147,12 @@ class Presets(unittest.TestCase):
             r = p["make"](np.random.default_rng(3))
             r["seed"] = 3
             cls.out[name] = (p["cat"], sfxkit.render(r))
+        # measured once here: three tests read the same numbers (measure is pure: same samples, same result)
+        cls.m = {name: sfxkit.measure(x) for name, (_, x) in cls.out.items()}
 
     def test_every_preset_is_clean(self):
         for name, (cat, x) in self.out.items():
-            m = sfxkit.measure(x)
+            m = self.m[name]
             with self.subTest(name):
                 self.assertTrue(np.all(np.isfinite(x)))
                 self.assertEqual(sfxkit.problems(m), [])
@@ -161,7 +163,7 @@ class Presets(unittest.TestCase):
     def test_loudness_matched_or_peak_bound(self):
         # each sound hits its category loudness, unless reaching it would limit a transient too hard (then it is at the ceiling)
         for name, (cat, x) in self.out.items():
-            m = sfxkit.measure(x)
+            m = self.m[name]
             with self.subTest(name):
                 hit = abs(m["loud"] - LUFS[cat]) <= 0.5
                 bound = m["true_peak"] >= -1.3 and m["loud"] < LUFS[cat]
@@ -174,7 +176,7 @@ class Presets(unittest.TestCase):
         self.assertGreater(c["shimmer"], 3000)
         self.assertGreater(c["swish"], 4000)
         self.assertGreater(c["whoosh-airy"], c["whoosh-heavy"] * 2)
-        m = {n: sfxkit.measure(x) for n, (_, x) in self.out.items()}
+        m = self.m
         self.assertGreater(m["riser"]["hit"], m["riser"]["seconds"] * 0.5)  # a riser peaks at its end
         self.assertGreater(m["swell"]["hit"], m["swell"]["seconds"] * 0.8)
         self.assertLess(m["hit-hard"]["attack_ms"], 30)  # a hit hits at once

@@ -9,10 +9,16 @@
 // 4. JSON: parses vendor.json, audio/pronunciations.json and checks regexes compile (no stray backspaces)
 // 5. Unit tests (tools/maintain/test.mjs), formatting (prettier --check), kit/script lint, engine imports; --no-tests / --no-engines to skip
 // 6. Optional smoke still of a composition
+// Speed: the unit tests run in the background while the other steps run; the engine import check is skipped while
+// its venv and worker are byte-for-byte what last passed (--no-cache runs it anyway); prettier keeps a content cache.
+// --profile prints seconds per step.
+import { spawn } from "node:child_process";
+import crypto from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { die, parseArgs, run } from "../lib/lib.mjs";
+import { die, parseArgs, run, userState } from "../lib/lib.mjs";
 import { toolPath } from "../lib/paths.mjs";
 import { jobNote } from "../render/jobs.mjs";
 
@@ -20,15 +26,51 @@ const a = parseArgs();
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const results = [];
 const note = jobNote(); // under es audit: which check is running, so the step never looks stalled
+const timings = []; // --profile: seconds per step, slowest first (what to speed up next)
 const step = (name, fn) => {
   note(`check: ${name}`);
+  const t0 = Date.now();
   try {
     fn();
     results.push(["✔", name]);
   } catch (e) {
     results.push(["✖", `${name}: ${String(e.message).split("\n")[0]}`]);
   }
+  timings.push([name, (Date.now() - t0) / 1000]);
 };
+// a small cache of what last passed, keyed on exactly what the check reads (~/.explainer-studio/cache/check.json)
+const cacheFile = path.join(userState(), "cache", "check.json");
+const cache = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(cacheFile, "utf8"));
+  } catch {
+    return {};
+  }
+})();
+const saveCache = () => {
+  fs.mkdirSync(path.dirname(cacheFile), { recursive: true });
+  fs.writeFileSync(cacheFile, JSON.stringify(cache, null, 2));
+};
+
+// unit tests are the longest step and only read the sources: start them now, collect them where they used to run.
+// Their log goes to a file (no pipe for a blocked event loop to fill), shown in full if they fail.
+let tests = null;
+if (!a["no-tests"]) {
+  const log = path.join(os.tmpdir(), `es-check-tests-${process.pid}.log`);
+  const fd = fs.openSync(log, "w");
+  const child = spawn(process.execPath, [toolPath("test.mjs"), ...(a.project ? ["--project", path.resolve(a.project)] : [])], {
+    cwd: ROOT,
+    stdio: ["ignore", fd, fd],
+  });
+  tests = {
+    log,
+    t0: Date.now(),
+    status: new Promise((res) => {
+      child.on("close", (c) => res(c));
+      child.on("error", () => res(1));
+    }).finally(() => fs.closeSync(fd)),
+  };
+}
 
 if (a.project) step("typecheck kit + packs (via project)", () => run("npx", ["tsc", "--noEmit"], { cwd: path.resolve(a.project) }));
 else results.push(["–", "typecheck skipped (pass --project <studio>)"]);
@@ -64,7 +106,14 @@ const mjs = [
     .map((f) => path.join(d, f)),
 );
 mjs.push("../es.mjs");
-step(`node tools parse (${mjs.length} files)`, () => mjs.forEach((f) => run("node", ["--check", path.join(ROOT, "tools", f)])));
+// one node parses every file as an ES module, as `node --check` does one file at a time (113 node start-ups → 1);
+// nothing runs or links, so a file's imports and top level don't execute
+const PARSE = `const vm = require("node:vm"), fs = require("node:fs"); let bad = 0;
+for (const f of process.argv.slice(1)) try { new vm.SourceTextModule(fs.readFileSync(f, "utf8"), { identifier: f }); } catch (e) { bad++; console.error(f + ": " + e.message); }
+process.exit(bad ? 1 : 0);`;
+step(`node tools parse (${mjs.length} files)`, () =>
+  run(process.execPath, ["--experimental-vm-modules", "--no-warnings", "-e", PARSE, ...mjs.map((f) => path.join(ROOT, "tools", f))], { capture: true }),
+);
 
 step("docs integrity (links + file references)", () => run("node", [toolPath("lint-docs.mjs")], { capture: true }));
 step("API index up to date (docs/reference/API.md, generated)", () => run("node", [toolPath("catalog-gen.mjs"), "--check"], { capture: true }));
@@ -111,8 +160,25 @@ step("python lint (ruff F/E9/B)", () =>
 // TTS engine smoke test: an engine venv can break without any code change (e.g. a dependency upgrade removed
 // pkg_resources and Chatterbox's watermarker silently became None). Import through the worker, no synthesis.
 const cbPy = path.join(ROOT, "audio", "engines", "chatterbox", ".venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
-if (fs.existsSync(cbPy) && !a["no-engines"])
-  step("chatterbox engine imports (worker shim + watermarker)", () =>
+// the check depends only on the engine venv's installed packages, its interpreter and worker.py: skip it while all
+// three are unchanged since it last passed (a dependency upgrade renames its dist-info folder, so the key changes)
+const engineKey = () => {
+  const venv = path.dirname(path.dirname(cbPy));
+  const sp = [
+    path.join(venv, "Lib", "site-packages"),
+    ...(fs.existsSync(path.join(venv, "lib")) ? fs.readdirSync(path.join(venv, "lib")).map((d) => path.join(venv, "lib", d, "site-packages")) : []),
+  ].find((d) => fs.existsSync(d));
+  const h = crypto.createHash("sha256");
+  h.update(fs.readFileSync(path.join(ROOT, "audio", "engines", "worker.py")));
+  const st = fs.statSync(cbPy);
+  h.update(`${st.size}:${st.mtimeMs}`);
+  if (sp) for (const e of fs.readdirSync(sp).sort()) h.update(`${e}:${fs.statSync(path.join(sp, e)).mtimeMs}\n`);
+  return h.digest("hex");
+};
+if (fs.existsSync(cbPy) && !a["no-engines"] && !a["no-cache"] && cache.chatterbox === engineKey())
+  results.push(["✔", "chatterbox engine imports (unchanged since it last passed)"]);
+else if (fs.existsSync(cbPy) && !a["no-engines"])
+  step("chatterbox engine imports (worker shim + watermarker)", () => {
     run(
       cbPy,
       [
@@ -123,8 +189,10 @@ if (fs.existsSync(cbPy) && !a["no-engines"])
         path.join(ROOT, "audio", "engines"),
       ],
       { capture: true },
-    ),
-  );
+    );
+    cache.chatterbox = engineKey();
+    saveCache();
+  });
 
 step("vendor.json parses", () => JSON.parse(fs.readFileSync(path.join(ROOT, "vendor.json"), "utf8")));
 step("pronunciations: valid regexes, no backspace chars", () => {
@@ -176,7 +244,7 @@ if (a.project) {
 // unit tests (TS via the project's esbuild + node:test, Python via unittest)
 if (!a["no-tests"])
   step("tests are real (no skips, no empty tests, none lost: test-guard)", () => run("node", [toolPath("test-guard.mjs")], { capture: true }));
-step("unit tests (kit + audio)", () => run("node", [toolPath("test.mjs"), ...(a.project ? ["--project", path.resolve(a.project)] : [])], { capture: true }));
+const testsAt = results.length; // the unit tests' line goes here when they finish
 
 // formatting (Prettier from the project, else the showcase's pinned one, so a framework-only check formats too)
 {
@@ -186,7 +254,21 @@ step("unit tests (kit + audio)", () => run("node", [toolPath("test.mjs"), ...(a.
     step("formatting (prettier --check)", () =>
       run(
         prettier,
-        ["--check", "--log-level", "warn", "kit/**/*.{ts,tsx}", "packs/**/*.{ts,tsx}", "tools/**/*.mjs", "es.mjs", "showcase/studio/src/**/*.{ts,tsx}"],
+        [
+          "--check",
+          "--log-level",
+          "warn",
+          "--cache",
+          "--cache-strategy",
+          "content",
+          "--cache-location",
+          path.join(userState(), "cache", "prettier"),
+          "kit/**/*.{ts,tsx}",
+          "packs/**/*.{ts,tsx}",
+          "tools/**/*.mjs",
+          "es.mjs",
+          "showcase/studio/src/**/*.{ts,tsx}",
+        ],
         {
           cwd: ROOT,
           capture: true,
@@ -201,6 +283,20 @@ if (a.project && a.still) {
   fs.rmSync(out, { force: true });
 }
 
+if (tests) {
+  note("check: unit tests (kit + audio)");
+  const status = await tests.status;
+  const t = (Date.now() - tests.t0) / 1000;
+  if (status === 0) results.splice(testsAt, 0, ["✔", "unit tests (kit + audio)"]);
+  else {
+    process.stderr.write(fs.readFileSync(tests.log, "utf8"));
+    results.splice(testsAt, 0, ["✖", `unit tests (kit + audio): exited with ${status}`]);
+  }
+  timings.push(["unit tests (kit + audio, in the background)", t]);
+  fs.rmSync(tests.log, { force: true });
+}
+
 for (const [s, m] of results) console.log(`${s} ${m}`);
+if (a.profile) for (const [n, t] of [...timings].sort((x, y) => y[1] - x[1])) console.log(`✔ ${t.toFixed(1).padStart(6)} s  ${n}`);
 if (results.some(([s]) => s === "✖")) die("framework check failed");
 console.log("✔ framework OK");

@@ -1,6 +1,6 @@
 // Shared helpers for Explainer Studio tools. Node ≥ 20, ffmpeg on PATH, no npm deps.
 process.noDeprecation = true;
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -46,6 +46,35 @@ export const run = (cmd, args, opts = {}) => {
   }
   return r;
 };
+
+/** Runs a command without blocking: resolves {status, out} (stdout + stderr together). Never rejects. No shell. */
+export const spawnBuffered = (cmd, args, opts = {}) =>
+  new Promise((resolve) => {
+    const c = spawn(cmd, args, { cwd: opts.cwd, stdio: ["ignore", "pipe", "pipe"] });
+    let out = "";
+    c.stdout.on("data", (d) => (out += d));
+    c.stderr.on("data", (d) => (out += d));
+    c.on("error", (e) => resolve({ status: 1, out: out + String(e) + "\n" }));
+    c.on("close", (status) => resolve({ status, out }));
+  });
+
+/** Runs async thunks at most `n` at a time; results in the thunks' order. */
+export const pooled = async (thunks, n) => {
+  const res = new Array(thunks.length);
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.max(1, Math.min(n, thunks.length)) }, async () => {
+      while (next < thunks.length) {
+        const i = next++;
+        res[i] = await thunks[i]();
+      }
+    }),
+  );
+  return res;
+};
+
+/** Cores to use for side-by-side work (ES_JOBS overrides). */
+export const cores = () => Number(process.env.ES_JOBS) || Math.max(2, os.availableParallelism?.() ?? os.cpus().length);
 
 /** Quote for shell:true on Windows. */
 export const q = (s) => (/[\s"&()|<>;^]/.test(s) ? `"${String(s).replace(/"/g, '\\"')}"` : String(s));

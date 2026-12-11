@@ -113,13 +113,10 @@ def _chunks(words: list[dict]) -> list[list[dict]]:
     return out
 
 
-def build(sentences: list[dict], fps: int = 24) -> str:
-    gap = 2 / fps
-    cues = []
-    for s in sentences:
-        for g in _chunks(_words_of(s)):
-            cues.append({"text": "\n".join(_lines([w["w"] for w in g]) or [" ".join(w["w"] for w in g)]), "s": g[0]["s"], "e": g[-1]["e"]})
-    # timing: minimum duration (borrow from the following silence), cps, max duration, gap
+def _time(groups: list[list[dict]], gap: float) -> list[dict]:
+    """Cue timings for word groups: minimum duration (borrow from the following silence, then the silence before), cps,
+    max duration, the gap between cues."""
+    cues = [{"text": "\n".join(_lines([w["w"] for w in g]) or [" ".join(w["w"] for w in g)]), "s": g[0]["s"], "e": g[-1]["e"]} for g in groups]
     for k, c in enumerate(cues):
         nxt = cues[k + 1]["s"] - gap if k + 1 < len(cues) else c["e"] + 2
         chars = len(c["text"].replace("\n", " "))
@@ -127,6 +124,35 @@ def build(sentences: list[dict], fps: int = 24) -> str:
         c["e"] = min(c["s"] + min(want, MAX_DUR), max(nxt, c["e"]))
         if k + 1 < len(cues) and cues[k + 1]["s"] - c["e"] < gap:
             c["e"] = cues[k + 1]["s"] - gap
+    # a cue the next one squeezes (a fast word, then speech at once) still gets its minimum time, from the silence
+    # BEFORE it: it appears a little ahead of the word
+    for k, c in enumerate(cues):
+        if c["e"] - c["s"] < MIN_DUR:
+            prev = cues[k - 1]["e"] + gap if k else 0.0
+            c["s"] = max(prev, min(c["s"], c["e"] - MIN_DUR))
+    return cues
+
+
+def build(sentences: list[dict], fps: int = 24) -> str:
+    gap = 2 / fps
+    groups = [g for s in sentences for g in _chunks(_words_of(s))]
+    cues = _time(groups, gap)
+    # still too short to read (no silence on either side: e.g. "Yes." with speech right before and after): merge it
+    # into the neighbour it fits with (2 lines of 42), the next one first, and time again. Each merge removes a cue.
+    while True:
+        short = [k for k, c in enumerate(cues) if c["e"] - c["s"] < MIN_DUR - 0.01]
+        for k in short:
+            for j in (k + 1, k - 1):
+                if 0 <= j < len(groups) and _lines([w["w"] for w in groups[min(j, k)] + groups[max(j, k)]]) is not None:
+                    groups[min(j, k)] = groups[min(j, k)] + groups[max(j, k)]
+                    del groups[max(j, k)]
+                    break
+            else:
+                continue
+            break
+        else:
+            break  # nothing left to merge
+        cues = _time(groups, gap)
     return "\n".join(f"{i + 1}\n{fmt(c['s'])} --> {fmt(c['e'])}\n{c['text']}\n" for i, c in enumerate(cues))
 
 
@@ -146,7 +172,8 @@ def lint(srt: str, fps: int = 24) -> list[str]:
         for t in text:
             if len(t) > MAX_LINE:
                 issues.append(f"{lines[0]}: line of {len(t)} chars")
-        if e - s < MIN_DUR - 0.01 and e - s < (s - prev_end if prev_end >= 0 else 9):
+        # short is a problem only if there was room before it (the first cue's room starts at 0:00, not "unlimited")
+        if e - s < MIN_DUR - 0.01 and e - s < (s - prev_end if prev_end >= 0 else s):
             issues.append(f"{lines[0]}: {e - s:.2f} s on screen")
         if s - prev_end < 2 / fps - 0.005 and prev_end >= 0:
             issues.append(f"{lines[0]}: gap {s - prev_end:.3f} s")

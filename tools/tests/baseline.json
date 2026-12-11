@@ -24,7 +24,10 @@
     "tools/tests/frames.test.mjs": 2,
     "tools/tests/jobs-pane.test.mjs": 5,
     "tools/tests/models.test.mjs": 4,
-    "tools/tests/pins.test.mjs": 2
+    "tools/tests/pins.test.mjs": 2,
+    "tools/tests/properties.test.mjs": 12,
+    "audio/tests/test_properties.py": 11,
+    "kit/tests/properties.test.ts": 1
   },
   "log": [
     {

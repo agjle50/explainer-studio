@@ -125,7 +125,8 @@
       "to": "MIN_DUR = 1 / 6",
       "run": "py",
       "tests": [
-        "audio/tests/test_audio.py"
+        "audio/tests/test_audio.py",
+        "audio/tests/test_properties.py"
       ]
     },
     {
@@ -165,7 +166,8 @@
       "to": "return np.stack([x * (1 - th / (np.pi / 2)), x * th / (np.pi / 2)], axis=1)",
       "run": "py",
       "tests": [
-        "audio/tests/test_sfxkit.py"
+        "audio/tests/test_sfxkit.py",
+        "audio/tests/test_properties.py"
       ]
     },
     {
@@ -496,7 +498,8 @@
       "to": "0",
       "run": "py",
       "tests": [
-        "audio/tests/test_analyze.py"
+        "audio/tests/test_analyze.py",
+        "audio/tests/test_properties.py"
       ]
     },
     {
@@ -506,7 +509,8 @@
       "to": "return tempo, bframes[k::2]",
       "run": "py",
       "tests": [
-        "audio/tests/test_analyze.py"
+        "audio/tests/test_analyze.py",
+        "audio/tests/test_properties.py"
       ]
     },
     {
@@ -516,7 +520,8 @@
       "to": "0",
       "run": "py",
       "tests": [
-        "audio/tests/test_analyze.py"
+        "audio/tests/test_analyze.py",
+        "audio/tests/test_properties.py"
       ]
     },
     {
@@ -738,6 +743,26 @@
       "run": "tools",
       "tests": [
         "tools/tests/pins.test.mjs"
+      ]
+    },
+    {
+      "name": "captions: a squeezed cue never borrows the silence before it",
+      "file": "audio/subs.py",
+      "from": "            c[\"s\"] = max(prev, min(c[\"s\"], c[\"e\"] - MIN_DUR))",
+      "to": "            pass",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_properties.py"
+      ]
+    },
+    {
+      "name": "captions: an unreadable cue is never merged",
+      "file": "audio/subs.py",
+      "from": "short = [k for k, c in enumerate(cues) if c[\"e\"] - c[\"s\"] < MIN_DUR - 0.01]",
+      "to": "short = []",
+      "run": "py",
+      "tests": [
+        "audio/tests/test_properties.py"
       ]
     }
   ]
